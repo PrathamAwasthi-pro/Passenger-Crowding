@@ -1,0 +1,17 @@
+{
+  "name": "PassengerLens India",
+  "short_name": "PassengerLens",
+  "description": "Real-time people count and crowd density tracker across Indian airports, metro systems, railways, and 92 GTFS transit feeds.",
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#0f172a",
+  "background_color": "#020617",
+  "icons": [
+    {
+      "src": "/assets/aistudio/Screenshot_2026-12-17_7.43.23_PM_49217b90.png",
+      "sizes": "83x79",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

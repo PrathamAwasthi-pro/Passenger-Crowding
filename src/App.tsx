@@ -516,10 +516,18 @@ export default function App() {
             e.preventDefault();
             setWorldMode(false);
             setIndiaMode(true);
+            setScreen('india');
           }}
-          className="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 dark:text-white whitespace-nowrap shrink-0"
+          className="flex items-center gap-2.5 text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 dark:text-white whitespace-nowrap shrink-0"
         >
-          Passenger<span className="text-pink-600 dark:text-pink-400">Lens</span>
+          <img
+            src="/assets/aistudio/Screenshot_2026-12-17_7.43.23_PM_49217b90.png"
+            alt="PassengerLens logo"
+            className="w-8 h-8 rounded-lg object-cover shrink-0 shadow-sm"
+          />
+          <span>
+            Passenger<span className="text-pink-600 dark:text-pink-400">Lens</span>
+          </span>
         </a>
 
         <nav className="hidden md:flex items-center gap-1 p-1 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800" aria-label="Transit hubs">

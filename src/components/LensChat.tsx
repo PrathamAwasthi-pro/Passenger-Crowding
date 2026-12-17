@@ -100,11 +100,18 @@ export const LensChat: React.FC<LensChatProps> = ({
           className="fixed z-50 inset-x-3 bottom-36 md:inset-x-auto md:right-6 md:bottom-20 md:w-96 h-[65vh] md:h-[460px] rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-2xl flex flex-col p-4"
         >
           <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
-            <div>
-              <h3 className="font-bold text-sm text-slate-900 dark:text-slate-100">Lens · Station &amp; GTFS Assistant</h3>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
-                Context: {allHubs[currentHub].name}
-              </p>
+            <div className="flex items-center gap-2.5 min-w-0">
+              <img
+                src="/assets/aistudio/Screenshot_2026-12-17_7.43.23_PM_49217b90.png"
+                alt="PassengerLens logo"
+                className="w-7 h-7 rounded-lg object-cover shrink-0"
+              />
+              <div className="min-w-0">
+                <h3 className="font-bold text-sm text-slate-900 dark:text-slate-100">Lens · Station &amp; GTFS Assistant</h3>
+                <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+                  Context: {allHubs[currentHub].name}
+                </p>
+              </div>
             </div>
             <div className="flex items-center gap-1">
               <button

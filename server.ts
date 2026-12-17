@@ -95,6 +95,17 @@ async function startServer() {
     await proxyRailRadar(res, `/stations/${encodeURIComponent(stationCode)}/trains`);
   });
 
+  app.get('/favicon.ico', (_req: Request, res: Response) => {
+    const publicLogo = path.resolve(__dirname, 'public/assets/aistudio/Screenshot_2026-12-17_7.43.23_PM_49217b90.png');
+    const distLogo = path.resolve(__dirname, 'dist/assets/aistudio/Screenshot_2026-12-17_7.43.23_PM_49217b90.png');
+    const target = fs.existsSync(publicLogo) ? publicLogo : distLogo;
+    if (fs.existsSync(target)) {
+      res.type('image/png').sendFile(target);
+      return;
+    }
+    res.status(404).end();
+  });
+
   if (process.env.NODE_ENV !== 'production') {
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
