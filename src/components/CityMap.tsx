@@ -3,8 +3,8 @@ import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { Layers, MapPinned } from 'lucide-react';
 import {
+  ALL_AIRPORTS,
   CITIES,
-  INDIA_AIRPORTS,
   NET_SEED_AIRPORTS,
   RCK,
   RCK_GATES,
@@ -14,8 +14,9 @@ import {
   type LiveAircraft
 } from '../data/transitData';
 import {
-  INDIA_METRO_LINES,
-  INDIA_RAILWAY_LINES,
+  ALL_METRO_LINES,
+  ALL_RAILWAY_LINES,
+  ALL_TRANSIT_LINES,
   type IndiaTransitLine
 } from '../data/metroRailNetwork';
 import {
@@ -42,12 +43,14 @@ interface CityMapProps {
   gtfsFeeds: GtfsFeed[];
   activeGtfsFeed: GtfsFeed;
   indiaMode: boolean;
+  worldMode?: boolean;
   selectedAirportIata?: string;
   selectedLine?: IndiaTransitLine | null;
   lineFocusTick?: number;
   onSelectAirport?: (iata: string) => void;
   onSelectLine?: (line: IndiaTransitLine) => void;
   onSetIndiaMode: (v: boolean) => void;
+  onSetWorldMode?: (v: boolean) => void;
 }
 
 interface OsmElement {
@@ -64,6 +67,11 @@ interface OsmElement {
 const INDIA_BOUNDS: L.LatLngBoundsExpression = [
   [6.4, 68.0],
   [35.8, 97.6]
+];
+
+const WORLD_BOUNDS: L.LatLngBoundsExpression = [
+  [-45, -135],
+  [62, 160]
 ];
 
 const NET_Z = { aptName: 5, stnHover: 6, metroLbl: 10, stnLbl: 10, railMain: 6, railAll: 9 };
@@ -183,12 +191,14 @@ export const CityMap: React.FC<CityMapProps> = ({
   gtfsFeeds,
   activeGtfsFeed,
   indiaMode,
+  worldMode = false,
   selectedAirportIata,
   selectedLine = null,
   lineFocusTick = 0,
   onSelectAirport,
   onSelectLine,
-  onSetIndiaMode
+  onSetIndiaMode,
+  onSetWorldMode
 }) => {
   const mapElRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<L.Map | null>(null);
@@ -277,6 +287,8 @@ export const CityMap: React.FC<CityMapProps> = ({
   netOnRef.current = netOn;
   const indiaModeRef = useRef(indiaMode);
   indiaModeRef.current = indiaMode;
+  const worldModeRef = useRef(worldMode);
+  worldModeRef.current = worldMode;
   const gtfsFeedsRef = useRef(gtfsFeeds);
   gtfsFeedsRef.current = gtfsFeeds;
   const activeGtfsIdRef = useRef(activeGtfsFeed.id);
@@ -311,8 +323,8 @@ export const CityMap: React.FC<CityMapProps> = ({
     const on = netOnRef.current;
     const bits: string[] = [];
     if (on.airports) bits.push(`${Math.max(store.airports.size, NET_SEED_AIRPORTS.length)} airports`);
-    if (on.metro) bits.push(`${INDIA_METRO_LINES.length} metro lines${store.metroStn.size ? ` · ${store.metroStn.size} stations` : ''}`);
-    if (on.rail) bits.push(`${INDIA_RAILWAY_LINES.length} railway lines`);
+    if (on.metro) bits.push(`${ALL_METRO_LINES.length} metro lines${store.metroStn.size ? ` · ${store.metroStn.size} stations` : ''}`);
+    if (on.rail) bits.push(`${ALL_RAILWAY_LINES.length} railway lines`);
     if (on.stations && store.railStn.size) bits.push(`${store.railStn.size} train stations`);
     if (on.gtfs) bits.push(`${gtfsFeedsRef.current.length} bus networks`);
     let msg = bits.join(' · ');
@@ -374,7 +386,7 @@ export const CityMap: React.FC<CityMapProps> = ({
         tags: { iata: a[0], name: a[1] }
       }));
 
-      const airportMetaByIata = new Map(INDIA_AIRPORTS.map(a => [a.iata, a]));
+      const airportMetaByIata = new Map(ALL_AIRPORTS.map(a => [a.iata, a]));
 
       [...store.airports.values(), ...seedEls].forEach(e => {
         const t = e.tags || {};
@@ -409,16 +421,18 @@ export const CityMap: React.FC<CityMapProps> = ({
           iconAnchor: [sizePx / 2, sizePx / 2],
           popupAnchor: [0, -10]
         });
+        const fastLbl = meta?.scope === 'international' ? 'e-Passport' : 'DigiYatra';
         const waitHtml = apCrowd
-          ? `<br><span style="color:#94a3b8">Security queue: ~${apCrowd.generalSecWaitMin} min · DigiYatra: ~${apCrowd.digiyatraWaitMin} min</span>`
+          ? `<br><span style="color:#94a3b8">Security queue: ~${apCrowd.generalSecWaitMin} min · ${fastLbl}: ~${apCrowd.digiyatraWaitMin} min</span>`
           : '';
         const actionHtml = meta
           ? `<br><button type="button" data-airport-select="${escapeHtml(iata)}" style="margin-top:6px;padding:4px 8px;border-radius:6px;background:#db2777;color:#fff;font-size:11px;font-weight:700;border:none;cursor:pointer;">Inspect terminal crowding →</button>`
           : '';
+        const locStr = meta ? `${meta.city}, ${meta.country || meta.state}` : '';
         const mk = L.marker([ll.lat, ll.lon], { icon })
           .addTo(layers.airports)
           .bindPopup(
-            `<b>${escapeHtml(nm)}</b>${meta ? `<br><span style="color:#94a3b8">${escapeHtml(meta.city)}, ${escapeHtml(meta.state)}</span>` : ''}${row('IATA', iata)}${row('ICAO', t.icao)}${c ? crowdPopupHtml(c, 'airport') : ''}${waitHtml}${actionHtml}`
+            `<b>${escapeHtml(nm)}</b>${locStr ? `<br><span style="color:#94a3b8">${escapeHtml(locStr)}</span>` : ''}${row('IATA', iata)}${row('ICAO', t.icao)}${c ? crowdPopupHtml(c, 'airport') : ''}${waitHtml}${actionHtml}`
           );
         const label = (z >= NET_Z.aptName || isActiveAirport ? `${nm} (${iata})` : iata) + (c ? ` · ${formatCount(c.people)} ppl (${c.pct}%)` : '');
         if (label) {
@@ -433,9 +447,9 @@ export const CityMap: React.FC<CityMapProps> = ({
       });
     }
 
-    // Built-in All-India Metro Lines + Overpass detailed metro relations & stations
+    // Built-in India & International Metro Lines + Overpass detailed metro relations & stations
     if (on.metro) {
-      INDIA_METRO_LINES.forEach(line => {
+      ALL_METRO_LINES.forEach(line => {
         const cr = getTransitLineCrowd(line, mult, tickPhaseRef.current);
         const isSel = selectedLineIdRef.current === line.id;
         const strokeCol = on.crowd && !isSel ? cr.style.hex : line.colorHex;
@@ -525,9 +539,9 @@ export const CityMap: React.FC<CityMapProps> = ({
       });
     }
 
-    // Built-in All-India Railway Trunk & Suburban Lines + Overpass detailed tracks
+    // Built-in India & International Railway Corridors + Overpass detailed tracks
     if (on.rail) {
-      INDIA_RAILWAY_LINES.forEach(line => {
+      ALL_RAILWAY_LINES.forEach(line => {
         const cr = getTransitLineCrowd(line, mult, tickPhaseRef.current);
         const isSel = selectedLineIdRef.current === line.id;
         const strokeCol = on.crowd && !isSel ? cr.style.hex : line.colorHex;
@@ -602,29 +616,30 @@ export const CityMap: React.FC<CityMapProps> = ({
       });
     }
 
-    // 92 GTFS feeds (cull to visible viewport unless active feed)
+    // GTFS & International Bus feeds (cull to visible viewport unless active feed)
     if (on.gtfs) {
       gtfsFeedsRef.current.forEach(f => {
         if (!f.center || f.center.length < 2) return;
         const isAct = f.id === activeGtfsIdRef.current;
         if (!isAct && !inView({ lat: f.center[0], lon: f.center[1] })) return;
-        const cr = getGtfsFeedCrowd(f, mult);
+        const cr = getGtfsFeedCrowd(f, mult, tickPhaseRef.current);
         const col = on.crowd ? cr.style.hex : isAct ? '#ec4899' : '#10b981';
 
-        if (isAct || z >= 7) {
+        if (isAct || z >= 7 || f.scope === 'international') {
           (f.routes || []).forEach(rt => {
             if (rt.coords && rt.coords.length >= 2) {
               const rd = scaleDensity(rt.density, mult);
+              const rPax = Math.round((rd / 100) * (rt.capacity || 72));
               const rCol = on.crowd ? (rd >= 85 ? '#ef4444' : rd >= 65 ? '#f97316' : rd >= 40 ? '#eab308' : '#22c55e') : col;
               L.polyline(rt.coords, {
                 color: rCol,
                 weight: isAct ? 4.5 : 2.5,
-                opacity: isAct ? 0.95 : 0.65,
+                opacity: isAct ? 0.95 : 0.72,
                 dashArray: isAct ? undefined : '5 4'
               })
                 .addTo(layers.gtfs)
                 .bindPopup(
-                  `<b>${escapeHtml(f.name)} · ${escapeHtml(rt.id)}</b><br>${escapeHtml(rt.dest)}<br>Crowd: <b>${rd}%</b> · Fare: ${escapeHtml(rt.fare || '—')}`
+                  `<b>${escapeHtml(f.name)} · ${escapeHtml(rt.id)}</b><br>${escapeHtml(rt.dest)}<br><b>${formatCount(rPax)} of ${formatCount(rt.capacity || 72)} people</b> (${rd}%) · Fare: ${escapeHtml(rt.fare || '—')}`
                 );
             }
           });
@@ -632,7 +647,7 @@ export const CityMap: React.FC<CityMapProps> = ({
 
         const cm = L.circleMarker(f.center, {
           renderer: cv,
-          radius: isAct ? 8 : z >= 7 ? 5.5 : 4,
+          radius: isAct ? 8 : z >= 7 || f.scope === 'international' ? 5.5 : 4,
           color: isAct ? '#ffffff' : '#020617',
           weight: isAct ? 2.5 : 1.5,
           fillColor: col,
@@ -640,7 +655,7 @@ export const CityMap: React.FC<CityMapProps> = ({
         })
           .addTo(layers.gtfs)
           .bindPopup(
-            `<b>${escapeHtml(f.name)}</b><br><b>City / State:</b> ${escapeHtml(cr.city)}, ${escapeHtml(cr.state)}<br>${escapeHtml(f.agency)}<br><b style="color:${col}">${formatCount(cr.estPassengers)} riders · ${cr.pct}% (${cr.style.word})</b> · ${cr.freeSeats} free seats · ${cr.standing} standing`
+            `<b>${escapeHtml(f.name)}</b><br><b>Location:</b> ${escapeHtml(cr.city)}, ${escapeHtml(f.scope === 'international' ? cr.country : cr.state)}<br>${escapeHtml(f.agency)}<br><b style="color:${col}">${formatCount(cr.estPassengers)} of ${formatCount(cr.networkCapacity)} riders · ${cr.pct}% (${cr.style.word})</b><br>${cr.freeSeats} free seats · ${cr.standing} standing`
           );
 
         if (isAct || z >= 7) {
@@ -1084,7 +1099,8 @@ export const CityMap: React.FC<CityMapProps> = ({
       map = L.map(el, {
         zoomControl: true,
         attributionControl: true,
-        preferCanvas: false
+        preferCanvas: false,
+        minZoom: 2
       }).setView([20.5937, 78.9629], 5);
     } catch (err) {
       setMapError((err as Error)?.message || 'Failed to initialize Leaflet map');
@@ -1128,7 +1144,7 @@ export const CityMap: React.FC<CityMapProps> = ({
       if (lineBtn) {
         lineBtn.onclick = () => {
           const lineId = lineBtn.getAttribute('data-line-select');
-          const found = [...INDIA_METRO_LINES, ...INDIA_RAILWAY_LINES].find(l => l.id === lineId);
+          const found = ALL_TRANSIT_LINES.find(l => l.id === lineId);
           if (found && onSelectLineRef.current) {
             popupOpenRef.current = false;
             onSelectLineRef.current(found);
@@ -1163,7 +1179,8 @@ export const CityMap: React.FC<CityMapProps> = ({
     const t1 = setTimeout(() => {
       if (!mapRef.current) return;
       map.invalidateSize({ pan: false });
-      if (indiaModeRef.current) map.fitBounds(INDIA_BOUNDS, { padding: [8, 8] });
+      if (worldModeRef.current) map.fitBounds(WORLD_BOUNDS, { padding: [8, 8] });
+      else if (indiaModeRef.current) map.fitBounds(INDIA_BOUNDS, { padding: [8, 8] });
       renderNetworkLayers();
       loadNationalNetwork(false);
     }, 120);
@@ -1303,7 +1320,9 @@ export const CityMap: React.FC<CityMapProps> = ({
     const syncPan = () => {
       if (!mapRef.current) return;
       map.invalidateSize({ pan: false });
-      if (indiaMode) {
+      if (worldMode) {
+        map.fitBounds(WORLD_BOUNDS, { padding: [8, 8] });
+      } else if (indiaMode) {
         map.fitBounds(INDIA_BOUNDS, { padding: [8, 8] });
       } else if (isDelhiMetro && metroView === 'map') {
         map.setView([RCK.lat, RCK.lon], 17);
@@ -1322,9 +1341,9 @@ export const CityMap: React.FC<CityMapProps> = ({
       cancelAnimationFrame(rafId);
       clearTimeout(timerId);
     };
-  }, [indiaMode, currentHub, cityId, selectedAirportIata, isDelhiMetro, metroView, activeGtfsFeed.id]);
+  }, [indiaMode, worldMode, currentHub, cityId, selectedAirportIata, isDelhiMetro, metroView, activeGtfsFeed.id]);
 
-  // Fit bounds when a Metro or Railway corridor is focused from the Pan-India Lines directory
+  // Fit bounds when a Metro or Railway corridor is focused from the Lines directory
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !selectedLine || !lineFocusTick) return;
@@ -1333,7 +1352,7 @@ export const CityMap: React.FC<CityMapProps> = ({
       map.invalidateSize({ pan: false });
       map.fitBounds(selectedLine.coords, {
         padding: [36, 36],
-        maxZoom: selectedLine.mode === 'metro' ? 12 : 7
+        maxZoom: selectedLine.mode === 'metro' ? 12 : 6
       });
       setTimeout(() => {
         renderNetworkLayers();
@@ -1354,7 +1373,7 @@ export const CityMap: React.FC<CityMapProps> = ({
     setSubNote('');
     const curHub = hubRef.current;
 
-    if (isDelhiMetro && !indiaMode && metroView === 'map') {
+    if (isDelhiMetro && !indiaMode && !worldMode && metroView === 'map') {
       if (rckRef.current.source === 'osm' && rckRef.current.els) {
         drawRckOSM(rckRef.current.els);
       } else {
@@ -1363,7 +1382,7 @@ export const CityMap: React.FC<CityMapProps> = ({
       }
     } else {
       clearRck();
-      if (!indiaMode) {
+      if (!indiaMode && !worldMode) {
         const pinIcon = L.divIcon({
           className: 'hub-pin',
           iconSize: [18, 18],
@@ -1523,6 +1542,7 @@ export const CityMap: React.FC<CityMapProps> = ({
     renderNetworkLayers();
   }, [
     indiaMode,
+    worldMode,
     currentHub,
     cityId,
     selectedAirportIata,
@@ -1571,16 +1591,20 @@ export const CityMap: React.FC<CityMapProps> = ({
       <div className="flex items-start justify-between gap-3 mb-3">
         <div className="min-w-0">
           <h2 className="font-bold text-base sm:text-lg text-slate-900 dark:text-slate-100 truncate">
-            {indiaMode ? 'India Transit Map — Airports, Metro, Trains & Buses' : hub.name}
+            {worldMode
+              ? 'Global Transit Map — India & International Hubs'
+              : indiaMode
+              ? 'India Transit Map — Airports, Metro, Trains & Buses'
+              : hub.name}
           </h2>
           <p className="text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5">
-            {indiaMode
+            {worldMode || indiaMode
               ? 'Click any colored line, dot, or plane on the map to see exact people counts'
               : `${hub.area} · ${formatCount(headSummary.people)} of ${formatCount(headSummary.capacity)} people (${headSummary.pct}% full)`}
           </p>
         </div>
         <span className="shrink-0 text-xs font-mono font-semibold text-slate-600 dark:text-slate-300 tabular-nums">
-          {indiaMode ? 'All India' : isDelhiMetro ? 'Station Map' : currentHub === 'airport' ? 'Live Radar' : 'Map'}
+          {worldMode ? 'World View' : indiaMode ? 'All India' : isDelhiMetro ? 'Station Map' : currentHub === 'airport' ? 'Live Radar' : 'Map'}
         </span>
       </div>
 
@@ -1638,10 +1662,11 @@ export const CityMap: React.FC<CityMapProps> = ({
               type="button"
               onClick={() => {
                 setMetroView('map');
+                onSetWorldMode?.(false);
                 onSetIndiaMode(true);
               }}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 border ${
-                indiaMode
+                indiaMode && !worldMode
                   ? 'bg-pink-600 text-white border-pink-600'
                   : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700'
               }`}
@@ -1650,9 +1675,27 @@ export const CityMap: React.FC<CityMapProps> = ({
             </button>
             <button
               type="button"
-              onClick={() => onSetIndiaMode(false)}
+              onClick={() => {
+                setMetroView('map');
+                onSetIndiaMode(false);
+                onSetWorldMode?.(true);
+              }}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 border ${
-                !indiaMode
+                worldMode
+                  ? 'bg-pink-600 text-white border-pink-600'
+                  : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700'
+              }`}
+            >
+              World View
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                onSetIndiaMode(false);
+                onSetWorldMode?.(false);
+              }}
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 border ${
+                !indiaMode && !worldMode
                   ? 'bg-pink-600 text-white border-pink-600'
                   : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700'
               }`}
@@ -1782,7 +1825,7 @@ export const CityMap: React.FC<CityMapProps> = ({
 
         {subNote && <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-2">{subNote}</p>}
 
-        {isDelhiMetro && !indiaMode && (
+        {isDelhiMetro && !indiaMode && !worldMode && (
           <div className="mt-3 space-y-3">
             <div className="flex flex-wrap gap-x-4 gap-y-1.5 text-[11px] text-slate-600 dark:text-slate-300">
               <span className="flex items-center gap-1.5">

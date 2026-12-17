@@ -8,7 +8,8 @@ interface GtfsWorkbenchProps {
   feeds: GtfsFeed[];
   activeFeedId: string;
   crowdMultiplier: number;
-  delayMinutes: number;
+  delayMinutes?: number;
+  tickPhase?: number;
   onSelectFeed: (id: string) => void;
   onAddUploadedFeed: (feed: GtfsFeed) => void;
 }
@@ -17,10 +18,12 @@ export const GtfsWorkbench: React.FC<GtfsWorkbenchProps> = ({
   feeds,
   activeFeedId,
   crowdMultiplier,
-  delayMinutes,
+  delayMinutes = 0,
+  tickPhase = 0,
   onSelectFeed,
   onAddUploadedFeed
 }) => {
+  const [scope, setScope] = useState<'all' | 'india' | 'international'>('all');
   const [search, setSearch] = useState('');
   const [groupFilter, setGroupFilter] = useState('all');
   const [parseStatus, setParseStatus] = useState(
@@ -32,38 +35,42 @@ export const GtfsWorkbench: React.FC<GtfsWorkbenchProps> = ({
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
     return feeds.filter(f => {
+      if (scope === 'india' && f.scope === 'international') return false;
+      if (scope === 'international' && f.scope !== 'international') return false;
       if (groupFilter === 'fares') {
         if (!f.hasFares && !f.hasFrequencies) return false;
       } else if (groupFilter !== 'all' && f.group !== groupFilter) {
         return false;
       }
       if (!q) return true;
-      const hay = `${f.name} ${f.agency} ${f.city} ${f.state} ${f.region} ${f.fareRange}`.toLowerCase();
+      const hay = `${f.name} ${f.agency} ${f.city} ${f.state} ${f.country || ''} ${f.region} ${f.fareRange}`.toLowerCase();
       return hay.includes(q);
     });
-  }, [feeds, search, groupFilter]);
+  }, [feeds, scope, search, groupFilter]);
 
   const activeFeed = useMemo(
     () => filtered.find(f => f.id === activeFeedId) || filtered[0] || feeds[0],
     [filtered, activeFeedId, feeds]
   );
 
-  const activeCrowd = getGtfsFeedCrowd(activeFeed, crowdMultiplier);
+  const activeCrowd = getGtfsFeedCrowd(activeFeed, crowdMultiplier, tickPhase);
 
   const matrixStats = useMemo(() => {
     if (!filtered.length) return null;
-    const items = filtered.map(f => ({ feed: f, cr: getGtfsFeedCrowd(f, crowdMultiplier) }));
+    const items = filtered.map(f => ({ feed: f, cr: getGtfsFeedCrowd(f, crowdMultiplier, tickPhase) }));
     const avgPct = Math.round(items.reduce((s, x) => s + x.cr.pct, 0) / items.length);
     const totalPax = items.reduce((s, x) => s + x.cr.estPassengers, 0);
+    const totalCap = items.reduce((s, x) => s + x.cr.networkCapacity, 0);
     const sorted = [...items].sort((a, b) => a.cr.pct - b.cr.pct);
     return {
       items,
       avgPct,
       totalPax,
+      totalCap,
       quietest: sorted[0],
       busiest: sorted[sorted.length - 1]
     };
-  }, [filtered, crowdMultiplier]);
+  }, [filtered, crowdMultiplier, tickPhase]);
 
   const handleZipFile = async (file: File) => {
     setParseBadge('Parsing…');
@@ -170,26 +177,48 @@ export const GtfsWorkbench: React.FC<GtfsWorkbenchProps> = ({
         <div>
           <h2 className="font-bold text-base sm:text-lg text-slate-900 dark:text-slate-100 flex items-center gap-2">
             <Archive className="w-5 h-5 text-pink-600 dark:text-pink-400" />
-            <span>City Bus &amp; Local Transit Crowds ({feeds.length} Networks)</span>
+            <span>City Bus &amp; Coach Crowding ({feeds.length} Networks)</span>
           </h2>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-            Check how crowded city buses and local transit routes are across India, or drop a schedule .zip file.
+            Check exact bus riders, free seats, and fares across India and major international cities, or drop a schedule .zip file.
           </p>
         </div>
-        <label className="cursor-pointer px-3.5 py-2 rounded-xl bg-pink-600 hover:bg-pink-700 text-white text-xs font-semibold inline-flex items-center gap-1.5 shrink-0 transition-colors">
-          <Upload className="w-4 h-4" />
-          <span>Upload Schedule .zip</span>
-          <input
-            type="file"
-            accept=".zip,application/zip"
-            className="hidden"
-            onChange={e => {
-              const f = e.target.files?.[0];
-              if (f) handleZipFile(f);
-              e.target.value = '';
-            }}
-          />
-        </label>
+        <div className="flex flex-wrap items-center gap-2 shrink-0">
+          <div className="inline-flex rounded-lg p-1 bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs">
+            {(
+              [
+                ['all', `All (${feeds.length})`],
+                ['india', `India (${feeds.filter(f => f.scope !== 'international').length})`],
+                ['international', `International (${feeds.filter(f => f.scope === 'international').length})`]
+              ] as const
+            ).map(([k, lbl]) => (
+              <button
+                key={k}
+                type="button"
+                onClick={() => setScope(k)}
+                className={`px-2.5 py-1 rounded-md font-semibold whitespace-nowrap shrink-0 transition-colors ${
+                  scope === k ? 'bg-pink-600 text-white' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                }`}
+              >
+                {lbl}
+              </button>
+            ))}
+          </div>
+          <label className="cursor-pointer px-3.5 py-2 rounded-xl bg-pink-600 hover:bg-pink-700 text-white text-xs font-semibold inline-flex items-center gap-1.5 shrink-0 transition-colors">
+            <Upload className="w-4 h-4" />
+            <span>Upload .zip</span>
+            <input
+              type="file"
+              accept=".zip,application/zip"
+              className="hidden"
+              onChange={e => {
+                const f = e.target.files?.[0];
+                if (f) handleZipFile(f);
+                e.target.value = '';
+              }}
+            />
+          </label>
+        </div>
       </div>
 
       {/* Filters */}
@@ -205,10 +234,10 @@ export const GtfsWorkbench: React.FC<GtfsWorkbenchProps> = ({
             className="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-xs text-slate-900 dark:text-slate-100"
           >
             {filtered.map(f => {
-              const cr = getGtfsFeedCrowd(f, crowdMultiplier);
+              const cr = getGtfsFeedCrowd(f, crowdMultiplier, tickPhase);
               return (
                 <option key={f.id} value={f.id}>
-                  {f.name} · {cr.city}, {cr.state} · {formatCount(cr.estPassengers)} riders ({cr.pct}%)
+                  {f.name} · {cr.city}, {f.scope === 'international' ? cr.country : cr.state} · {formatCount(cr.estPassengers)} of {formatCount(cr.networkCapacity)} ({cr.pct}%)
                 </option>
               );
             })}
@@ -217,14 +246,14 @@ export const GtfsWorkbench: React.FC<GtfsWorkbenchProps> = ({
 
         <div className="md:col-span-4">
           <label htmlFor="gtfs-search" className="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">
-            Search City, State, or Operator
+            Search City, Country, State, or Operator
           </label>
           <input
             id="gtfs-search"
             type="text"
             value={search}
             onChange={e => setSearch(e.target.value)}
-            placeholder="Search Delhi, Hyderabad, Kerala, bus..."
+            placeholder="Search London, NYC, Tokyo, Delhi, Hyderabad..."
             className="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-xs text-slate-900 dark:text-slate-100"
           />
         </div>
@@ -240,6 +269,7 @@ export const GtfsWorkbench: React.FC<GtfsWorkbenchProps> = ({
             className="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-xs text-slate-900 dark:text-slate-100"
           >
             <option value="all">All {feeds.length} Networks</option>
+            <option value="intl_bus">International City &amp; Coach Buses</option>
             <option value="state">State, Rail &amp; Multi-Modal</option>
             <option value="metro_gtfs">Metro, RRTS &amp; Suburban</option>
             <option value="batch1">City Bus Group 1–5</option>
@@ -261,13 +291,13 @@ export const GtfsWorkbench: React.FC<GtfsWorkbenchProps> = ({
             <div>
               <h3 className="text-xs font-bold text-slate-900 dark:text-slate-100 flex items-center gap-1.5">
                 <Users className="w-4 h-4 text-pink-600 dark:text-pink-400" />
-                <span>How Busy Each City Bus Network Is</span>
+                <span>How Busy Each Bus Network Is</span>
               </h3>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                Average {matrixStats.avgPct}% full · {formatCount(matrixStats.totalPax)} people riding · Least Crowded:{' '}
-                <strong className="text-emerald-600 dark:text-emerald-400">{matrixStats.quietest.feed.name}</strong> (
+              <p className="text-[11px] text-slate-500 dark:text-slate-400 font-mono tabular-nums">
+                Average {matrixStats.avgPct}% full · {formatCount(matrixStats.totalPax)} of {formatCount(matrixStats.totalCap)} people riding · Least Crowded:{' '}
+                <strong className="text-emerald-600 dark:text-emerald-400 font-sans">{matrixStats.quietest.feed.name}</strong> (
                 {matrixStats.quietest.cr.pct}%) · Most Crowded:{' '}
-                <strong className="text-rose-600 dark:text-rose-400">{matrixStats.busiest.feed.name}</strong> (
+                <strong className="text-rose-600 dark:text-rose-400 font-sans">{matrixStats.busiest.feed.name}</strong> (
                 {matrixStats.busiest.cr.pct}%)
               </p>
             </div>
@@ -290,10 +320,10 @@ export const GtfsWorkbench: React.FC<GtfsWorkbenchProps> = ({
                     <span className="font-black text-xs font-mono tabular-nums shrink-0">{cr.pct}%</span>
                   </div>
                   <div className="text-[10px] font-semibold truncate mt-0.5">
-                    {cr.city}, {cr.state}
+                    {cr.city}, {feed.scope === 'international' ? cr.country : cr.state}
                   </div>
                   <div className="text-[10px] mt-1 pt-1 border-t border-current/15 flex justify-between gap-1 font-mono tabular-nums">
-                    <span>{formatCount(cr.estPassengers)} people</span>
+                    <span>{formatCount(cr.estPassengers)} ppl</span>
                     <span>{cr.freeSeats} seats</span>
                   </div>
                 </button>
@@ -356,15 +386,17 @@ export const GtfsWorkbench: React.FC<GtfsWorkbenchProps> = ({
                 <strong className="font-mono tabular-nums">{formatBytes(activeFeed.totalBytes)}</strong>
               </div>
               <div className="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-                <span className="text-slate-500 block text-[10px]">City &amp; State</span>
+                <span className="text-slate-500 block text-[10px]">
+                  {activeFeed.scope === 'international' ? 'City & Country' : 'City & State'}
+                </span>
                 <strong>
-                  {activeCrowd.city}, {activeCrowd.state}
+                  {activeCrowd.city}, {activeFeed.scope === 'international' ? activeCrowd.country : activeCrowd.state}
                 </strong>
               </div>
               <div className="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
                 <span className="text-slate-500 block text-[10px]">People Riding Now</span>
                 <strong className="font-mono tabular-nums">
-                  {formatCount(activeCrowd.estPassengers)} ({activeCrowd.pct}%)
+                  {formatCount(activeCrowd.estPassengers)} of {formatCount(activeCrowd.networkCapacity)} ({activeCrowd.pct}%)
                 </strong>
               </div>
             </div>

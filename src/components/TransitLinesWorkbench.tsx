@@ -1,8 +1,8 @@
 import React, { useMemo, useState } from 'react';
-import { MapPin, Navigation, TrainFront, TrainTrack, Users } from 'lucide-react';
+import { Globe, MapPin, Navigation, TrainFront, TrainTrack, Users } from 'lucide-react';
 import {
-  INDIA_METRO_LINES,
-  INDIA_RAILWAY_LINES,
+  ALL_METRO_LINES,
+  ALL_RAILWAY_LINES,
   type IndiaTransitLine,
   type TransitLineMode
 } from '../data/metroRailNetwork';
@@ -15,7 +15,10 @@ interface TransitLinesWorkbenchProps {
   tickPhase: number;
   onSelectLine: (line: IndiaTransitLine, focusMap?: boolean) => void;
   onChangeMode: (mode: TransitLineMode) => void;
+  onRequestWorldView?: () => void;
 }
+
+type LineScope = 'all' | 'india' | 'international';
 
 export const TransitLinesWorkbench: React.FC<TransitLinesWorkbenchProps> = ({
   mode,
@@ -23,15 +26,17 @@ export const TransitLinesWorkbench: React.FC<TransitLinesWorkbenchProps> = ({
   crowdMultiplier,
   tickPhase,
   onSelectLine,
-  onChangeMode
+  onChangeMode,
+  onRequestWorldView
 }) => {
+  const [scope, setScope] = useState<LineScope>('all');
   const [search, setSearch] = useState('');
   const [regionFilter, setRegionFilter] = useState('all');
   const [loadFilter, setLoadFilter] = useState<'all' | 'low' | 'mid' | 'high'>('all');
 
   const metroEnriched = useMemo(
     () =>
-      INDIA_METRO_LINES.map(line => ({
+      ALL_METRO_LINES.map(line => ({
         line,
         crowd: getTransitLineCrowd(line, crowdMultiplier, tickPhase)
       })),
@@ -40,20 +45,32 @@ export const TransitLinesWorkbench: React.FC<TransitLinesWorkbenchProps> = ({
 
   const railEnriched = useMemo(
     () =>
-      INDIA_RAILWAY_LINES.map(line => ({
+      ALL_RAILWAY_LINES.map(line => ({
         line,
         crowd: getTransitLineCrowd(line, crowdMultiplier, tickPhase)
       })),
     [crowdMultiplier, tickPhase]
   );
 
-  const nationalTotals = useMemo(() => {
-    const mPeople = metroEnriched.reduce((s, x) => s + x.crowd.people, 0);
-    const mCap = metroEnriched.reduce((s, x) => s + x.crowd.capacity, 0);
-    const mTrains = INDIA_METRO_LINES.reduce((s, l) => s + l.activeTrains, 0);
-    const rPeople = railEnriched.reduce((s, x) => s + x.crowd.people, 0);
-    const rCap = railEnriched.reduce((s, x) => s + x.crowd.capacity, 0);
-    const rTrains = INDIA_RAILWAY_LINES.reduce((s, l) => s + l.activeTrains, 0);
+  const scopedMetro = useMemo(() => {
+    if (scope === 'india') return metroEnriched.filter(x => x.line.scope !== 'international');
+    if (scope === 'international') return metroEnriched.filter(x => x.line.scope === 'international');
+    return metroEnriched;
+  }, [metroEnriched, scope]);
+
+  const scopedRail = useMemo(() => {
+    if (scope === 'india') return railEnriched.filter(x => x.line.scope !== 'international');
+    if (scope === 'international') return railEnriched.filter(x => x.line.scope === 'international');
+    return railEnriched;
+  }, [railEnriched, scope]);
+
+  const totals = useMemo(() => {
+    const mPeople = scopedMetro.reduce((s, x) => s + x.crowd.people, 0);
+    const mCap = scopedMetro.reduce((s, x) => s + x.crowd.capacity, 0);
+    const mTrains = scopedMetro.reduce((s, x) => s + x.line.activeTrains, 0);
+    const rPeople = scopedRail.reduce((s, x) => s + x.crowd.people, 0);
+    const rCap = scopedRail.reduce((s, x) => s + x.crowd.capacity, 0);
+    const rTrains = scopedRail.reduce((s, x) => s + x.line.activeTrains, 0);
     return {
       mPeople,
       mCap,
@@ -64,9 +81,10 @@ export const TransitLinesWorkbench: React.FC<TransitLinesWorkbenchProps> = ({
       rPct: Math.round((rPeople / Math.max(1, rCap)) * 100),
       rTrains
     };
-  }, [metroEnriched, railEnriched]);
+  }, [scopedMetro, scopedRail]);
 
-  const activePool = mode === 'metro' ? metroEnriched : railEnriched;
+  const activePool = mode === 'metro' ? scopedMetro : scopedRail;
+  const fullModePool = mode === 'metro' ? metroEnriched : railEnriched;
 
   const regionOptions = useMemo(
     () => Array.from(new Set(activePool.map(x => x.line.cityOrZone))).sort((a, b) => a.localeCompare(b)),
@@ -81,7 +99,7 @@ export const TransitLinesWorkbench: React.FC<TransitLinesWorkbenchProps> = ({
       if (effectiveRegion !== 'all' && line.cityOrZone !== effectiveRegion) return false;
       if (loadFilter !== 'all' && crowd.severity !== loadFilter) return false;
       if (!q) return true;
-      const hay = `${line.name} ${line.shortName} ${line.system} ${line.cityOrZone} ${line.states} ${line.keyStations.join(' ')}`.toLowerCase();
+      const hay = `${line.name} ${line.shortName} ${line.system} ${line.cityOrZone} ${line.states} ${line.region || ''} ${line.keyStations.join(' ')}`.toLowerCase();
       return hay.includes(q);
     });
   }, [activePool, effectiveRegion, loadFilter, search]);
@@ -91,13 +109,15 @@ export const TransitLinesWorkbench: React.FC<TransitLinesWorkbenchProps> = ({
   const busiest = sortedByPct[sortedByPct.length - 1];
 
   const activeEntry = useMemo(
-    () => activePool.find(x => x.line.id === selectedLineId) || activePool[0],
-    [activePool, selectedLineId]
+    () => fullModePool.find(x => x.line.id === selectedLineId) || activePool[0] || fullModePool[0],
+    [fullModePool, activePool, selectedLineId]
   );
+
+  const scopeLabel = scope === 'india' ? 'India' : scope === 'international' ? 'International' : 'India & World';
 
   return (
     <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-5 space-y-4">
-      {/* Header + National Exact People Totals */}
+      {/* Header + Scope + Exact People Totals */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-3">
         <div>
           <h2 className="font-bold text-base sm:text-lg text-slate-900 dark:text-slate-100 flex items-center gap-2">
@@ -106,24 +126,53 @@ export const TransitLinesWorkbench: React.FC<TransitLinesWorkbenchProps> = ({
             ) : (
               <TrainTrack className="w-5 h-5 text-pink-600 dark:text-pink-400" />
             )}
-            <span>All Metro &amp; Railway Lines in India</span>
+            <span>India &amp; International Metro &amp; Railway Lines</span>
           </h2>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-            Metro across India:{' '}
+            Metro ({scopeLabel}):{' '}
             <strong className="font-mono tabular-nums text-slate-900 dark:text-slate-100">
-              {formatCount(nationalTotals.mPeople)} of {formatCount(nationalTotals.mCap)} people
+              {formatCount(totals.mPeople)} of {formatCount(totals.mCap)} people
             </strong>{' '}
-            ({nationalTotals.mPct}% full across {nationalTotals.mTrains} trains)
+            ({totals.mPct}% full across {totals.mTrains} trains)
             <span className="mx-1.5" aria-hidden="true">·</span>
-            Indian Railways:{' '}
+            Railways ({scopeLabel}):{' '}
             <strong className="font-mono tabular-nums text-slate-900 dark:text-slate-100">
-              {formatCount(nationalTotals.rPeople)} of {formatCount(nationalTotals.rCap)} people
+              {formatCount(totals.rPeople)} of {formatCount(totals.rCap)} people
             </strong>{' '}
-            ({nationalTotals.rPct}% full across {nationalTotals.rTrains} trains)
+            ({totals.rPct}% full across {totals.rTrains} trains)
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2 shrink-0">
+          <div className="inline-flex rounded-lg p-1 bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+            {(
+              [
+                ['all', 'All'],
+                ['india', 'India'],
+                ['international', 'International']
+              ] as const
+            ).map(([val, lbl]) => (
+              <button
+                key={val}
+                type="button"
+                onClick={() => {
+                  setScope(val);
+                  setRegionFilter('all');
+                  if (val === 'international' && onRequestWorldView) {
+                    onRequestWorldView();
+                  }
+                }}
+                className={`px-2.5 py-1 rounded-md text-xs font-semibold whitespace-nowrap shrink-0 transition-colors ${
+                  scope === val
+                    ? 'bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900'
+                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
+                }`}
+              >
+                {lbl}
+              </button>
+            ))}
+          </div>
+
           <div className="inline-flex rounded-lg p-1 bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
             <button
               type="button"
@@ -131,13 +180,13 @@ export const TransitLinesWorkbench: React.FC<TransitLinesWorkbenchProps> = ({
                 setRegionFilter('all');
                 onChangeMode('metro');
               }}
-              className={`px-3 py-1.5 rounded-md text-xs font-semibold whitespace-nowrap shrink-0 transition-colors ${
+              className={`px-3 py-1 rounded-md text-xs font-semibold whitespace-nowrap shrink-0 transition-colors ${
                 mode === 'metro'
                   ? 'bg-pink-600 text-white'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
               }`}
             >
-              Metro Lines ({INDIA_METRO_LINES.length})
+              Metro Lines ({scopedMetro.length})
             </button>
             <button
               type="button"
@@ -145,13 +194,13 @@ export const TransitLinesWorkbench: React.FC<TransitLinesWorkbenchProps> = ({
                 setRegionFilter('all');
                 onChangeMode('rail');
               }}
-              className={`px-3 py-1.5 rounded-md text-xs font-semibold whitespace-nowrap shrink-0 transition-colors ${
+              className={`px-3 py-1 rounded-md text-xs font-semibold whitespace-nowrap shrink-0 transition-colors ${
                 mode === 'rail'
                   ? 'bg-pink-600 text-white'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
               }`}
             >
-              Railway Lines ({INDIA_RAILWAY_LINES.length})
+              Railway Lines ({scopedRail.length})
             </button>
           </div>
         </div>
@@ -161,21 +210,25 @@ export const TransitLinesWorkbench: React.FC<TransitLinesWorkbenchProps> = ({
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-end">
         <div className="lg:col-span-4">
           <label htmlFor="line-search" className="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">
-            Find a Line, City, or Station
+            Find a Line, City, Country or Station
           </label>
           <input
             id="line-search"
             type="text"
             value={search}
             onChange={e => setSearch(e.target.value)}
-            placeholder={mode === 'metro' ? 'Yellow Line, Mumbai, Bengaluru, Kochi...' : 'Konkan, Howrah, Northern, Kashmir, Mumbai...'}
+            placeholder={
+              mode === 'metro'
+                ? 'Yellow Line, Elizabeth Line, Yamanote, New York, Paris...'
+                : 'Shinkansen, Eurostar, Amtrak, TGV, Konkan, Howrah...'
+            }
             className="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-xs text-slate-900 dark:text-slate-100"
           />
         </div>
 
         <div className="lg:col-span-3">
           <label htmlFor="line-region-filter" className="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">
-            {mode === 'metro' ? 'City' : 'Railway Region'}
+            {mode === 'metro' ? 'City' : 'Railway Region / Country'}
           </label>
           <select
             id="line-region-filter"
@@ -242,6 +295,7 @@ export const TransitLinesWorkbench: React.FC<TransitLinesWorkbenchProps> = ({
                   style={{ backgroundColor: activeEntry.line.colorHex }}
                   aria-hidden="true"
                 />
+                {activeEntry.line.scope === 'international' && <Globe className="w-3.5 h-3.5 text-sky-500 shrink-0" />}
                 <h3 className="font-bold text-sm text-slate-900 dark:text-slate-100 truncate">
                   {activeEntry.line.name}
                 </h3>
@@ -311,7 +365,7 @@ export const TransitLinesWorkbench: React.FC<TransitLinesWorkbenchProps> = ({
           <span className="font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
             <Users className="w-4 h-4 text-pink-600 dark:text-pink-400" />
             <span>
-              {mode === 'metro' ? 'All Metro Lines' : 'All Railway Lines'} ({filtered.length} shown)
+              {mode === 'metro' ? 'Metro Lines' : 'Railway Lines'} ({filtered.length} shown)
             </span>
           </span>
           <span className="text-[11px]">Click any line to see its coaches &amp; zoom on the map</span>
@@ -328,6 +382,7 @@ export const TransitLinesWorkbench: React.FC<TransitLinesWorkbenchProps> = ({
                 setSearch('');
                 setRegionFilter('all');
                 setLoadFilter('all');
+                setScope('all');
               }}
               className="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-semibold text-slate-800 dark:text-slate-200"
             >
@@ -374,3 +429,4 @@ export const TransitLinesWorkbench: React.FC<TransitLinesWorkbenchProps> = ({
     </section>
   );
 };
+

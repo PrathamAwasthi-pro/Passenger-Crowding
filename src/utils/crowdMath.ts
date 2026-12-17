@@ -1,5 +1,11 @@
-import { INDIA_AIRPORTS, type GtfsFeed, type HubConfig, type HubKey, type IndiaAirport, type LiveAircraft, type LiveRailRow, type VehicleService, type ZoneMetric } from '../data/transitData';
+import { ALL_AIRPORTS, type GtfsFeed, type HubConfig, type HubKey, type IndiaAirport, type LiveAircraft, type LiveRailRow, type VehicleService, type ZoneMetric } from '../data/transitData';
 import type { IndiaTransitLine } from '../data/metroRailNetwork';
+import {
+  INTERNATIONAL_AIRPORTS,
+  INTERNATIONAL_BUS_NETWORKS,
+  INTERNATIONAL_METRO_LINES,
+  INTERNATIONAL_RAILWAY_LINES
+} from '../data/internationalTransit';
 
 export type CrowdSeverity = 'low' | 'mid' | 'high';
 
@@ -118,30 +124,47 @@ export function computeVehiclePeople(v: VehicleService, crowdMultiplier: number,
   };
 }
 
-export function getGtfsFeedCrowd(feed: GtfsFeed, crowdMultiplier: number) {
+export function getGtfsFeedCrowd(feed: GtfsFeed, crowdMultiplier: number, tickPhase = 0) {
   const h = netHash(feed.id || feed.name || 'gtfs');
-  const base = 36 + (h % 52);
-  const pct = scaleDensity(base, crowdMultiplier);
+  const routeAvg =
+    feed.routes?.length > 0
+      ? Math.round(feed.routes.reduce((s, r) => s + r.density, 0) / feed.routes.length)
+      : 36 + (h % 52);
+  const wave = Math.sin(tickPhase * 0.42 + (h % 628) / 100) * 2.6;
+  const pct = Math.max(10, Math.min(98, Math.round(scaleDensity(routeAvg, crowdMultiplier) + wave)));
   const sev = crowdSeverity(pct);
-  const totalCap = 64;
-  const occupied = Math.max(4, Math.min(92, Math.round((pct / 100) * 76)));
-  const freeSeats = Math.max(0, Math.min(44, Math.round(((100 - Math.min(95, pct)) / 100) * 44)));
-  const standing = Math.max(0, occupied - (44 - freeSeats));
-  const estPassengers = Math.round((pct / 100) * (1400 + (h % 2600)));
+  const isIntl = feed.scope === 'international';
+  const busCapacity =
+    feed.routes?.[0]?.capacity && feed.routes[0].capacity > 0 && feed.routes[0].capacity <= 220
+      ? feed.routes[0].capacity
+      : isIntl
+      ? 86
+      : 64;
+  const occupied = Math.max(6, Math.min(busCapacity, Math.round((pct / 100) * busCapacity)));
+  const seatsTotal = Math.round(busCapacity * 0.56);
+  const freeSeats = Math.max(0, Math.min(seatsTotal, Math.round(((100 - Math.min(95, pct)) / 100) * seatsTotal)));
+  const standing = Math.max(0, occupied - (seatsTotal - freeSeats));
+  const networkCapacity = isIntl ? 4800 + (h % 5200) : 1600 + (h % 2600);
+  const estPassengers = Math.min(networkCapacity, Math.round((pct / 100) * networkCapacity));
   return {
     pct,
     severity: sev,
     style: CROWD_STYLES[sev],
     freeSeats,
     standing,
+    occupied,
     estPassengers,
-    totalCap,
+    networkCapacity,
+    totalCap: busCapacity,
+    busCapacity,
     city: feed.city || 'India',
-    state: feed.state || 'Multi-State'
+    state: feed.state || 'Multi-State',
+    country: feed.country || 'India',
+    scope: (feed.scope || 'india') as 'india' | 'international'
   };
 }
 
-const AIRPORT_CAP_BY_IATA = new Map<string, number>(INDIA_AIRPORTS.map(a => [a.iata, a.capacity]));
+const AIRPORT_CAP_BY_IATA = new Map<string, number>(ALL_AIRPORTS.map(a => [a.iata, a.capacity]));
 
 export function computeMapEntityCrowd(
   entityId: string,
@@ -193,10 +216,11 @@ export function getAirportCrowd(airport: IndiaAirport, crowdMultiplier: number) 
   const digiyatraWaitMin = Math.max(2, Math.min(14, Math.round(pct * 0.08)));
   const generalSecWaitMin = Math.max(5, Math.min(42, Math.round(pct * 0.32 + (h % 5))));
 
+  const isIntlScope = airport.scope === 'international';
   const zones: ZoneMetric[] = [
     {
       name: 'Security 1',
-      cabin: 'DigiYatra e-Gate',
+      cabin: isIntlScope ? 'Biometric / e-Passport Lane' : 'DigiYatra e-Gate',
       density: Math.max(10, Math.round(baseDensity * 0.42)),
       zoneCapacity: Math.max(60, Math.round(airport.capacity * 0.06)),
       cabinCapacity: Math.max(60, Math.round(airport.capacity * 0.06)),
@@ -228,7 +252,7 @@ export function getAirportCrowd(airport: IndiaAirport, crowdMultiplier: number) 
     },
     {
       name: 'Pier A Gates',
-      cabin: airport.tier === 'regional' ? 'Regional Apron & Bus' : 'Domestic Boarding Gates',
+      cabin: isIntlScope ? 'Domestic & Regional Gates' : airport.tier === 'regional' ? 'Regional Apron & Bus' : 'Domestic Boarding Gates',
       density: Math.min(95, Math.round(baseDensity * 1.15)),
       zoneCapacity: Math.max(140, Math.round(airport.capacity * 0.28)),
       cabinCapacity: Math.max(140, Math.round(airport.capacity * 0.28)),
@@ -236,7 +260,7 @@ export function getAirportCrowd(airport: IndiaAirport, crowdMultiplier: number) 
     },
     {
       name: 'Pier B / Arrivals',
-      cabin: airport.tier === 'intl-major' || airport.tier === 'intl' ? 'Intl. Immigration & Concourse' : 'Baggage Claim & Arrival',
+      cabin: isIntlScope || airport.tier === 'intl-major' || airport.tier === 'intl' ? 'Intl. Immigration & Concourse' : 'Baggage Claim & Arrival',
       density: Math.max(14, Math.round(baseDensity * 0.72)),
       zoneCapacity: Math.max(100, Math.round(airport.capacity * 0.2)),
       cabinCapacity: Math.max(100, Math.round(airport.capacity * 0.2)),
@@ -268,14 +292,27 @@ export function getAirportCrowd(airport: IndiaAirport, crowdMultiplier: number) 
 
 export function generateAirportFlights(airport: IndiaAirport, crowdMultiplier: number, delayMinutes: number) {
   const h = netHash(`FLT_${airport.iata}`);
-  const carriers = [
-    { prefix: '6E', airline: 'IndiGo', cap: 186 },
-    { prefix: 'AI', airline: 'Air India', cap: airport.tier === 'intl-major' ? 256 : 180 },
-    { prefix: 'QP', airline: 'Akasa Air', cap: 189 },
-    { prefix: 'IX', airline: 'AI Express', cap: 186 },
-    { prefix: 'SG', airline: 'SpiceJet', cap: 189 }
-  ];
-  const hubs = ['DEL · New Delhi', 'BOM · Mumbai', 'BLR · Bengaluru', 'HYD · Hyderabad', 'MAA · Chennai', 'CCU · Kolkata', 'AMD · Ahmedabad', 'GOX · Goa Mopa'];
+  const isIntlScope = airport.scope === 'international';
+  const carriers = isIntlScope
+    ? [
+        { prefix: 'EK', airline: 'Emirates', cap: 360 },
+        { prefix: 'SQ', airline: 'Singapore Airlines', cap: 320 },
+        { prefix: 'BA', airline: 'British Airways', cap: 295 },
+        { prefix: 'LH', airline: 'Lufthansa', cap: 280 },
+        { prefix: 'UA', airline: 'United Airlines', cap: 270 },
+        { prefix: 'NH', airline: 'ANA', cap: 285 },
+        { prefix: 'QR', airline: 'Qatar Airways', cap: 310 }
+      ]
+    : [
+        { prefix: '6E', airline: 'IndiGo', cap: 186 },
+        { prefix: 'AI', airline: 'Air India', cap: airport.tier === 'intl-major' ? 256 : 180 },
+        { prefix: 'QP', airline: 'Akasa Air', cap: 189 },
+        { prefix: 'IX', airline: 'AI Express', cap: 186 },
+        { prefix: 'SG', airline: 'SpiceJet', cap: 189 }
+      ];
+  const hubs = isIntlScope
+    ? ['LHR · London Heathrow', 'DXB · Dubai', 'SIN · Singapore', 'JFK · New York', 'HND · Tokyo Haneda', 'CDG · Paris', 'FRA · Frankfurt', 'SYD · Sydney', 'DEL · New Delhi', 'BOM · Mumbai']
+    : ['DEL · New Delhi', 'BOM · Mumbai', 'BLR · Bengaluru', 'HYD · Hyderabad', 'MAA · Chennai', 'CCU · Kolkata', 'AMD · Ahmedabad', 'GOX · Goa Mopa'];
   const destinations = hubs.filter(d => !d.startsWith(airport.iata));
   const count = airport.tier === 'intl-major' ? 6 : airport.tier === 'intl' ? 5 : 4;
 
@@ -354,6 +391,7 @@ export function getTransitLineCrowd(line: IndiaTransitLine, crowdMultiplier: num
   const avgPerTrain = Math.round(people / Math.max(1, line.activeTrains));
   const trainCapacity = Math.round(line.capacity / Math.max(1, line.activeTrains));
 
+  const isIntlLine = line.scope === 'international';
   let units: LineUnitBreakdown[];
   if (line.mode === 'metro') {
     const coachCap = Math.max(220, Math.round(trainCapacity / 6));
@@ -361,11 +399,37 @@ export function getTransitLineCrowd(line: IndiaTransitLine, crowdMultiplier: num
     units = weights.map((w, idx) => {
       const cPct = Math.max(14, Math.min(98, Math.round(pct * w)));
       const cPeople = Math.min(coachCap, Math.round((cPct / 100) * coachCap));
+      const label = isIntlLine
+        ? idx === 0
+          ? 'Car 1 (Front)'
+          : idx === 5
+          ? 'Car 6 (Rear)'
+          : `Car ${idx + 1}`
+        : idx === 0
+        ? 'Coach 1 (Women)'
+        : `Coach ${idx + 1}`;
       return {
-        label: idx === 0 ? 'Coach 1 (Women)' : `Coach ${idx + 1}`,
+        label,
         people: cPeople,
         capacity: coachCap,
         pct: cPct
+      };
+    });
+  } else if (isIntlLine) {
+    const specs = [
+      { label: 'Standard / Open', share: 0.44, w: 1.15 },
+      { label: 'Reserved Economy', share: 0.32, w: 0.98 },
+      { label: 'Business / Quiet Car', share: 0.16, w: 0.78 },
+      { label: 'First Class Lounge', share: 0.08, w: 0.58 }
+    ];
+    units = specs.map(sp => {
+      const uCap = Math.max(100, Math.round(line.capacity * sp.share));
+      const uPct = Math.max(16, Math.min(99, Math.round(pct * sp.w)));
+      return {
+        label: sp.label,
+        people: Math.min(uCap, Math.round((uPct / 100) * uCap)),
+        capacity: uCap,
+        pct: uPct
       };
     });
   } else {
@@ -419,3 +483,70 @@ export function getTransitLineCrowd(line: IndiaTransitLine, crowdMultiplier: num
   };
 }
 
+export function getInternationalModalSummary(crowdMultiplier: number, tickPhase = 0) {
+  const metroPeople = INTERNATIONAL_METRO_LINES.reduce(
+    (sum, line) => sum + getTransitLineCrowd(line, crowdMultiplier, tickPhase).people,
+    0
+  );
+  const metroCap = INTERNATIONAL_METRO_LINES.reduce((sum, line) => sum + line.capacity, 0);
+  const metroTrains = INTERNATIONAL_METRO_LINES.reduce((sum, line) => sum + line.activeTrains, 0);
+
+  const railPeople = INTERNATIONAL_RAILWAY_LINES.reduce(
+    (sum, line) => sum + getTransitLineCrowd(line, crowdMultiplier, tickPhase).people,
+    0
+  );
+  const railCap = INTERNATIONAL_RAILWAY_LINES.reduce((sum, line) => sum + line.capacity, 0);
+  const railTrains = INTERNATIONAL_RAILWAY_LINES.reduce((sum, line) => sum + line.activeTrains, 0);
+
+  const airportPeople = INTERNATIONAL_AIRPORTS.reduce(
+    (sum, ap) => sum + getAirportCrowd(ap, crowdMultiplier).people,
+    0
+  );
+  const airportCap = INTERNATIONAL_AIRPORTS.reduce((sum, ap) => sum + ap.capacity, 0);
+
+  const busPeople = INTERNATIONAL_BUS_NETWORKS.reduce(
+    (sum, feed) => sum + getGtfsFeedCrowd(feed, crowdMultiplier, tickPhase).estPassengers,
+    0
+  );
+  const busCap = INTERNATIONAL_BUS_NETWORKS.reduce(
+    (sum, feed) => sum + getGtfsFeedCrowd(feed, crowdMultiplier, tickPhase).networkCapacity,
+    0
+  );
+
+  const totalPeople = metroPeople + railPeople + airportPeople + busPeople;
+  const totalCapacity = metroCap + railCap + airportCap + busCap;
+
+  return {
+    metro: {
+      lines: INTERNATIONAL_METRO_LINES.length,
+      trains: metroTrains,
+      people: metroPeople,
+      capacity: metroCap,
+      pct: Math.round((metroPeople / Math.max(1, metroCap)) * 100)
+    },
+    rail: {
+      lines: INTERNATIONAL_RAILWAY_LINES.length,
+      trains: railTrains,
+      people: railPeople,
+      capacity: railCap,
+      pct: Math.round((railPeople / Math.max(1, railCap)) * 100)
+    },
+    airport: {
+      airports: INTERNATIONAL_AIRPORTS.length,
+      people: airportPeople,
+      capacity: airportCap,
+      pct: Math.round((airportPeople / Math.max(1, airportCap)) * 100)
+    },
+    bus: {
+      networks: INTERNATIONAL_BUS_NETWORKS.length,
+      people: busPeople,
+      capacity: busCap,
+      pct: Math.round((busPeople / Math.max(1, busCap)) * 100)
+    },
+    total: {
+      people: totalPeople,
+      capacity: totalCapacity,
+      pct: Math.round((totalPeople / Math.max(1, totalCapacity)) * 100)
+    }
+  };
+}

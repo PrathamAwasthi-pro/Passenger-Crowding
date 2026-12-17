@@ -1,3 +1,5 @@
+import { INTERNATIONAL_AIRPORTS, INTERNATIONAL_BUS_NETWORKS } from './internationalTransit';
+
 export type HubKey = 'metro' | 'train' | 'airport' | 'gtfs';
 export type AirportTier = 'intl-major' | 'intl' | 'domestic' | 'regional';
 
@@ -6,6 +8,9 @@ export interface IndiaAirport {
   name: string;
   city: string;
   state: string;
+  country?: string;
+  region?: string;
+  scope?: 'india' | 'international';
   lat: number;
   lon: number;
   tier: AirportTier;
@@ -103,7 +108,9 @@ export interface GtfsFeed {
   agency: string;
   city: string;
   state: string;
+  country?: string;
   region: string;
+  scope?: 'india' | 'international';
   center: [number, number];
   compressedBytes: number;
   totalBytes: number;
@@ -529,7 +536,12 @@ export const INDIA_AIRPORTS: IndiaAirport[] = [
   { iata: 'CBD', name: 'Car Nicobar Air Force Base (Civil)', city: 'Car Nicobar', state: 'Andaman & Nicobar', lat: 9.1526, lon: 92.8196, tier: 'regional', capacity: 600, terminals: 1 }
 ];
 
-export const NET_SEED_AIRPORTS: [string, string, number, number][] = INDIA_AIRPORTS.map(a => [
+export const ALL_AIRPORTS: IndiaAirport[] = [
+  ...INDIA_AIRPORTS,
+  ...INTERNATIONAL_AIRPORTS
+];
+
+export const NET_SEED_AIRPORTS: [string, string, number, number][] = ALL_AIRPORTS.map(a => [
   a.iata,
   a.name,
   a.lat,
@@ -946,3 +958,5 @@ function buildBusBatchCatalog(): GtfsFeed[] {
 }
 
 export const GTFS_CATALOG: GtfsFeed[] = [...CORE_GTFS, ...buildBusBatchCatalog()];
+
+export const ALL_GTFS_CATALOG: GtfsFeed[] = [...GTFS_CATALOG, ...INTERNATIONAL_BUS_NETWORKS];

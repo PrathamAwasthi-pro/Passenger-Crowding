@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   Bus,
   Cpu,
+  Globe,
   Monitor,
   Moon,
   Pause,
@@ -14,10 +15,10 @@ import {
   X
 } from 'lucide-react';
 import {
+  ALL_AIRPORTS,
+  ALL_GTFS_CATALOG,
   BASE_HUBS,
   CITIES,
-  GTFS_CATALOG,
-  INDIA_AIRPORTS,
   type GtfsFeed,
   type HubConfig,
   type HubKey,
@@ -46,10 +47,12 @@ import { TrainLiveWorkbench } from './components/TrainLiveWorkbench';
 import { TransitLinesWorkbench } from './components/TransitLinesWorkbench';
 import { OccupancyChart } from './components/OccupancyChart';
 import { LensChat } from './components/LensChat';
+import { InternationalScreen } from './components/InternationalScreen';
 import {
-  ALL_INDIA_TRANSIT_LINES,
+  ALL_METRO_LINES,
+  ALL_RAILWAY_LINES,
+  ALL_TRANSIT_LINES,
   INDIA_METRO_LINES,
-  INDIA_RAILWAY_LINES,
   type IndiaTransitLine,
   type TransitLineMode
 } from './data/metroRailNetwork';
@@ -61,7 +64,7 @@ function cloneHubs(): Record<HubKey, HubConfig> {
 }
 
 function buildAirportHubFromIata(baseAirport: HubConfig, iata: string, crowdMultiplier = 0.45, delayMinutes = 0): HubConfig {
-  const meta = INDIA_AIRPORTS.find(a => a.iata === iata) || INDIA_AIRPORTS[0];
+  const meta = ALL_AIRPORTS.find(a => a.iata === iata) || ALL_AIRPORTS[0];
   const cr = getAirportCrowd(meta, crowdMultiplier);
   const flights = generateAirportFlights(meta, crowdMultiplier, delayMinutes);
   return {
@@ -70,9 +73,9 @@ function buildAirportHubFromIata(baseAirport: HubConfig, iata: string, crowdMult
     short: meta.terminals > 1 ? `${meta.iata} T1–T${meta.terminals}` : meta.iata,
     iata: meta.iata,
     city: meta.city,
-    area: `${meta.city}, ${meta.state}`,
+    area: meta.country ? `${meta.city}, ${meta.country}` : `${meta.city}, ${meta.state}`,
     coords: [meta.lat, meta.lon],
-    zoom: 12,
+    zoom: 11,
     bbox: {
       lamin: Number((meta.lat - 0.25).toFixed(4)),
       lamax: Number((meta.lat + 0.25).toFixed(4)),
@@ -165,6 +168,7 @@ export default function App() {
   });
 
   const [isDark, setIsDark] = useState(true);
+  const [screen, setScreen] = useState<'india' | 'international'>('india');
   const [currentHub, setCurrentHub] = useState<HubKey>('metro');
   const [cityId, setCityId] = useState('delhi');
   const [hubs, setHubs] = useState<Record<HubKey, HubConfig>>(() => buildCityHubs('delhi'));
@@ -173,10 +177,11 @@ export default function App() {
   const [liveTickEnabled, setLiveTickEnabled] = useState(true);
   const [sensorPanelOpen, setSensorPanelOpen] = useState(false);
   const [indiaMode, setIndiaMode] = useState(true);
+  const [worldMode, setWorldMode] = useState(false);
   const [railradarConfigured, setRailradarConfigured] = useState<boolean | null>(null);
 
   const [uploadedGtfs, setUploadedGtfs] = useState<GtfsFeed[]>([]);
-  const [activeGtfsId, setActiveGtfsId] = useState<string>(GTFS_CATALOG[0].id);
+  const [activeGtfsId, setActiveGtfsId] = useState<string>(ALL_GTFS_CATALOG[0].id);
   const [selectedAirportIata, setSelectedAirportIata] = useState<string>('DEL');
   const [tickPhase, setTickPhase] = useState<number>(0);
   const [lineDirectoryMode, setLineDirectoryMode] = useState<TransitLineMode>('metro');
@@ -197,7 +202,7 @@ export default function App() {
     updated: number | null;
   }>({ status: 'idle', aircraft: null, error: null, updated: null });
 
-  const allGtfsFeeds = useMemo(() => [...uploadedGtfs, ...GTFS_CATALOG], [uploadedGtfs]);
+  const allGtfsFeeds = useMemo(() => [...uploadedGtfs, ...ALL_GTFS_CATALOG], [uploadedGtfs]);
   const activeGtfsFeed = useMemo(
     () => allGtfsFeeds.find(f => f.id === activeGtfsId) || allGtfsFeeds[0],
     [allGtfsFeeds, activeGtfsId]
@@ -391,12 +396,14 @@ export default function App() {
   );
 
   const handleCityChange = (nextCityId: string) => {
+    setScreen('india');
     setCityId(nextCityId);
     const nextHubs = buildCityHubs(nextCityId);
     const cityAirportIata = nextHubs.airport.iata || 'DEL';
     setSelectedAirportIata(cityAirportIata);
     setHubs(nextHubs);
     setIndiaMode(false);
+    setWorldMode(false);
     setLiveTrain({ status: 'idle', rows: null, error: null, updated: null });
     setLiveAirport({ status: 'idle', aircraft: null, error: null, updated: null });
     if (currentHub === 'airport') fetchFlights(nextHubs.airport);
@@ -414,6 +421,7 @@ export default function App() {
       }));
       setCurrentHub('airport');
       setIndiaMode(false);
+      setWorldMode(false);
       setLiveAirport({ status: 'idle', aircraft: null, error: null, updated: null });
       fetchFlights(nextAirport);
     },
@@ -421,17 +429,19 @@ export default function App() {
   );
 
   const handleSwitchHub = (hubKey: HubKey) => {
+    setScreen('india');
     setCurrentHub(hubKey);
     setIndiaMode(false);
+    setWorldMode(false);
     if (hubKey === 'metro') {
       setLineDirectoryMode('metro');
       setSelectedLineId(prev =>
-        INDIA_METRO_LINES.some(l => l.id === prev) ? prev : INDIA_METRO_LINES[0].id
+        ALL_METRO_LINES.some(l => l.id === prev) ? prev : ALL_METRO_LINES[0].id
       );
     } else if (hubKey === 'train') {
       setLineDirectoryMode('rail');
       setSelectedLineId(prev =>
-        INDIA_RAILWAY_LINES.some(l => l.id === prev) ? prev : INDIA_RAILWAY_LINES[0].id
+        ALL_RAILWAY_LINES.some(l => l.id === prev) ? prev : ALL_RAILWAY_LINES[0].id
       );
     }
     if (hubKey === 'airport' && !liveAirport.aircraft) {
@@ -449,6 +459,7 @@ export default function App() {
       setCurrentHub(line.mode === 'metro' ? 'metro' : 'train');
       if (focusMap) {
         setIndiaMode(false);
+        setWorldMode(false);
         setLineFocusTick(t => t + 1);
       }
       if (line.mode === 'rail' && railradarConfigured !== false && !liveTrain.rows) {
@@ -459,7 +470,7 @@ export default function App() {
   );
 
   const selectedLine = useMemo(
-    () => ALL_INDIA_TRANSIT_LINES.find(l => l.id === selectedLineId) || null,
+    () => ALL_TRANSIT_LINES.find(l => l.id === selectedLineId) || null,
     [selectedLineId]
   );
 
@@ -503,6 +514,7 @@ export default function App() {
           href="#top"
           onClick={e => {
             e.preventDefault();
+            setWorldMode(false);
             setIndiaMode(true);
           }}
           className="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 dark:text-white whitespace-nowrap shrink-0"
@@ -515,11 +527,11 @@ export default function App() {
             [
               ['metro', 'Metro', TrainFront],
               ['train', 'Trains', TrainTrack],
-              ['airport', `Airports (${INDIA_AIRPORTS.length})`, PlaneTakeoff],
+              ['airport', `Airports (${ALL_AIRPORTS.length})`, PlaneTakeoff],
               ['gtfs', `Buses (${allGtfsFeeds.length})`, Bus]
             ] as const
           ).map(([key, label, Icon]) => {
-            const on = currentHub === key;
+            const on = screen === 'india' && currentHub === key;
             return (
               <button
                 key={key}
@@ -536,24 +548,40 @@ export default function App() {
               </button>
             );
           })}
+          <button
+            type="button"
+            onClick={() => setScreen('international')}
+            className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors ${
+              screen === 'international'
+                ? 'bg-pink-600 text-white shadow-sm'
+                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
+            }`}
+          >
+            <Globe className="w-3.5 h-3.5" />
+            <span>International</span>
+          </button>
         </nav>
 
         <div className="flex items-center gap-2 shrink-0">
-          <label htmlFor="city-select" className="sr-only">
-            Select Indian city
-          </label>
-          <select
-            id="city-select"
-            value={cityId}
-            onChange={e => handleCityChange(e.target.value)}
-            className="px-2.5 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-medium text-slate-900 dark:text-slate-100 border border-slate-200 dark:border-slate-700"
-          >
-            {CITIES.map(c => (
-              <option key={c.id} value={c.id}>
-                {c.name}
-              </option>
-            ))}
-          </select>
+          {screen === 'india' && (
+            <>
+              <label htmlFor="city-select" className="sr-only">
+                Select Indian city
+              </label>
+              <select
+                id="city-select"
+                value={cityId}
+                onChange={e => handleCityChange(e.target.value)}
+                className="px-2.5 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-medium text-slate-900 dark:text-slate-100 border border-slate-200 dark:border-slate-700"
+              >
+                {CITIES.map(c => (
+                  <option key={c.id} value={c.id}>
+                    {c.name}
+                  </option>
+                ))}
+              </select>
+            </>
+          )}
 
           <button
             type="button"
@@ -598,86 +626,39 @@ export default function App() {
 
       {/* Main Content */}
       <main id="top" className="flex-1 max-w-7xl w-full mx-auto p-3 sm:p-6 lg:p-8 space-y-5 pb-24 md:pb-8">
-        {/* Top 4 Summary Cards */}
-        <section className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-          <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
-            <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">
-              People at {activeHub.short}
-            </span>
-            <h3 className="text-xl sm:text-2xl font-extrabold font-mono tabular-nums mt-1 text-slate-900 dark:text-white">
-              {formatCount(activeHeadcount.people)}
-              <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
-                {' '}
-                of {formatCount(activeHeadcount.capacity)}
-              </span>
-            </h3>
-            <p className={`text-xs mt-1 font-semibold ${activeCrowdStyle.text}`}>
-              {activeHeadcount.pct}% full · {activeCrowdStyle.word}
-            </p>
+        {/* Screen Switcher Bar */}
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="inline-flex rounded-xl p-1 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-semibold">
+            <button
+              type="button"
+              onClick={() => setScreen('india')}
+              className={`px-3.5 py-1.5 rounded-lg whitespace-nowrap shrink-0 transition-colors ${
+                screen === 'india'
+                  ? 'bg-pink-600 text-white'
+                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+              }`}
+            >
+              India Transit Hub
+            </button>
+            <button
+              type="button"
+              onClick={() => setScreen('international')}
+              className={`px-3.5 py-1.5 rounded-lg flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors ${
+                screen === 'international'
+                  ? 'bg-pink-600 text-white'
+                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+              }`}
+            >
+              <Globe className="w-3.5 h-3.5" />
+              <span>International Screen (Metro · Rail · Airports · Buses)</span>
+            </button>
           </div>
+          <span className="text-[11px] text-slate-500 dark:text-slate-400 font-mono tabular-nums">
+            {liveTickEnabled ? 'Auto-updating every 10s' : 'Auto-refresh paused'}
+          </span>
+        </div>
 
-          <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
-            <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">
-              City Travel Total (All 3)
-            </span>
-            <h3 className="text-xl sm:text-2xl font-extrabold font-mono tabular-nums mt-1 text-slate-900 dark:text-white">
-              {formatCount(totalCityPeople)}
-              <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
-                {' '}
-                of {formatCount(totalCityCap)}
-              </span>
-            </h3>
-            <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1 font-mono tabular-nums truncate">
-              Metro {formatCount(crossModal.metro.people)} · Train {formatCount(crossModal.train.people)} · Air{' '}
-              {formatCount(crossModal.airport.people)}
-            </p>
-          </div>
-
-          <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
-            <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">
-              {currentHub === 'airport' ? 'Fastest Security Lane' : 'Least Crowded Spot'}
-            </span>
-            <h3 className="text-base sm:text-lg font-bold mt-1 text-pink-600 dark:text-pink-400 truncate">
-              {bestZone.z.cabin}
-            </h3>
-            <p className="text-xs text-slate-600 dark:text-slate-400 mt-1 font-mono tabular-nums truncate">
-              {formatCount(bestZone.m.zonePeople)} of {formatCount(bestZone.m.zoneCapacity)} people ({bestZone.m.pct}% full)
-            </p>
-          </div>
-
-          <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
-            <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">
-              {currentHub === 'airport' ? 'Planes Flying Nearby' : 'Next Departure'}
-            </span>
-            {currentHub === 'airport' ? (
-              <>
-                <h3 className="text-base sm:text-lg font-bold font-mono tabular-nums mt-1 text-amber-600 dark:text-amber-400 truncate">
-                  {liveAirport.aircraft
-                    ? `${liveAirport.aircraft.length} planes`
-                    : `${formatCount(crossModal.airport.people)} in terminal`}
-                </h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 font-mono tabular-nums truncate">
-                  {liveAirport.aircraft
-                    ? `~${formatCount(crossModal.airport.airbornePax)} people in the sky`
-                    : 'Checking nearby flights'}
-                </p>
-              </>
-            ) : (
-              <>
-                <h3 className="text-base sm:text-lg font-bold font-mono tabular-nums mt-1 text-amber-600 dark:text-amber-400 truncate">
-                  {firstVehicle ? `${firstVehicle.id} · ${clockIn(activeHub.vehicles[0].inMin + delayMinutes)}` : '—'}
-                </h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 font-mono tabular-nums truncate">
-                  {firstVehicle && firstVehicle.peopleCount != null && firstVehicle.capacity != null
-                    ? `${formatCount(firstVehicle.peopleCount)} of ${formatCount(firstVehicle.capacity)} people (${firstVehicle.density}% full)`
-                    : '—'}
-                </p>
-              </>
-            )}
-          </div>
-        </section>
-
-        {/* Crowd Settings Panel */}
+        {/* Crowd Settings Panel (shared across both screens) */}
         {sensorPanelOpen && (
           <section className="rounded-2xl border border-pink-300 dark:border-pink-500/40 bg-white dark:bg-slate-900 p-4 sm:p-5">
             <div className="flex items-center justify-between mb-4 border-b border-slate-200 dark:border-slate-800 pb-3">
@@ -757,13 +738,105 @@ export default function App() {
           </section>
         )}
 
-        {/* All-India Airports & Terminal Crowding Directory */}
+        {screen === 'international' ? (
+          <InternationalScreen
+            crowdMultiplier={crowdMultiplier}
+            delayMinutes={delayMinutes}
+            tickPhase={tickPhase}
+            isDark={isDark}
+          />
+        ) : (
+          <>
+        {/* Top 4 Summary Cards */}
+        <section className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+          <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
+            <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">
+              People at {activeHub.short}
+            </span>
+            <h3 className="text-xl sm:text-2xl font-extrabold font-mono tabular-nums mt-1 text-slate-900 dark:text-white">
+              {formatCount(activeHeadcount.people)}
+              <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                {' '}
+                of {formatCount(activeHeadcount.capacity)}
+              </span>
+            </h3>
+            <p className={`text-xs mt-1 font-semibold ${activeCrowdStyle.text}`}>
+              {activeHeadcount.pct}% full · {activeCrowdStyle.word}
+            </p>
+          </div>
+
+          <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
+            <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">
+              City Travel Total (All 3)
+            </span>
+            <h3 className="text-xl sm:text-2xl font-extrabold font-mono tabular-nums mt-1 text-slate-900 dark:text-white">
+              {formatCount(totalCityPeople)}
+              <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                {' '}
+                of {formatCount(totalCityCap)}
+              </span>
+            </h3>
+            <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1 font-mono tabular-nums truncate">
+              Metro {formatCount(crossModal.metro.people)} · Train {formatCount(crossModal.train.people)} · Air{' '}
+              {formatCount(crossModal.airport.people)}
+            </p>
+          </div>
+
+          <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
+            <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">
+              {currentHub === 'airport' ? 'Fastest Security Lane' : 'Least Crowded Spot'}
+            </span>
+            <h3 className="text-base sm:text-lg font-bold mt-1 text-pink-600 dark:text-pink-400 truncate">
+              {bestZone.z.cabin}
+            </h3>
+            <p className="text-xs text-slate-600 dark:text-slate-400 mt-1 font-mono tabular-nums truncate">
+              {formatCount(bestZone.m.zonePeople)} of {formatCount(bestZone.m.zoneCapacity)} people ({bestZone.m.pct}% full)
+            </p>
+          </div>
+
+          <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
+            <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">
+              {currentHub === 'airport' ? 'Planes Flying Nearby' : 'Next Departure'}
+            </span>
+            {currentHub === 'airport' ? (
+              <>
+                <h3 className="text-base sm:text-lg font-bold font-mono tabular-nums mt-1 text-amber-600 dark:text-amber-400 truncate">
+                  {liveAirport.aircraft
+                    ? `${liveAirport.aircraft.length} planes`
+                    : `${formatCount(crossModal.airport.people)} in terminal`}
+                </h3>
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 font-mono tabular-nums truncate">
+                  {liveAirport.aircraft
+                    ? `~${formatCount(crossModal.airport.airbornePax)} people in the sky`
+                    : 'Checking nearby flights'}
+                </p>
+              </>
+            ) : (
+              <>
+                <h3 className="text-base sm:text-lg font-bold font-mono tabular-nums mt-1 text-amber-600 dark:text-amber-400 truncate">
+                  {firstVehicle ? `${firstVehicle.id} · ${clockIn(activeHub.vehicles[0].inMin + delayMinutes)}` : '—'}
+                </h3>
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 font-mono tabular-nums truncate">
+                  {firstVehicle && firstVehicle.peopleCount != null && firstVehicle.capacity != null
+                    ? `${formatCount(firstVehicle.peopleCount)} of ${formatCount(firstVehicle.capacity)} people (${firstVehicle.density}% full)`
+                    : '—'}
+                </p>
+              </>
+            )}
+          </div>
+        </section>
+
+        {/* All India & International Airports Directory */}
         {currentHub === 'airport' && (
           <AirportWorkbench
             selectedIata={selectedAirportIata}
             crowdMultiplier={crowdMultiplier}
             liveAircraftCount={liveAirport.aircraft ? liveAirport.aircraft.length : null}
             onSelectAirport={handleSelectAirport}
+            onRequestWorldView={() => {
+              setIndiaMode(false);
+              setWorldMode(true);
+            }}
           />
         )}
 
@@ -775,7 +848,7 @@ export default function App() {
           />
         )}
 
-        {/* Pan-India Metro & Railway Lines Exact People & Coach Crowding */}
+        {/* India & International Metro & Railway Lines Exact People & Coach Crowding */}
         {(currentHub === 'metro' || currentHub === 'train') && (
           <TransitLinesWorkbench
             mode={lineDirectoryMode}
@@ -786,27 +859,34 @@ export default function App() {
             onChangeMode={nextMode => {
               setLineDirectoryMode(nextMode);
               setSelectedLineId(
-                nextMode === 'metro' ? INDIA_METRO_LINES[0].id : INDIA_RAILWAY_LINES[0].id
+                nextMode === 'metro' ? ALL_METRO_LINES[0].id : ALL_RAILWAY_LINES[0].id
               );
+            }}
+            onRequestWorldView={() => {
+              setIndiaMode(false);
+              setWorldMode(true);
             }}
           />
         )}
 
-        {/* Bus & GTFS 92-Feed Workbench */}
+        {/* Bus & GTFS Workbench */}
         {currentHub === 'gtfs' && (
           <GtfsWorkbench
             feeds={allGtfsFeeds}
             activeFeedId={activeGtfsFeed.id}
             crowdMultiplier={crowdMultiplier}
             delayMinutes={delayMinutes}
+            tickPhase={tickPhase}
             onSelectFeed={id => {
               setActiveGtfsId(id);
               setIndiaMode(false);
+              setWorldMode(false);
             }}
             onAddUploadedFeed={feed => {
               setUploadedGtfs(prev => [feed, ...prev]);
               setActiveGtfsId(feed.id);
               setIndiaMode(false);
+              setWorldMode(false);
             }}
           />
         )}
@@ -826,12 +906,20 @@ export default function App() {
               gtfsFeeds={allGtfsFeeds}
               activeGtfsFeed={activeGtfsFeed}
               indiaMode={indiaMode}
+              worldMode={worldMode}
               selectedAirportIata={selectedAirportIata}
               selectedLine={selectedLine}
               lineFocusTick={lineFocusTick}
               onSelectAirport={handleSelectAirport}
               onSelectLine={line => handleSelectLine(line, true)}
-              onSetIndiaMode={setIndiaMode}
+              onSetIndiaMode={v => {
+                setIndiaMode(v);
+                if (v) setWorldMode(false);
+              }}
+              onSetWorldMode={v => {
+                setWorldMode(v);
+                if (v) setIndiaMode(false);
+              }}
             />
 
             <ZoneCrowdingPanel
@@ -922,6 +1010,8 @@ export default function App() {
             </section>
           </div>
         </div>
+          </>
+        )}
       </main>
 
       {/* Mobile Bottom Nav */}
@@ -929,16 +1019,16 @@ export default function App() {
         className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800"
         aria-label="Mobile hub navigation"
       >
-        <div className="grid grid-cols-4">
+        <div className="grid grid-cols-5">
           {(
             [
               ['metro', 'Metro', TrainFront],
               ['train', 'Trains', TrainTrack],
               ['airport', 'Airports', PlaneTakeoff],
-              ['gtfs', `Buses (${allGtfsFeeds.length})`, Bus]
+              ['gtfs', 'Buses', Bus]
             ] as const
           ).map(([key, label, Icon]) => {
-            const on = currentHub === key;
+            const on = screen === 'india' && currentHub === key;
             return (
               <button
                 key={key}
@@ -953,6 +1043,18 @@ export default function App() {
               </button>
             );
           })}
+          <button
+            type="button"
+            onClick={() => setScreen('international')}
+            className={`flex flex-col items-center gap-1 py-2 text-[11px] font-semibold ${
+              screen === 'international'
+                ? 'text-pink-600 dark:text-pink-400'
+                : 'text-slate-500 dark:text-slate-400'
+            }`}
+          >
+            <Globe className="w-5 h-5" />
+            <span>Global</span>
+          </button>
         </div>
       </nav>
 

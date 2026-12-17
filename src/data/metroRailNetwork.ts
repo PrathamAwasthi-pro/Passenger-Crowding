@@ -1,12 +1,16 @@
+import { INTERNATIONAL_METRO_LINES, INTERNATIONAL_RAILWAY_LINES } from './internationalTransit';
+
 export type TransitLineMode = 'metro' | 'rail';
 
 export interface IndiaTransitLine {
   id: string;
   mode: TransitLineMode;
+  scope?: 'india' | 'international';
+  region?: string;
   name: string;
   shortName: string;
-  system: string; // e.g., "Delhi Metro (DMRC)" or "Western Railway (WR)"
-  cityOrZone: string; // City for metro, Zone code/name for railways
+  system: string; // e.g., "Delhi Metro (DMRC)" or "London Underground"
+  cityOrZone: string; // City for metro, Zone/Country code for railways
   states: string;
   colorHex: string;
   lengthKm: number;
@@ -15,7 +19,7 @@ export interface IndiaTransitLine {
   capacity: number; // peak corridor people capacity across active trains & platforms
   baseDensity: number; // baseline % load
   keyStations: string[];
-  coords: [number, number][]; // multi-stop geographic alignment across India
+  coords: [number, number][]; // multi-stop geographic alignment
 }
 
 export const INDIA_METRO_LINES: IndiaTransitLine[] = [
@@ -1288,3 +1292,19 @@ export const ALL_INDIA_TRANSIT_LINES: IndiaTransitLine[] = [
   ...INDIA_METRO_LINES,
   ...INDIA_RAILWAY_LINES
 ];
+
+export const ALL_METRO_LINES: IndiaTransitLine[] = [
+  ...INDIA_METRO_LINES,
+  ...INTERNATIONAL_METRO_LINES
+];
+
+export const ALL_RAILWAY_LINES: IndiaTransitLine[] = [
+  ...INDIA_RAILWAY_LINES,
+  ...INTERNATIONAL_RAILWAY_LINES
+];
+
+export const ALL_TRANSIT_LINES: IndiaTransitLine[] = [
+  ...ALL_METRO_LINES,
+  ...ALL_RAILWAY_LINES
+];
+
