@@ -27,6 +27,10 @@ export const MapLibre3DView: React.FC<MapLibre3DViewProps> = ({
     const el = containerRef.current;
     if (!el || mapRef.current) return;
 
+    if (!maplibregl.getWorkerUrl()) {
+      maplibregl.setWorkerUrl('/maplibre/maplibre-gl-worker.mjs');
+    }
+
     const styleUrl = isDark
       ? 'https://tiles.openfreemap.org/styles/dark'
       : 'https://tiles.openfreemap.org/styles/liberty';
@@ -43,6 +47,12 @@ export const MapLibre3DView: React.FC<MapLibre3DViewProps> = ({
       });
 
       map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'top-left');
+
+      map.setMissingStyleImageResolver((id: string) => {
+        if (!map.hasImage(id)) {
+          map.addImage(id, { width: 1, height: 1, data: new Uint8Array(4) });
+        }
+      });
 
       map.on('load', () => {
         // Add real extruded 3D buildings layer when the vector source includes buildings
