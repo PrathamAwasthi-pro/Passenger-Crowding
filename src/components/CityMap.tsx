@@ -30,6 +30,17 @@ import {
   scaleDensity
 } from '../utils/crowdMath';
 import { StationLevelsSvg } from './StationLevelsSvg';
+import { MapViewSwitcher } from './MapViewSwitcher';
+import { MapLibre3DView } from './MapLibre3DView';
+import {
+  DEFAULT_PERSPECTIVE,
+  computePerspectiveTransform,
+  createBasemapLayer,
+  isImageryStyle,
+  type BaseTileStyle,
+  type MapViewMode,
+  type PerspectiveState
+} from '../utils/mapViews';
 
 interface CityMapProps {
   currentHub: HubKey;
@@ -262,7 +273,13 @@ export const CityMap: React.FC<CityMapProps> = ({
     airport: 'terminals',
     gtfs: 'corridors'
   });
-  const [useOsmTiles, setUseOsmTiles] = useState(false);
+  const [mapView, setMapView] = useState<MapViewMode>('roadmap');
+  const [perspectiveBase, setPerspectiveBase] = useState<BaseTileStyle>('roadmap');
+  const [perspective, setPerspective] = useState<PerspectiveState>(DEFAULT_PERSPECTIVE);
+  const [useWebgl3d, setUseWebgl3d] = useState(false);
+  const [mapCenter, setMapCenter] = useState<[number, number]>([20.5937, 78.9629]);
+  const [mapZoom, setMapZoom] = useState<number>(5);
+  const [tileFallbackOsm, setTileFallbackOsm] = useState(false);
   const [netOn, setNetOn] = useState({
     airports: true,
     metro: true,
@@ -1160,6 +1177,13 @@ export const CityMap: React.FC<CityMapProps> = ({
 
     let moveTimer: ReturnType<typeof setTimeout> | null = null;
     map.on('moveend', () => {
+      try {
+        const c = map.getCenter();
+        setMapCenter([c.lat, c.lng]);
+        setMapZoom(map.getZoom());
+      } catch {
+        // ignore detached map
+      }
       if (!popupOpenRef.current) {
         renderNetworkLayers();
       }
@@ -1204,7 +1228,14 @@ export const CityMap: React.FC<CityMapProps> = ({
     };
   }, []);
 
-  // Update tiles & India basemap outline (keyless Esri + OpenStreetMap tiles)
+  const effectiveBaseStyle: BaseTileStyle = mapView === 'perspective' ? perspectiveBase : mapView;
+
+  // Reset OSM error fallback whenever the user explicitly switches base style
+  useEffect(() => {
+    setTileFallbackOsm(false);
+  }, [effectiveBaseStyle]);
+
+  // Update basemap tiles & India outline for Roadmap / Street / Satellite / Hybrid / Terrain
   useEffect(() => {
     const map = mapRef.current;
     if (!map) return;
@@ -1221,56 +1252,19 @@ export const CityMap: React.FC<CityMapProps> = ({
     let tileErrors = 0;
     const onTileErr = () => {
       tileErrors += 1;
-      if (!useOsmTiles && tileErrors === 4) {
-        setUseOsmTiles(true);
+      if (!tileFallbackOsm && effectiveBaseStyle === 'roadmap' && tileErrors === 4) {
+        setTileFallbackOsm(true);
       }
     };
 
-    if (useOsmTiles) {
-      const osm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        maxNativeZoom: 19,
-        maxZoom: 19,
-        attribution: '&copy; OpenStreetMap contributors',
-        errorTileUrl: FALLBACK_TILE
-      });
-      osm.on('tileerror', onTileErr);
-      osm.addTo(map);
-      tileRef.current = osm;
-    } else if (isDark) {
-      const base = L.tileLayer(
-        'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',
-        {
-          maxNativeZoom: 16,
-          maxZoom: 19,
-          attribution: 'Tiles &copy; Esri',
-          errorTileUrl: FALLBACK_TILE
-        }
-      );
-      const labels = L.tileLayer(
-        'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}',
-        {
-          maxNativeZoom: 16,
-          maxZoom: 19,
-          errorTileUrl: FALLBACK_TILE
-        }
-      );
-      base.on('tileerror', onTileErr);
-      const grp = L.layerGroup([base, labels]).addTo(map);
-      tileRef.current = grp;
-    } else {
-      const street = L.tileLayer(
-        'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',
-        {
-          maxNativeZoom: 18,
-          maxZoom: 19,
-          attribution: 'Tiles &copy; Esri',
-          errorTileUrl: FALLBACK_TILE
-        }
-      );
-      street.on('tileerror', onTileErr);
-      street.addTo(map);
-      tileRef.current = street;
-    }
+    const layer = createBasemapLayer(
+      tileFallbackOsm ? 'street' : effectiveBaseStyle,
+      isDark,
+      FALLBACK_TILE,
+      onTileErr
+    );
+    layer.addTo(map);
+    tileRef.current = layer;
 
     if (outlineLayerRef.current) {
       outlineLayerRef.current.clearLayers();
@@ -1281,13 +1275,14 @@ export const CityMap: React.FC<CityMapProps> = ({
         [12.9, 74.8], [15.5, 73.8], [18.9, 72.8], [20.9, 72.9], [20.7, 70.2], [22.4, 69.0], [23.6, 68.2], [24.7, 70.9],
         [27.0, 70.5], [29.5, 73.3], [31.1, 74.5], [32.5, 74.9], [35.5, 74.0]
       ];
-      const strokeCol = isDark ? '#38bdf8' : '#0284c7';
+      const overImagery = isImageryStyle(effectiveBaseStyle);
+      const strokeCol = overImagery ? '#f8fafc' : isDark ? '#38bdf8' : '#0284c7';
       const fillCol = isDark ? '#1e293b' : '#e2e8f0';
       L.polygon(indiaPoly, {
         color: strokeCol,
-        weight: 1.5,
+        weight: overImagery ? 1.8 : 1.5,
         fillColor: fillCol,
-        fillOpacity: 0.25,
+        fillOpacity: overImagery || effectiveBaseStyle === 'terrain' ? 0 : 0.25,
         dashArray: '4 3',
         interactive: false
       }).addTo(outlineLayerRef.current);
@@ -1308,7 +1303,7 @@ export const CityMap: React.FC<CityMapProps> = ({
           .addTo(outlineLayerRef.current!);
       });
     }
-  }, [isDark, useOsmTiles]);
+  }, [isDark, effectiveBaseStyle, tileFallbackOsm]);
 
   // Pan map cleanly on mode/hub/city/GTFS changes (and invalidateSize after toggling away from Station levels SVG)
   useEffect(() => {
@@ -1768,18 +1763,35 @@ export const CityMap: React.FC<CityMapProps> = ({
             >
               Crowd Colors
             </button>
-            <button
-              type="button"
-              onClick={() => setUseOsmTiles(v => !v)}
-              className={`px-2.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 border ${
-                useOsmTiles
-                  ? 'bg-pink-600 text-white border-pink-600'
-                  : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-700'
-              }`}
-            >
-              {useOsmTiles ? 'Street Map: ON' : 'Street Map: OFF'}
-            </button>
           </div>
+
+          <MapViewSwitcher
+            activeView={mapView}
+            perspectiveBase={perspectiveBase}
+            perspective={perspective}
+            mapCenter={mapCenter}
+            mapZoom={mapZoom}
+            useWebgl3d={useWebgl3d}
+            onToggleWebgl3d={setUseWebgl3d}
+            onChangeView={next => {
+              if (next === 'perspective' && mapView !== 'perspective') {
+                setPerspectiveBase(mapView as BaseTileStyle);
+              }
+              if (next !== 'perspective') setUseWebgl3d(false);
+              setMapView(next);
+              setTimeout(() => mapRef.current?.invalidateSize({ pan: false }), 120);
+            }}
+            onChangePerspectiveBase={setPerspectiveBase}
+            onChangePerspective={setPerspective}
+            onZoomToStreet={() => {
+              const map = mapRef.current;
+              if (!map) return;
+              const target = indiaMode || worldMode ? hub.coords : mapCenter;
+              map.setView(target, 16);
+              if (indiaMode) onSetIndiaMode(false);
+              if (worldMode) onSetWorldMode?.(false);
+            }}
+          />
 
           {netOn.crowd && (
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-slate-500 dark:text-slate-400">
@@ -1811,15 +1823,93 @@ export const CityMap: React.FC<CityMapProps> = ({
         </div>
 
         <div
-          id="city-map"
-          ref={mapElRef}
-          style={{ minHeight: '20rem', height: '26rem', width: '100%', display: 'block' }}
-          className="relative rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 z-0"
+          style={{ minHeight: '20rem', height: '26rem', width: '100%' }}
+          className={`relative rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 z-0 ${
+            isImageryStyle(effectiveBaseStyle) ? 'map-imagery' : ''
+          } ${
+            mapView === 'perspective'
+              ? isDark
+                ? 'bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950'
+                : 'bg-gradient-to-b from-sky-200 via-sky-50 to-slate-100'
+              : ''
+          }`}
         >
-          {mapError && (
-            <div className="p-4 text-xs text-rose-500 dark:text-rose-400">
-              Map initialization error: {mapError}
+          <div
+            id="city-map"
+            ref={mapElRef}
+            style={{
+              height: '100%',
+              width: '100%',
+              display: 'block',
+              transform:
+                mapView === 'perspective'
+                  ? computePerspectiveTransform(perspective.pitch, perspective.bearing)
+                  : 'none'
+            }}
+            className="map-3d-stage"
+          >
+            {mapError && (
+              <div className="p-4 text-xs text-rose-500 dark:text-rose-400">
+                Map initialization error: {mapError}
+              </div>
+            )}
+          </div>
+
+          {mapView === 'perspective' && useWebgl3d && (
+            <div className="absolute inset-0 z-[440] bg-slate-900">
+              <MapLibre3DView
+                center={indiaMode || worldMode ? hub.coords : mapCenter}
+                zoom={mapZoom}
+                pitch={perspective.pitch}
+                bearing={perspective.bearing}
+                isDark={isDark}
+                label={hub.name}
+              />
             </div>
+          )}
+
+          {mapView === 'perspective' && (
+            <>
+              <div
+                className={`pointer-events-none absolute inset-x-0 top-0 h-16 z-[450] bg-gradient-to-b ${
+                  isDark ? 'from-slate-950/90 via-slate-950/35 to-transparent' : 'from-sky-200/80 via-sky-100/25 to-transparent'
+                }`}
+              />
+              <button
+                type="button"
+                onClick={() => setPerspective(DEFAULT_PERSPECTIVE)}
+                title="Reset 3D perspective angle and face north"
+                className="absolute top-3 right-3 z-[460] px-2.5 py-1.5 rounded-lg bg-white/90 dark:bg-slate-900/90 backdrop-blur border border-slate-200 dark:border-slate-700 text-[11px] font-bold text-slate-800 dark:text-slate-100 shadow-sm flex items-center gap-1.5 hover:border-pink-500 transition-colors"
+              >
+                <span
+                  className="inline-block w-2 h-2 rounded-full bg-pink-600"
+                  aria-hidden="true"
+                />
+                <span className="font-mono tabular-nums">
+                  {useWebgl3d ? 'WebGL 3D' : '3D'} · {perspective.pitch}° / {perspective.bearing}°
+                </span>
+              </button>
+              {!useWebgl3d && (
+                <div className="absolute top-3 left-3 z-[460] flex flex-col rounded-lg overflow-hidden border border-slate-200 dark:border-slate-700 shadow-sm bg-white/90 dark:bg-slate-900/90 backdrop-blur">
+                  <button
+                    type="button"
+                    onClick={() => mapRef.current?.zoomIn()}
+                    aria-label="Zoom in"
+                    className="w-8 h-8 flex items-center justify-center text-base font-bold text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 border-b border-slate-200 dark:border-slate-700"
+                  >
+                    +
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => mapRef.current?.zoomOut()}
+                    aria-label="Zoom out"
+                    className="w-8 h-8 flex items-center justify-center text-base font-bold text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800"
+                  >
+                    −
+                  </button>
+                </div>
+              )}
+            </>
           )}
         </div>
 

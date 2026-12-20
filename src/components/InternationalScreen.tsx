@@ -33,6 +33,20 @@ import {
   getTransitLineCrowd,
   scaleDensity
 } from '../utils/crowdMath';
+import { MapViewSwitcher } from './MapViewSwitcher';
+import { MapLibre3DView } from './MapLibre3DView';
+import { BestTimeForecast } from './BestTimeForecast';
+import { WeatherImpactCard } from './WeatherImpactCard';
+import { CrowdCheckInWidget } from './CrowdCheckInWidget';
+import {
+  DEFAULT_PERSPECTIVE,
+  computePerspectiveTransform,
+  createBasemapLayer,
+  isImageryStyle,
+  type BaseTileStyle,
+  type MapViewMode,
+  type PerspectiveState
+} from '../utils/mapViews';
 
 export type IntlMode = 'metro' | 'rail' | 'airport' | 'bus';
 
@@ -112,7 +126,13 @@ export const InternationalScreen: React.FC<InternationalScreenProps> = ({
   const [selectedBusId, setSelectedBusId] = useState<string>(INTERNATIONAL_BUS_NETWORKS[0].id);
   const [focusTick, setFocusTick] = useState<number>(0);
 
-  const [useOsmTiles, setUseOsmTiles] = useState(false);
+  const [mapView, setMapView] = useState<MapViewMode>('roadmap');
+  const [perspectiveBase, setPerspectiveBase] = useState<BaseTileStyle>('roadmap');
+  const [perspective, setPerspective] = useState<PerspectiveState>(DEFAULT_PERSPECTIVE);
+  const [useWebgl3d, setUseWebgl3d] = useState(false);
+  const [mapCenter, setMapCenter] = useState<[number, number]>([20, 12]);
+  const [mapZoom, setMapZoom] = useState<number>(2);
+  const [tileFallbackOsm, setTileFallbackOsm] = useState(false);
   const [layerOn, setLayerOn] = useState({
     metro: true,
     rail: true,
@@ -664,7 +684,14 @@ export const InternationalScreen: React.FC<InternationalScreenProps> = ({
       popupOpenRef.current = false;
     });
 
-    map.on('zoomend', () => {
+    map.on('moveend', () => {
+      try {
+        const c = map.getCenter();
+        setMapCenter([c.lat, c.lng]);
+        setMapZoom(map.getZoom());
+      } catch {
+        // ignore detached map
+      }
       if (!popupOpenRef.current) renderMapLayers();
     });
 
@@ -688,7 +715,13 @@ export const InternationalScreen: React.FC<InternationalScreenProps> = ({
     };
   }, [renderMapLayers]);
 
-  // Basemap tile switching (dark/light/OSM)
+  const effectiveBaseStyle: BaseTileStyle = mapView === 'perspective' ? perspectiveBase : mapView;
+
+  useEffect(() => {
+    setTileFallbackOsm(false);
+  }, [effectiveBaseStyle]);
+
+  // Basemap tile switching (Roadmap / Street / Satellite / Hybrid / Terrain)
   useEffect(() => {
     const map = mapRef.current;
     if (!map) return;
@@ -705,40 +738,20 @@ export const InternationalScreen: React.FC<InternationalScreenProps> = ({
     let tileErrors = 0;
     const onErr = () => {
       tileErrors += 1;
-      if (!useOsmTiles && tileErrors === 4) setUseOsmTiles(true);
+      if (!tileFallbackOsm && effectiveBaseStyle === 'roadmap' && tileErrors === 4) {
+        setTileFallbackOsm(true);
+      }
     };
 
-    if (useOsmTiles) {
-      const osm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        maxNativeZoom: 19,
-        maxZoom: 19,
-        attribution: '&copy; OpenStreetMap',
-        errorTileUrl: FALLBACK_TILE
-      });
-      osm.on('tileerror', onErr);
-      osm.addTo(map);
-      tileRef.current = osm;
-    } else if (isDark) {
-      const base = L.tileLayer(
-        'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',
-        { maxNativeZoom: 16, maxZoom: 19, attribution: 'Tiles &copy; Esri', errorTileUrl: FALLBACK_TILE }
-      );
-      const labels = L.tileLayer(
-        'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}',
-        { maxNativeZoom: 16, maxZoom: 19, errorTileUrl: FALLBACK_TILE }
-      );
-      base.on('tileerror', onErr);
-      tileRef.current = L.layerGroup([base, labels]).addTo(map);
-    } else {
-      const street = L.tileLayer(
-        'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',
-        { maxNativeZoom: 18, maxZoom: 19, attribution: 'Tiles &copy; Esri', errorTileUrl: FALLBACK_TILE }
-      );
-      street.on('tileerror', onErr);
-      street.addTo(map);
-      tileRef.current = street;
-    }
-  }, [isDark, useOsmTiles]);
+    const layer = createBasemapLayer(
+      tileFallbackOsm ? 'street' : effectiveBaseStyle,
+      isDark,
+      FALLBACK_TILE,
+      onErr
+    );
+    layer.addTo(map);
+    tileRef.current = layer;
+  }, [isDark, effectiveBaseStyle, tileFallbackOsm]);
 
   // Re-render layers when selection, mode, crowd, or 10s tick updates
   useEffect(() => {
@@ -1042,25 +1055,141 @@ export const InternationalScreen: React.FC<InternationalScreenProps> = ({
                 </button>
               );
             })}
-            <button
-              type="button"
-              onClick={() => setUseOsmTiles(v => !v)}
-              className={`px-2.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 border ${
-                useOsmTiles
-                  ? 'bg-pink-600 text-white border-pink-600'
-                  : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-700'
-              }`}
-            >
-              {useOsmTiles ? 'Street Map: ON' : 'Street Map: OFF'}
-            </button>
           </div>
 
-          <div
-            id="intl-transit-map"
-            ref={mapElRef}
-            style={{ minHeight: '22rem', height: '28rem', width: '100%', display: 'block' }}
-            className="relative rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 z-0"
+          <MapViewSwitcher
+            activeView={mapView}
+            perspectiveBase={perspectiveBase}
+            perspective={perspective}
+            mapCenter={mapCenter}
+            mapZoom={mapZoom}
+            useWebgl3d={useWebgl3d}
+            onToggleWebgl3d={setUseWebgl3d}
+            onChangeView={next => {
+              if (next === 'perspective' && mapView !== 'perspective') {
+                setPerspectiveBase(mapView as BaseTileStyle);
+              }
+              if (next !== 'perspective') setUseWebgl3d(false);
+              setMapView(next);
+              setTimeout(() => mapRef.current?.invalidateSize({ pan: false }), 120);
+            }}
+            onChangePerspectiveBase={setPerspectiveBase}
+            onChangePerspective={setPerspective}
+            onZoomToStreet={() => {
+              const map = mapRef.current;
+              if (!map) return;
+              const fallbackTarget: [number, number] =
+                mode === 'airport'
+                  ? [activeAirport.airport.lat, activeAirport.airport.lon]
+                  : mode === 'bus'
+                  ? activeBus.feed.center
+                  : mode === 'metro'
+                  ? activeMetro.line.coords[0]
+                  : activeRail.line.coords[0];
+              map.setView(mapZoom <= 4 ? fallbackTarget : mapCenter, 16);
+            }}
           />
+
+          <div
+            style={{ minHeight: '22rem', height: '28rem', width: '100%' }}
+            className={`relative rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 z-0 ${
+              isImageryStyle(effectiveBaseStyle) ? 'map-imagery' : ''
+            } ${
+              mapView === 'perspective'
+                ? isDark
+                  ? 'bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950'
+                  : 'bg-gradient-to-b from-sky-200 via-sky-50 to-slate-100'
+                : ''
+            }`}
+          >
+            <div
+              id="intl-transit-map"
+              ref={mapElRef}
+              style={{
+                height: '100%',
+                width: '100%',
+                display: 'block',
+                transform:
+                  mapView === 'perspective'
+                    ? computePerspectiveTransform(perspective.pitch, perspective.bearing)
+                    : 'none'
+              }}
+              className="map-3d-stage"
+            />
+
+            {mapView === 'perspective' && useWebgl3d && (
+              <div className="absolute inset-0 z-[440] bg-slate-900">
+                <MapLibre3DView
+                  center={
+                    mode === 'airport'
+                      ? [activeAirport.airport.lat, activeAirport.airport.lon]
+                      : mode === 'bus'
+                      ? activeBus.feed.center
+                      : mode === 'metro'
+                      ? activeMetro.line.coords[0]
+                      : activeRail.line.coords[0]
+                  }
+                  zoom={15}
+                  pitch={perspective.pitch}
+                  bearing={perspective.bearing}
+                  isDark={isDark}
+                  label={
+                    mode === 'airport'
+                      ? activeAirport.airport.name
+                      : mode === 'bus'
+                      ? activeBus.feed.name
+                      : mode === 'metro'
+                      ? activeMetro.line.name
+                      : activeRail.line.name
+                  }
+                />
+              </div>
+            )}
+
+            {mapView === 'perspective' && (
+              <>
+                <div
+                  className={`pointer-events-none absolute inset-x-0 top-0 h-16 z-[450] bg-gradient-to-b ${
+                    isDark ? 'from-slate-950/90 via-slate-950/35 to-transparent' : 'from-sky-200/80 via-sky-100/25 to-transparent'
+                  }`}
+                />
+                <button
+                  type="button"
+                  onClick={() => setPerspective(DEFAULT_PERSPECTIVE)}
+                  title="Reset 3D perspective angle and face north"
+                  className="absolute top-3 right-3 z-[460] px-2.5 py-1.5 rounded-lg bg-white/90 dark:bg-slate-900/90 backdrop-blur border border-slate-200 dark:border-slate-700 text-[11px] font-bold text-slate-800 dark:text-slate-100 shadow-sm flex items-center gap-1.5 hover:border-pink-500 transition-colors"
+                >
+                  <span
+                    className="inline-block w-2 h-2 rounded-full bg-pink-600"
+                    aria-hidden="true"
+                  />
+                  <span className="font-mono tabular-nums">
+                    {useWebgl3d ? 'WebGL 3D' : '3D'} · {perspective.pitch}° / {perspective.bearing}°
+                  </span>
+                </button>
+                {!useWebgl3d && (
+                  <div className="absolute top-3 left-3 z-[460] flex flex-col rounded-lg overflow-hidden border border-slate-200 dark:border-slate-700 shadow-sm bg-white/90 dark:bg-slate-900/90 backdrop-blur">
+                    <button
+                      type="button"
+                      onClick={() => mapRef.current?.zoomIn()}
+                      aria-label="Zoom in"
+                      className="w-8 h-8 flex items-center justify-center text-base font-bold text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 border-b border-slate-200 dark:border-slate-700"
+                    >
+                      +
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => mapRef.current?.zoomOut()}
+                      aria-label="Zoom out"
+                      className="w-8 h-8 flex items-center justify-center text-base font-bold text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800"
+                    >
+                      −
+                    </button>
+                  </div>
+                )}
+              </>
+            )}
+          </div>
 
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-slate-500 dark:text-slate-400">
             <span className="font-semibold text-slate-700 dark:text-slate-300">Crowd Colors:</span>
@@ -1591,6 +1720,99 @@ export const InternationalScreen: React.FC<InternationalScreenProps> = ({
           </div>
         )}
       </section>
+
+      {/* Selected International Hub: Forecast, Live Weather & Rider Check-In */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <BestTimeForecast
+          label={
+            mode === 'metro'
+              ? activeMetro.line.shortName
+              : mode === 'rail'
+              ? activeRail.line.shortName
+              : mode === 'airport'
+              ? activeAirport.airport.iata
+              : activeBus.feed.name
+          }
+          capacity={
+            mode === 'metro'
+              ? activeMetro.crowd.capacity
+              : mode === 'rail'
+              ? activeRail.crowd.capacity
+              : mode === 'airport'
+              ? activeAirport.crowd.capacity
+              : activeBus.crowd.networkCapacity
+          }
+          currentPct={
+            mode === 'metro'
+              ? activeMetro.crowd.pct
+              : mode === 'rail'
+              ? activeRail.crowd.pct
+              : mode === 'airport'
+              ? activeAirport.crowd.pct
+              : activeBus.crowd.pct
+          }
+          seed={
+            mode === 'metro'
+              ? activeMetro.line.id
+              : mode === 'rail'
+              ? activeRail.line.id
+              : mode === 'airport'
+              ? activeAirport.airport.iata
+              : activeBus.feed.id
+          }
+        />
+
+        <WeatherImpactCard
+          lat={
+            mode === 'airport'
+              ? activeAirport.airport.lat
+              : mode === 'bus'
+              ? activeBus.feed.center[0]
+              : mode === 'metro'
+              ? activeMetro.line.coords[0][0]
+              : activeRail.line.coords[0][0]
+          }
+          lon={
+            mode === 'airport'
+              ? activeAirport.airport.lon
+              : mode === 'bus'
+              ? activeBus.feed.center[1]
+              : mode === 'metro'
+              ? activeMetro.line.coords[0][1]
+              : activeRail.line.coords[0][1]
+          }
+          placeLabel={
+            mode === 'airport'
+              ? activeAirport.airport.city
+              : mode === 'bus'
+              ? activeBus.crowd.city
+              : mode === 'metro'
+              ? activeMetro.line.cityOrZone
+              : activeRail.line.system
+          }
+        />
+
+        <CrowdCheckInWidget
+          targetKey={
+            mode === 'airport'
+              ? `intl:ap:${activeAirport.airport.iata}`
+              : mode === 'bus'
+              ? `intl:bus:${activeBus.feed.id}`
+              : mode === 'metro'
+              ? `intl:metro:${activeMetro.line.id}`
+              : `intl:rail:${activeRail.line.id}`
+          }
+          targetLabel={
+            mode === 'airport'
+              ? `${activeAirport.airport.iata} (${activeAirport.airport.city})`
+              : mode === 'bus'
+              ? activeBus.feed.name
+              : mode === 'metro'
+              ? activeMetro.line.shortName
+              : activeRail.line.shortName
+          }
+        />
+      </div>
     </div>
   );
 };

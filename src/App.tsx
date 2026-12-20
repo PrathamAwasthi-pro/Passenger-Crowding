@@ -8,6 +8,7 @@ import {
   Pause,
   PlaneTakeoff,
   Play,
+  Search,
   SlidersHorizontal,
   Sun,
   TrainFront,
@@ -48,6 +49,15 @@ import { TransitLinesWorkbench } from './components/TransitLinesWorkbench';
 import { OccupancyChart } from './components/OccupancyChart';
 import { LensChat } from './components/LensChat';
 import { InternationalScreen } from './components/InternationalScreen';
+import { LanguageSelector } from './components/LanguageSelector';
+import { PWAInstallButton } from './components/PWAInstallButton';
+import { OfflineIndicator } from './components/OfflineIndicator';
+import { WeatherImpactCard } from './components/WeatherImpactCard';
+import { BestTimeForecast } from './components/BestTimeForecast';
+import { FavoritesAlertsBar, type SavedFavorite } from './components/FavoritesAlertsBar';
+import { CrowdCheckInWidget } from './components/CrowdCheckInWidget';
+import { GlobalToolsDrawer } from './components/GlobalToolsDrawer';
+import { useI18n } from './i18n/I18nContext';
 import {
   ALL_METRO_LINES,
   ALL_RAILWAY_LINES,
@@ -157,6 +167,8 @@ function buildCityHubs(cityId: string): Record<HubKey, HubConfig> {
 }
 
 export default function App() {
+  const { t, speak } = useI18n();
+  const [toolsOpen, setToolsOpen] = useState(false);
   const [themeMode, setThemeMode] = useState<ThemeMode>(() => {
     try {
       const saved = localStorage.getItem('tp_theme');
@@ -533,10 +545,10 @@ export default function App() {
         <nav className="hidden md:flex items-center gap-1 p-1 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800" aria-label="Transit hubs">
           {(
             [
-              ['metro', 'Metro', TrainFront],
-              ['train', 'Trains', TrainTrack],
-              ['airport', `Airports (${ALL_AIRPORTS.length})`, PlaneTakeoff],
-              ['gtfs', `Buses (${allGtfsFeeds.length})`, Bus]
+              ['metro', t('metro'), TrainFront],
+              ['train', t('trains'), TrainTrack],
+              ['airport', `${t('airports')} (${ALL_AIRPORTS.length})`, PlaneTakeoff],
+              ['gtfs', `${t('buses')} (${allGtfsFeeds.length})`, Bus]
             ] as const
           ).map(([key, label, Icon]) => {
             const on = screen === 'india' && currentHub === key;
@@ -566,7 +578,7 @@ export default function App() {
             }`}
           >
             <Globe className="w-3.5 h-3.5" />
-            <span>International</span>
+            <span>{t('international')}</span>
           </button>
         </nav>
 
@@ -593,6 +605,17 @@ export default function App() {
 
           <button
             type="button"
+            onClick={() => setToolsOpen(true)}
+            aria-label={t('tools')}
+            title={t('tools')}
+            className="p-2 xl:px-3 xl:py-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 flex items-center gap-1.5 whitespace-nowrap shrink-0 hover:border-pink-400"
+          >
+            <Search className="w-4 h-4 text-pink-600 dark:text-pink-400" />
+            <span className="hidden xl:inline">{t('tools')}</span>
+          </button>
+
+          <button
+            type="button"
             onClick={() => setLiveTickEnabled(v => !v)}
             className={`px-2.5 py-2 rounded-lg text-xs font-semibold border flex items-center gap-1.5 whitespace-nowrap shrink-0 ${
               liveTickEnabled
@@ -602,7 +625,7 @@ export default function App() {
             title="Refreshes crowd numbers every 10 seconds"
           >
             {liveTickEnabled ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
-            <span className="hidden sm:inline">{liveTickEnabled ? 'Auto 10s' : 'Paused'}</span>
+            <span className="hidden sm:inline">{liveTickEnabled ? t('auto10s') : t('paused')}</span>
           </button>
 
           <button
@@ -627,14 +650,14 @@ export default function App() {
             className="p-2 sm:px-3 sm:py-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 flex items-center gap-1.5 whitespace-nowrap shrink-0"
           >
             <SlidersHorizontal className="w-4 h-4 text-pink-600 dark:text-pink-400" />
-            <span className="hidden sm:inline">Crowd Settings</span>
+            <span className="hidden sm:inline">{t('crowdSettings')}</span>
           </button>
         </div>
       </header>
 
       {/* Main Content */}
       <main id="top" className="flex-1 max-w-7xl w-full mx-auto p-3 sm:p-6 lg:p-8 space-y-5 pb-24 md:pb-8">
-        {/* Screen Switcher Bar */}
+        {/* Screen Switcher + Language + Voice + PWA Install Bar */}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="inline-flex rounded-xl p-1 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-semibold">
             <button
@@ -646,7 +669,7 @@ export default function App() {
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
-              India Transit Hub
+              {t('indiaHub')}
             </button>
             <button
               type="button"
@@ -658,13 +681,59 @@ export default function App() {
               }`}
             >
               <Globe className="w-3.5 h-3.5" />
-              <span>International Screen (Metro · Rail · Airports · Buses)</span>
+              <span>{t('intlScreen')}</span>
             </button>
           </div>
-          <span className="text-[11px] text-slate-500 dark:text-slate-400 font-mono tabular-nums">
-            {liveTickEnabled ? 'Auto-updating every 10s' : 'Auto-refresh paused'}
-          </span>
+          <div className="flex flex-wrap items-center gap-2">
+            <LanguageSelector
+              onSpeak={() =>
+                speak(
+                  `${activeHub.name}: ${formatCount(activeHeadcount.people)} ${t('of')} ${formatCount(
+                    activeHeadcount.capacity
+                  )}, ${activeHeadcount.pct}% ${t('full')}. ${t('leastCrowded')}: ${bestZone.z.cabin}.`
+                )
+              }
+            />
+            <PWAInstallButton />
+            <span className="hidden lg:inline text-[11px] text-slate-500 dark:text-slate-400 font-mono tabular-nums">
+              {liveTickEnabled ? t('auto10s') : t('paused')}
+            </span>
+          </div>
         </div>
+
+        {/* Saved Favorites & Live Crowd Alerts */}
+        <FavoritesAlertsBar
+          currentKey={
+            screen === 'international'
+              ? 'intl:global'
+              : currentHub === 'airport'
+              ? `ap:${selectedAirportIata}`
+              : `${cityId}:${currentHub}`
+          }
+          currentLabel={screen === 'international' ? t('international') : activeHub.short}
+          currentMode={screen === 'international' ? 'intl' : currentHub}
+          currentPct={activeHeadcount.pct}
+          currentCityId={cityId}
+          currentIata={currentHub === 'airport' ? selectedAirportIata : undefined}
+          currentLineId={selectedLineId || undefined}
+          onJump={(fav: SavedFavorite) => {
+            if (fav.mode === 'intl') {
+              setScreen('international');
+              return;
+            }
+            setScreen('india');
+            if (fav.cityId) handleCityChange(fav.cityId);
+            if (fav.iata) handleSelectAirport(fav.iata);
+            else handleSwitchHub(fav.mode);
+          }}
+          getLivePct={(fav: SavedFavorite) => {
+            if (fav.iata) {
+              const ap = ALL_AIRPORTS.find(a => a.iata === fav.iata);
+              if (ap) return getAirportCrowd(ap, crowdMultiplier).pct;
+            }
+            return activeHeadcount.pct;
+          }}
+        />
 
         {/* Crowd Settings Panel (shared across both screens) */}
         {sensorPanelOpen && (
@@ -962,6 +1031,24 @@ export default function App() {
               hubShort={activeHub.short}
             />
 
+            <BestTimeForecast
+              label={activeHub.short}
+              capacity={activeHeadcount.capacity}
+              currentPct={activeHeadcount.pct}
+              seed={`${cityId}-${currentHub}-${selectedAirportIata}`}
+            />
+
+            <WeatherImpactCard
+              lat={activeHub.coords[0]}
+              lon={activeHub.coords[1]}
+              placeLabel={activeHub.city || activeHub.short}
+            />
+
+            <CrowdCheckInWidget
+              targetKey={`${cityId}:${currentHub}:${currentHub === 'airport' ? selectedAirportIata : 'hub'}`}
+              targetLabel={activeHub.short}
+            />
+
             {/* City Crowd Summary */}
             <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 space-y-3">
               <h3 className="font-bold text-sm text-slate-900 dark:text-slate-100">
@@ -1030,10 +1117,10 @@ export default function App() {
         <div className="grid grid-cols-5">
           {(
             [
-              ['metro', 'Metro', TrainFront],
-              ['train', 'Trains', TrainTrack],
-              ['airport', 'Airports', PlaneTakeoff],
-              ['gtfs', 'Buses', Bus]
+              ['metro', t('metro'), TrainFront],
+              ['train', t('trains'), TrainTrack],
+              ['airport', t('airports'), PlaneTakeoff],
+              ['gtfs', t('buses'), Bus]
             ] as const
           ).map(([key, label, Icon]) => {
             const on = screen === 'india' && currentHub === key;
@@ -1047,7 +1134,7 @@ export default function App() {
                 }`}
               >
                 <Icon className="w-5 h-5" />
-                <span>{label}</span>
+                <span className="truncate max-w-full px-1">{label}</span>
               </button>
             );
           })}
@@ -1061,10 +1148,39 @@ export default function App() {
             }`}
           >
             <Globe className="w-5 h-5" />
-            <span>Global</span>
+            <span className="truncate max-w-full px-1">{t('international')}</span>
           </button>
         </div>
       </nav>
+
+      <GlobalToolsDrawer
+        open={toolsOpen}
+        crowdMultiplier={crowdMultiplier}
+        tickPhase={tickPhase}
+        gtfsFeeds={allGtfsFeeds}
+        activeReportTitle={activeHub.name}
+        activeReportPeople={activeHeadcount.people}
+        activeReportCapacity={activeHeadcount.capacity}
+        activeReportPct={activeHeadcount.pct}
+        onClose={() => setToolsOpen(false)}
+        onJumpToItem={item => {
+          if (item.scope === 'international') {
+            setScreen('international');
+            return;
+          }
+          setScreen('india');
+          if (item.kind === 'airport' && item.iata) {
+            handleSelectAirport(item.iata);
+          } else if ((item.kind === 'metro' || item.kind === 'rail') && item.line) {
+            handleSelectLine(item.line, true);
+          } else if (item.kind === 'bus' && item.feed) {
+            setActiveGtfsId(item.feed.id);
+            handleSwitchHub('gtfs');
+          }
+        }}
+      />
+
+      <OfflineIndicator />
 
       <LensChat
         currentHub={currentHub}

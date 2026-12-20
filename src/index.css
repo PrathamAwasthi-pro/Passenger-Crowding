@@ -171,6 +171,22 @@
   opacity: 0.18;
 }
 
+.terrain-hillshade-tile {
+  mix-blend-mode: multiply;
+}
+
+.map-imagery .stn-label {
+  color: #ffffff;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.92), 0 0 2px rgba(0, 0, 0, 0.95);
+}
+
+.map-3d-stage {
+  transform-origin: center 58%;
+  transform-style: preserve-3d;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
 @media (prefers-reduced-motion: reduce) {
   * {
     animation: none !important;

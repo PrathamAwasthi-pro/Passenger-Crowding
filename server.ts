@@ -95,6 +95,67 @@ async function startServer() {
     await proxyRailRadar(res, `/stations/${encodeURIComponent(stationCode)}/trains`);
   });
 
+  // Shared live crowd-sourced rider check-in reports (file-backed JSON)
+  const reportsDir = path.resolve(__dirname, 'data');
+  const reportsFile = path.resolve(reportsDir, 'crowd-reports.json');
+  interface CrowdReportEntry {
+    id: string;
+    targetKey: string;
+    targetLabel: string;
+    level: 'quiet' | 'busy' | 'packed';
+    note: string;
+    createdAt: string;
+  }
+  const readReports = (): CrowdReportEntry[] => {
+    try {
+      if (!fs.existsSync(reportsFile)) return [];
+      const parsed = JSON.parse(fs.readFileSync(reportsFile, 'utf8'));
+      return Array.isArray(parsed) ? (parsed as CrowdReportEntry[]) : [];
+    } catch {
+      return [];
+    }
+  };
+  const writeReports = (rows: CrowdReportEntry[]) => {
+    try {
+      if (!fs.existsSync(reportsDir)) fs.mkdirSync(reportsDir, { recursive: true });
+      fs.writeFileSync(reportsFile, JSON.stringify(rows.slice(0, 200), null, 2), 'utf8');
+    } catch {
+      // ignore disk errors on read-only containers
+    }
+  };
+
+  app.get('/api/reports', (req: Request, res: Response) => {
+    const key = String(req.query.targetKey || '').trim().slice(0, 80);
+    const all = readReports();
+    const filtered = key ? all.filter(r => r.targetKey === key) : all;
+    res.json({ reports: filtered.slice(0, 50) });
+  });
+
+  app.post('/api/reports', (req: Request, res: Response) => {
+    const body = req.body || {};
+    const targetKey = String(body.targetKey || '').trim().slice(0, 80);
+    const targetLabel = String(body.targetLabel || '').trim().slice(0, 120);
+    const level = String(body.level || '').trim();
+    const note = String(body.note || '').trim().slice(0, 180);
+
+    if (!targetKey || !targetLabel || !['quiet', 'busy', 'packed'].includes(level)) {
+      res.status(400).json({ error: 'Valid targetKey, targetLabel, and level (quiet|busy|packed) are required.' });
+      return;
+    }
+
+    const entry: CrowdReportEntry = {
+      id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+      targetKey,
+      targetLabel,
+      level: level as 'quiet' | 'busy' | 'packed',
+      note,
+      createdAt: new Date().toISOString()
+    };
+    const next = [entry, ...readReports()].slice(0, 200);
+    writeReports(next);
+    res.status(201).json({ report: entry, reports: next.filter(r => r.targetKey === targetKey).slice(0, 20) });
+  });
+
   app.get('/favicon.ico', (_req: Request, res: Response) => {
     const publicLogo = path.resolve(__dirname, 'public/assets/aistudio/Screenshot_2026-12-17_7.43.23_PM_49217b90.png');
     const distLogo = path.resolve(__dirname, 'dist/assets/aistudio/Screenshot_2026-12-17_7.43.23_PM_49217b90.png');
