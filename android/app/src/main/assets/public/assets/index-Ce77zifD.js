@@ -67209,8 +67209,8 @@ var MapLibre3DView = ({ center, zoom, pitch, bearing, isDark, label }) => {
 				canvasContextAttributes: { antialias: true }
 			});
 			map.addControl(new qT({ visualizePitch: true }), "top-left");
-			map.on("styleimagemissing", (e) => {
-				if (!map.hasImage(e.id)) map.addImage(e.id, {
+			map.setMissingStyleImageResolver((id) => {
+				if (!map.hasImage(id)) map.addImage(id, {
 					width: 1,
 					height: 1,
 					data: /* @__PURE__ */ new Uint8Array(4)
