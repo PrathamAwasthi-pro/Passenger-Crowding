@@ -63,23 +63,71 @@ async function proxyRailRadar(res: Response, upstreamPath: string) {
 async function startServer() {
   const app = express();
   app.disable('x-powered-by');
-  app.use(express.json());
+  app.use(express.json({ limit: '100kb' }));
 
   const ALLOWED_PROTOCOLS = new Set(['https:', 'http:', 'capacitor:', 'ionic:']);
-  const SAFE_HOST_PATTERN = /^[a-z0-9.-]+(?::\d{1,5})?$/i;
+  const DNS_LABEL_PATTERN = /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/i;
+  const IPV4_PATTERN = /^(?:\d{1,3}\.){3}\d{1,3}$/;
+  const IPV6_BRACKET_PATTERN = /^\[[0-9a-f:.]+\]$/i;
+  const ORIGIN_SCHEME_PATTERN = /^(https?|capacitor|ionic):\/\//i;
 
-  const parseSafeOrigin = (raw: string): string | null => {
+  const isValidPort = (portStr: string): boolean => {
+    if (!/^\d{1,5}$/.test(portStr)) return false;
+    const port = Number(portStr);
+    return Number.isInteger(port) && port >= 1 && port <= 65535;
+  };
+
+  const isValidHostname = (hostname: string): boolean => {
+    if (!hostname || hostname.length > 253) return false;
+    if (IPV6_BRACKET_PATTERN.test(hostname)) {
+      try {
+        // Confirm Node's WHATWG URL parser accepts the IPv6 literal
+        const check = new URL(`http://${hostname}`);
+        return Boolean(check.hostname);
+      } catch {
+        return false;
+      }
+    }
+    if (IPV4_PATTERN.test(hostname)) {
+      return hostname.split('.').every((octet) => {
+        const num = Number(octet);
+        return Number.isInteger(num) && num >= 0 && num <= 255;
+      });
+    }
+    if (hostname.startsWith('.') || hostname.endsWith('.') || hostname.includes('..')) {
+      return false;
+    }
+    return hostname.split('.').every((label) => DNS_LABEL_PATTERN.test(label));
+  };
+
+  const parseSafeOrigin = (raw: string, allowPath: boolean): string | null => {
     const candidate = raw.trim();
-    if (!candidate) return null;
+    if (!candidate || candidate === '*' || candidate.toLowerCase() === 'null') return null;
+    if (/[\s\u0000-\u001f\u007f]/.test(candidate)) return null;
+    if (!ORIGIN_SCHEME_PATTERN.test(candidate)) return null;
+
+    const afterScheme = candidate.slice(candidate.indexOf('://') + 3);
+    if (!afterScheme || afterScheme.includes('*')) return null;
+
+    const authorityEnd = afterScheme.search(/[/?#]/);
+    const authority = authorityEnd === -1 ? afterScheme : afterScheme.slice(0, authorityEnd);
+    if (!authority || authority.includes('@')) return null;
+    if (!allowPath && authorityEnd !== -1) return null;
+
     try {
       const parsed = new URL(candidate);
       if (!ALLOWED_PROTOCOLS.has(parsed.protocol)) return null;
+      if (parsed.username || parsed.password) return null;
+      if (!isValidHostname(parsed.hostname)) return null;
+      if (parsed.port && !isValidPort(parsed.port)) return null;
+
       if (parsed.protocol === 'capacitor:' || parsed.protocol === 'ionic:') {
-        const host = parsed.host.toLowerCase();
-        if (!host || !SAFE_HOST_PATTERN.test(host)) return null;
-        return `${parsed.protocol}//${host}`;
+        const normalizedHost = parsed.hostname.toLowerCase();
+        const portSuffix = parsed.port ? `:${parsed.port}` : '';
+        return `${parsed.protocol}//${normalizedHost}${portSuffix}`;
       }
-      if (parsed.origin === 'null') return null;
+
+      if (!parsed.origin || parsed.origin === 'null') return null;
       return parsed.origin;
     } catch {
       return null;
@@ -100,56 +148,59 @@ async function startServer() {
       ...(process.env.CORS_ALLOWED_ORIGINS || '').split(',')
     ];
     for (const raw of envCandidates) {
-      const normalized = parseSafeOrigin(raw);
+      const normalized = parseSafeOrigin(raw, true);
       if (normalized) origins.add(normalized);
     }
     return origins;
   };
 
+  const resolveRequestOrigin = (req: Request): string | null => {
+    const rawForwardedProto = req.headers['x-forwarded-proto'];
+    const forwardedProto = (typeof rawForwardedProto === 'string' ? rawForwardedProto : '')
+      .split(',')[0]
+      .trim()
+      .toLowerCase();
+    const reqProto =
+      forwardedProto === 'https' || forwardedProto === 'http'
+        ? `${forwardedProto}:`
+        : `${req.protocol}:`;
+
+    const rawForwardedHost = req.headers['x-forwarded-host'];
+    const forwardedHost = (typeof rawForwardedHost === 'string' ? rawForwardedHost : '')
+      .split(',')[0]
+      .trim();
+    const directHost = typeof req.headers.host === 'string' ? req.headers.host.trim() : '';
+
+    // When behind a reverse proxy, prefer x-forwarded-host exclusively to avoid
+    // host-header confusion between internal and public hostnames.
+    const candidateHost = forwardedHost || directHost;
+    if (!candidateHost) return null;
+
+    return parseSafeOrigin(`${reqProto}//${candidateHost}`, false);
+  };
+
   const isAllowedOrigin = (req: Request, rawOrigin: string): string | null => {
-    const normalizedOrigin = parseSafeOrigin(rawOrigin);
+    const normalizedOrigin = parseSafeOrigin(rawOrigin, false);
     if (!normalizedOrigin) return null;
 
     if (getDynamicAllowedOrigins().has(normalizedOrigin)) {
       return normalizedOrigin;
     }
 
-    try {
-      const originUrl = new URL(normalizedOrigin);
-      const originHost = originUrl.host.toLowerCase();
-      const forwardedProto = String(req.headers['x-forwarded-proto'] || '')
-        .split(',')[0]
-        .trim()
-        .toLowerCase();
-      const reqProto =
-        forwardedProto === 'https' || forwardedProto === 'http'
-          ? `${forwardedProto}:`
-          : `${req.protocol}:`;
-
-      const forwardedHost = String(req.headers['x-forwarded-host'] || '')
-        .split(',')[0]
-        .trim()
-        .toLowerCase();
-      const directHost = String(req.headers.host || '').trim().toLowerCase();
-
-      const hostMatches =
-        (forwardedHost && SAFE_HOST_PATTERN.test(forwardedHost) && originHost === forwardedHost) ||
-        (directHost && SAFE_HOST_PATTERN.test(directHost) && originHost === directHost);
-
-      if (hostMatches && originUrl.protocol === reqProto) {
-        return normalizedOrigin;
-      }
-    } catch {
-      return null;
+    const requestOrigin = resolveRequestOrigin(req);
+    if (requestOrigin && normalizedOrigin === requestOrigin) {
+      return normalizedOrigin;
     }
     return null;
   };
 
   app.use('/api', (req: Request, res: Response, next) => {
-    const rawOrigin = typeof req.headers.origin === 'string' ? req.headers.origin : undefined;
+    const originHeader = req.headers.origin;
+    const hasOrigin = originHeader !== undefined;
+    const rawOrigin = typeof originHeader === 'string' ? originHeader : '';
     const matchedOrigin = rawOrigin ? isAllowedOrigin(req, rawOrigin) : null;
 
-    if (rawOrigin) {
+    if (hasOrigin) {
       res.setHeader('Vary', 'Origin');
     }
     if (matchedOrigin) {
@@ -161,7 +212,7 @@ async function startServer() {
     }
 
     if (req.method === 'OPTIONS') {
-      if (rawOrigin && !matchedOrigin) {
+      if (hasOrigin && !matchedOrigin) {
         res.status(403).json({ error: 'Origin not allowed by CORS policy.' });
         return;
       }
@@ -169,7 +220,7 @@ async function startServer() {
       return;
     }
 
-    if (rawOrigin && !matchedOrigin && req.method !== 'GET' && req.method !== 'HEAD') {
+    if (hasOrigin && !matchedOrigin && req.method !== 'GET' && req.method !== 'HEAD') {
       res.status(403).json({ error: 'Origin not allowed by CORS policy.' });
       return;
     }

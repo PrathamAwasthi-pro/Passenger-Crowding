@@ -84,7 +84,7 @@ define(['./workbox-7e09808d'], (function (workbox) { 'use strict';
     "revision": "3ca0b8505b4bec776b69afdba2768812"
   }, {
     "url": "index.html",
-    "revision": "0.f187j7142co"
+    "revision": "0.8en1vrdnfjo"
   }], {
     "ignoreURLParametersMatching": [/^utm_/, /^fbclid$/]
   });
@@ -94,7 +94,7 @@ define(['./workbox-7e09808d'], (function (workbox) { 'use strict';
     denylist: [/^\/api\//, /^\/@vite\//, /^\/maplibre\//]
   }));
   workbox.registerRoute(/^https:\/\/fonts\.googleapis\.com\/.*/i, new workbox.CacheFirst({
-    "cacheName": "google-fonts-cache-v2",
+    "cacheName": "google-fonts-cache-v3",
     plugins: [new workbox.ExpirationPlugin({
       maxEntries: 10,
       maxAgeSeconds: 31536000,
@@ -104,7 +104,7 @@ define(['./workbox-7e09808d'], (function (workbox) { 'use strict';
     })]
   }), 'GET');
   workbox.registerRoute(/^https:\/\/fonts\.gstatic\.com\/.*/i, new workbox.CacheFirst({
-    "cacheName": "gstatic-fonts-cache-v2",
+    "cacheName": "gstatic-fonts-cache-v3",
     plugins: [new workbox.ExpirationPlugin({
       maxEntries: 10,
       maxAgeSeconds: 31536000,
@@ -114,7 +114,7 @@ define(['./workbox-7e09808d'], (function (workbox) { 'use strict';
     })]
   }), 'GET');
   workbox.registerRoute(/^https:\/\/tile\.openstreetmap\.org\/.*/i, new workbox.StaleWhileRevalidate({
-    "cacheName": "osm-raster-tiles-v2",
+    "cacheName": "osm-raster-tiles-v3",
     plugins: [new workbox.ExpirationPlugin({
       maxEntries: 250,
       maxAgeSeconds: 604800,
@@ -124,7 +124,7 @@ define(['./workbox-7e09808d'], (function (workbox) { 'use strict';
     })]
   }), 'GET');
   workbox.registerRoute(/^https:\/\/server\.arcgisonline\.com\/.*/i, new workbox.CacheFirst({
-    "cacheName": "esri-raster-tiles-v2",
+    "cacheName": "esri-raster-tiles-v3",
     plugins: [new workbox.ExpirationPlugin({
       maxEntries: 300,
       maxAgeSeconds: 1209600,
@@ -134,7 +134,7 @@ define(['./workbox-7e09808d'], (function (workbox) { 'use strict';
     })]
   }), 'GET');
   workbox.registerRoute(/^https:\/\/tiles\.openfreemap\.org\/.*/i, new workbox.StaleWhileRevalidate({
-    "cacheName": "openfreemap-cache-v2",
+    "cacheName": "openfreemap-cache-v3",
     plugins: [new workbox.ExpirationPlugin({
       maxEntries: 150,
       maxAgeSeconds: 604800,
@@ -144,7 +144,7 @@ define(['./workbox-7e09808d'], (function (workbox) { 'use strict';
     })]
   }), 'GET');
   workbox.registerRoute(/^https:\/\/api\.open-meteo\.com\/.*/i, new workbox.NetworkFirst({
-    "cacheName": "weather-api-cache-v2",
+    "cacheName": "weather-api-cache-v3",
     "networkTimeoutSeconds": 4,
     plugins: [new workbox.ExpirationPlugin({
       maxEntries: 30,
@@ -158,7 +158,7 @@ define(['./workbox-7e09808d'], (function (workbox) { 'use strict';
     url,
     request
   }) => request.method === "GET" && url.pathname === "/api/reports", new workbox.NetworkFirst({
-    "cacheName": "api-reports-cache-v2",
+    "cacheName": "api-reports-cache-v3",
     "networkTimeoutSeconds": 4,
     plugins: [new workbox.ExpirationPlugin({
       maxEntries: 40,

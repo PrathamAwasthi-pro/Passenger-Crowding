@@ -2,62 +2,11 @@ import { createRoot } from 'react-dom/client';
 import { registerSW } from 'virtual:pwa-register';
 import App from './App.tsx';
 import { I18nProvider } from './i18n/I18nContext.tsx';
+import { runCacheMaintenance, startCacheMaintenance } from './utils/cacheManager.ts';
 import { initNativeAndroid, isNativeApp } from './utils/nativePlatform.ts';
 import './index.css';
 
 initNativeAndroid();
-
-const ACTIVE_CACHE_PREFIX = 'passengerlens-v3';
-const ACTIVE_RUNTIME_CACHES = new Set([
-  'google-fonts-cache-v2',
-  'gstatic-fonts-cache-v2',
-  'osm-raster-tiles-v2',
-  'esri-raster-tiles-v2',
-  'openfreemap-cache-v2',
-  'weather-api-cache-v2',
-  'api-reports-cache-v2'
-]);
-const OBSOLETE_CACHE_NAMES = new Set([
-  'map-tiles-cache',
-  'google-fonts-cache',
-  'gstatic-fonts-cache',
-  'osm-raster-tiles',
-  'esri-raster-tiles',
-  'openfreemap-cache',
-  'weather-api-cache',
-  'api-reports-cache'
-]);
-const TILE_CACHES = ['osm-raster-tiles-v2', 'esri-raster-tiles-v2', 'openfreemap-cache-v2'];
-
-async function pruneCachesAndQuota(): Promise<void> {
-  if (!('caches' in window)) return;
-  try {
-    const keys = await caches.keys();
-    await Promise.all(
-      keys
-        .filter((name) => {
-          if (OBSOLETE_CACHE_NAMES.has(name)) return true;
-          if (name.startsWith('passengerlens-') && !name.startsWith(ACTIVE_CACHE_PREFIX)) return true;
-          if (name.startsWith('workbox-precache-') && !name.includes(ACTIVE_CACHE_PREFIX)) return true;
-          return false;
-        })
-        .map((name) => caches.delete(name))
-    );
-
-    if (navigator.storage?.estimate) {
-      const { usage = 0, quota = 0 } = await navigator.storage.estimate();
-      if (quota > 0 && usage / quota >= 0.85) {
-        await Promise.all(
-          TILE_CACHES.filter((name) => ACTIVE_RUNTIME_CACHES.has(name) && keys.includes(name)).map((name) =>
-            caches.delete(name)
-          )
-        );
-      }
-    }
-  } catch {
-    // Ignore storage API failures on restricted browser contexts
-  }
-}
 
 if (typeof window !== 'undefined' && 'serviceWorker' in navigator && !isNativeApp()) {
   const hadController = Boolean(navigator.serviceWorker.controller);
@@ -65,6 +14,7 @@ if (typeof window !== 'undefined' && 'serviceWorker' in navigator && !isNativeAp
   let lastUpdateCheck = 0;
 
   navigator.serviceWorker.addEventListener('controllerchange', () => {
+    void runCacheMaintenance(true);
     // Only reload when replacing an already-active worker (skip first-time install)
     if (hadController && !refreshing) {
       refreshing = true;
@@ -72,7 +22,7 @@ if (typeof window !== 'undefined' && 'serviceWorker' in navigator && !isNativeAp
     }
   });
 
-  pruneCachesAndQuota();
+  startCacheMaintenance();
 
   let updateSW: ((reloadPage?: boolean) => Promise<void>) | undefined;
   updateSW = registerSW({
@@ -85,6 +35,7 @@ if (typeof window !== 'undefined' && 'serviceWorker' in navigator && !isNativeAp
     },
     onRegisteredSW(_swUrl, registration) {
       if (!registration) return;
+      void runCacheMaintenance(true);
       const checkUpdate = (force = false) => {
         if (!navigator.onLine) return;
         const now = Date.now();
