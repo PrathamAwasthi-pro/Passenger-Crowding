@@ -8,8 +8,25 @@ import './index.css';
 initNativeAndroid();
 
 if (typeof window !== 'undefined' && 'serviceWorker' in navigator && !isNativeApp()) {
-  registerSW({
+  const hadController = Boolean(navigator.serviceWorker.controller);
+  let refreshing = false;
+
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    // Only reload when replacing an already-active worker (skip first-time install)
+    if (hadController && !refreshing) {
+      refreshing = true;
+      window.location.reload();
+    }
+  });
+
+  const updateSW = registerSW({
     immediate: true,
+    onNeedRefresh() {
+      updateSW(true).catch(() => {});
+    },
+    onRegisterError() {
+      // Silently ignore registration issues on restricted browser contexts
+    },
     onRegisteredSW(_swUrl, registration) {
       if (!registration) return;
       const checkUpdate = () => {
@@ -17,9 +34,9 @@ if (typeof window !== 'undefined' && 'serviceWorker' in navigator && !isNativeAp
           registration.update().catch(() => {});
         }
       };
-      // Check immediately and every 30 minutes, plus when returning to the tab
       checkUpdate();
-      setInterval(checkUpdate, 30 * 60 * 1000);
+      window.setInterval(checkUpdate, 30 * 60 * 1000);
+      window.addEventListener('online', checkUpdate);
       document.addEventListener('visibilitychange', () => {
         if (document.visibilityState === 'visible') checkUpdate();
       });

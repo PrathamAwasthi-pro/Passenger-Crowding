@@ -49,9 +49,11 @@ export default defineConfig(() => {
           ],
         },
         workbox: {
+          cacheId: 'passengerlens-v2',
           cleanupOutdatedCaches: true,
           clientsClaim: true,
           skipWaiting: true,
+          ignoreURLParametersMatching: [/^utm_/, /^fbclid$/],
           globPatterns: ['**/*.{js,mjs,css,html,ico,png,svg,webp,woff,woff2}'],
           globIgnores: ['**/assets/aistudio/*.html'],
           maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,
@@ -62,7 +64,7 @@ export default defineConfig(() => {
               handler: 'CacheFirst',
               options: {
                 cacheName: 'google-fonts-cache',
-                expiration: { maxEntries: 10, maxAgeSeconds: 60 * 60 * 24 * 365 },
+                expiration: { maxEntries: 10, maxAgeSeconds: 60 * 60 * 24 * 365, purgeOnQuotaError: true },
                 cacheableResponse: { statuses: [0, 200] },
               },
             },
@@ -71,16 +73,25 @@ export default defineConfig(() => {
               handler: 'CacheFirst',
               options: {
                 cacheName: 'gstatic-fonts-cache',
-                expiration: { maxEntries: 10, maxAgeSeconds: 60 * 60 * 24 * 365 },
+                expiration: { maxEntries: 10, maxAgeSeconds: 60 * 60 * 24 * 365, purgeOnQuotaError: true },
                 cacheableResponse: { statuses: [0, 200] },
               },
             },
             {
-              urlPattern: /^https:\/\/(tile\.openstreetmap\.org|server\.arcgisonline\.com)\/.*/i,
+              urlPattern: /^https:\/\/tile\.openstreetmap\.org\/.*/i,
               handler: 'StaleWhileRevalidate',
               options: {
-                cacheName: 'map-tiles-cache',
-                expiration: { maxEntries: 250, maxAgeSeconds: 60 * 60 * 24 * 7 },
+                cacheName: 'osm-raster-tiles',
+                expiration: { maxEntries: 250, maxAgeSeconds: 60 * 60 * 24 * 7, purgeOnQuotaError: true },
+                cacheableResponse: { statuses: [0, 200] },
+              },
+            },
+            {
+              urlPattern: /^https:\/\/server\.arcgisonline\.com\/.*/i,
+              handler: 'CacheFirst',
+              options: {
+                cacheName: 'esri-raster-tiles',
+                expiration: { maxEntries: 300, maxAgeSeconds: 60 * 60 * 24 * 14, purgeOnQuotaError: true },
                 cacheableResponse: { statuses: [0, 200] },
               },
             },
@@ -89,7 +100,7 @@ export default defineConfig(() => {
               handler: 'StaleWhileRevalidate',
               options: {
                 cacheName: 'openfreemap-cache',
-                expiration: { maxEntries: 150, maxAgeSeconds: 60 * 60 * 24 * 7 },
+                expiration: { maxEntries: 150, maxAgeSeconds: 60 * 60 * 24 * 7, purgeOnQuotaError: true },
                 cacheableResponse: { statuses: [0, 200] },
               },
             },
@@ -99,7 +110,7 @@ export default defineConfig(() => {
               options: {
                 cacheName: 'weather-api-cache',
                 networkTimeoutSeconds: 4,
-                expiration: { maxEntries: 30, maxAgeSeconds: 60 * 30 },
+                expiration: { maxEntries: 30, maxAgeSeconds: 60 * 30, purgeOnQuotaError: true },
                 cacheableResponse: { statuses: [0, 200] },
               },
             },
@@ -110,9 +121,15 @@ export default defineConfig(() => {
               options: {
                 cacheName: 'api-reports-cache',
                 networkTimeoutSeconds: 4,
-                expiration: { maxEntries: 40, maxAgeSeconds: 60 * 10 },
+                expiration: { maxEntries: 40, maxAgeSeconds: 60 * 10, purgeOnQuotaError: true },
                 cacheableResponse: { statuses: [0, 200] },
               },
+            },
+            {
+              urlPattern: ({ url, request }) =>
+                url.pathname.startsWith('/api/railradar/') ||
+                (url.pathname === '/api/reports' && request.method !== 'GET'),
+              handler: 'NetworkOnly',
             },
           ],
         },

@@ -65,22 +65,61 @@ async function startServer() {
   app.disable('x-powered-by');
   app.use(express.json());
 
-  app.use('/api', (req: Request, res: Response, next) => {
-    const origin = req.headers.origin;
-    const allowedOrigins = new Set([
+  const buildAllowedOrigins = (): Set<string> => {
+    const origins = new Set<string>([
       'https://localhost',
       'http://localhost',
       'capacitor://localhost',
+      'ionic://localhost',
       `http://localhost:${PORT}`,
       `http://127.0.0.1:${PORT}`
     ]);
-    if (origin && allowedOrigins.has(origin)) {
+    const extra = process.env.CORS_ALLOWED_ORIGINS || '';
+    for (const raw of extra.split(',')) {
+      const candidate = raw.trim();
+      if (!candidate) continue;
+      try {
+        const parsed = new URL(candidate);
+        if (parsed.protocol === 'https:' || parsed.protocol === 'http:' || parsed.protocol === 'capacitor:' || parsed.protocol === 'ionic:') {
+          origins.add(parsed.origin);
+        }
+      } catch {
+        // ignore invalid origin entries
+      }
+    }
+    return origins;
+  };
+  const allowedOrigins = buildAllowedOrigins();
+
+  const isAllowedOrigin = (req: Request, origin: string): boolean => {
+    if (allowedOrigins.has(origin)) return true;
+    try {
+      const originHost = new URL(origin).host.toLowerCase();
+      const forwardedHost = String(req.headers['x-forwarded-host'] || '').split(',')[0].trim().toLowerCase();
+      const host = String(req.headers.host || '').trim().toLowerCase();
+      return Boolean(originHost && (originHost === forwardedHost || originHost === host));
+    } catch {
+      return false;
+    }
+  };
+
+  app.use('/api', (req: Request, res: Response, next) => {
+    const origin = req.headers.origin;
+    if (origin && isAllowedOrigin(req, origin)) {
       res.setHeader('Access-Control-Allow-Origin', origin);
       res.setHeader('Vary', 'Origin');
       res.setHeader('Access-Control-Allow-Methods', 'GET,POST,OPTIONS');
-      res.setHeader('Access-Control-Allow-Headers', 'Content-Type,Authorization');
+      res.setHeader('Access-Control-Allow-Headers', 'Content-Type,Authorization,Accept,X-Requested-With');
+      res.setHeader('Access-Control-Expose-Headers', 'Content-Type');
+      res.setHeader('Access-Control-Max-Age', '86400');
+    } else if (origin) {
+      res.setHeader('Vary', 'Origin');
     }
     if (req.method === 'OPTIONS') {
+      if (origin && !isAllowedOrigin(req, origin)) {
+        res.status(403).end();
+        return;
+      }
       res.status(204).end();
       return;
     }

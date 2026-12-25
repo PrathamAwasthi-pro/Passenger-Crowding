@@ -67,8 +67,11 @@ if (!self.define) {
     });
   };
 }
-define(['./workbox-53feb3a3'], (function (workbox) { 'use strict';
+define(['./workbox-7e09808d'], (function (workbox) { 'use strict';
 
+  workbox.setCacheNameDetails({
+    prefix: "passengerlens-v2"
+  });
   self.skipWaiting();
   workbox.clientsClaim();
   /**
@@ -81,8 +84,10 @@ define(['./workbox-53feb3a3'], (function (workbox) { 'use strict';
     "revision": "3ca0b8505b4bec776b69afdba2768812"
   }, {
     "url": "index.html",
-    "revision": "0.k1j24afi1gg"
-  }], {});
+    "revision": "0.77rhkad2hto"
+  }], {
+    "ignoreURLParametersMatching": [/^utm_/, /^fbclid$/]
+  });
   workbox.cleanupOutdatedCaches();
   workbox.registerRoute(new workbox.NavigationRoute(workbox.createHandlerBoundToURL("index.html"), {
     allowlist: [/^\/$/],
@@ -92,7 +97,8 @@ define(['./workbox-53feb3a3'], (function (workbox) { 'use strict';
     "cacheName": "google-fonts-cache",
     plugins: [new workbox.ExpirationPlugin({
       maxEntries: 10,
-      maxAgeSeconds: 31536000
+      maxAgeSeconds: 31536000,
+      purgeOnQuotaError: true
     }), new workbox.CacheableResponsePlugin({
       statuses: [0, 200]
     })]
@@ -101,16 +107,28 @@ define(['./workbox-53feb3a3'], (function (workbox) { 'use strict';
     "cacheName": "gstatic-fonts-cache",
     plugins: [new workbox.ExpirationPlugin({
       maxEntries: 10,
-      maxAgeSeconds: 31536000
+      maxAgeSeconds: 31536000,
+      purgeOnQuotaError: true
     }), new workbox.CacheableResponsePlugin({
       statuses: [0, 200]
     })]
   }), 'GET');
-  workbox.registerRoute(/^https:\/\/(tile\.openstreetmap\.org|server\.arcgisonline\.com)\/.*/i, new workbox.StaleWhileRevalidate({
-    "cacheName": "map-tiles-cache",
+  workbox.registerRoute(/^https:\/\/tile\.openstreetmap\.org\/.*/i, new workbox.StaleWhileRevalidate({
+    "cacheName": "osm-raster-tiles",
     plugins: [new workbox.ExpirationPlugin({
       maxEntries: 250,
-      maxAgeSeconds: 604800
+      maxAgeSeconds: 604800,
+      purgeOnQuotaError: true
+    }), new workbox.CacheableResponsePlugin({
+      statuses: [0, 200]
+    })]
+  }), 'GET');
+  workbox.registerRoute(/^https:\/\/server\.arcgisonline\.com\/.*/i, new workbox.CacheFirst({
+    "cacheName": "esri-raster-tiles",
+    plugins: [new workbox.ExpirationPlugin({
+      maxEntries: 300,
+      maxAgeSeconds: 1209600,
+      purgeOnQuotaError: true
     }), new workbox.CacheableResponsePlugin({
       statuses: [0, 200]
     })]
@@ -119,7 +137,8 @@ define(['./workbox-53feb3a3'], (function (workbox) { 'use strict';
     "cacheName": "openfreemap-cache",
     plugins: [new workbox.ExpirationPlugin({
       maxEntries: 150,
-      maxAgeSeconds: 604800
+      maxAgeSeconds: 604800,
+      purgeOnQuotaError: true
     }), new workbox.CacheableResponsePlugin({
       statuses: [0, 200]
     })]
@@ -129,7 +148,8 @@ define(['./workbox-53feb3a3'], (function (workbox) { 'use strict';
     "networkTimeoutSeconds": 4,
     plugins: [new workbox.ExpirationPlugin({
       maxEntries: 30,
-      maxAgeSeconds: 1800
+      maxAgeSeconds: 1800,
+      purgeOnQuotaError: true
     }), new workbox.CacheableResponsePlugin({
       statuses: [0, 200]
     })]
@@ -142,10 +162,15 @@ define(['./workbox-53feb3a3'], (function (workbox) { 'use strict';
     "networkTimeoutSeconds": 4,
     plugins: [new workbox.ExpirationPlugin({
       maxEntries: 40,
-      maxAgeSeconds: 600
+      maxAgeSeconds: 600,
+      purgeOnQuotaError: true
     }), new workbox.CacheableResponsePlugin({
       statuses: [0, 200]
     })]
   }), 'GET');
+  workbox.registerRoute(({
+    url,
+    request
+  }) => url.pathname.startsWith("/api/railradar/") || url.pathname === "/api/reports" && request.method !== "GET", new workbox.NetworkOnly(), 'GET');
 
 }));
