@@ -5,7 +5,11 @@ import path from 'path';
 import {defineConfig} from 'vite';
 import {VitePWA} from 'vite-plugin-pwa';
 
-import {CACHE_ID, CACHE_POLICIES} from './src/utils/cacheConfig.ts';
+import {
+  CACHE_ID,
+  NAVIGATE_FALLBACK_DENYLIST,
+  RUNTIME_CACHING_RULES,
+} from './src/utils/cacheConfig.ts';
 
 export default defineConfig(() => {
   return {
@@ -59,51 +63,8 @@ export default defineConfig(() => {
           globPatterns: ['**/*.{js,mjs,css,html,ico,png,svg,webp,woff,woff2}'],
           globIgnores: ['**/assets/aistudio/*.html'],
           maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,
-          navigateFallbackDenylist: [/^\/api\//, /^\/@vite\//, /^\/maplibre\//],
-          runtimeCaching: [
-            {
-              urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
-              handler: 'CacheFirst',
-              options: {...CACHE_POLICIES.googleFonts},
-            },
-            {
-              urlPattern: /^https:\/\/fonts\.gstatic\.com\/.*/i,
-              handler: 'CacheFirst',
-              options: {...CACHE_POLICIES.gstaticFonts},
-            },
-            {
-              urlPattern: /^https:\/\/tile\.openstreetmap\.org\/.*/i,
-              handler: 'StaleWhileRevalidate',
-              options: {...CACHE_POLICIES.osmTiles},
-            },
-            {
-              urlPattern: /^https:\/\/server\.arcgisonline\.com\/.*/i,
-              handler: 'CacheFirst',
-              options: {...CACHE_POLICIES.esriTiles},
-            },
-            {
-              urlPattern: /^https:\/\/tiles\.openfreemap\.org\/.*/i,
-              handler: 'StaleWhileRevalidate',
-              options: {...CACHE_POLICIES.openFreeMap},
-            },
-            {
-              urlPattern: /^https:\/\/api\.open-meteo\.com\/.*/i,
-              handler: 'NetworkFirst',
-              options: {...CACHE_POLICIES.weatherApi},
-            },
-            {
-              urlPattern: ({ url, request }) =>
-                request.method === 'GET' && url.pathname === '/api/reports',
-              handler: 'NetworkFirst',
-              options: {...CACHE_POLICIES.apiReports},
-            },
-            {
-              urlPattern: ({ url, request }) =>
-                url.pathname.startsWith('/api/railradar/') ||
-                (url.pathname === '/api/reports' && request.method !== 'GET'),
-              handler: 'NetworkOnly',
-            },
-          ],
+          navigateFallbackDenylist: [...NAVIGATE_FALLBACK_DENYLIST],
+          runtimeCaching: [...RUNTIME_CACHING_RULES],
         },
         devOptions: {
           enabled: true,

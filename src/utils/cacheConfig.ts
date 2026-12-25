@@ -14,6 +14,23 @@ export interface RuntimeCachePolicy {
   readonly networkTimeoutSeconds?: number;
 }
 
+export type RuntimeCacheHandler =
+  | 'CacheFirst'
+  | 'StaleWhileRevalidate'
+  | 'NetworkFirst'
+  | 'NetworkOnly';
+
+export interface UrlMatchContext {
+  url: URL;
+  request: Request;
+}
+
+export interface RuntimeCachingRule {
+  urlPattern: RegExp | ((ctx: UrlMatchContext) => boolean);
+  handler: RuntimeCacheHandler;
+  options?: RuntimeCachePolicy;
+}
+
 const DAY_SECONDS = 60 * 60 * 24;
 
 export const RUNTIME_CACHES = {
@@ -65,6 +82,57 @@ export const CACHE_POLICIES = {
     cacheableResponse: { statuses: [0, 200] },
   },
 } as const satisfies Record<keyof typeof RUNTIME_CACHES, RuntimeCachePolicy>;
+
+export const NAVIGATE_FALLBACK_DENYLIST: readonly RegExp[] = [
+  /^\/api\//,
+  /^\/@vite\//,
+  /^\/maplibre\//,
+];
+
+export const RUNTIME_CACHING_RULES: readonly RuntimeCachingRule[] = [
+  {
+    urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
+    handler: 'CacheFirst',
+    options: CACHE_POLICIES.googleFonts,
+  },
+  {
+    urlPattern: /^https:\/\/fonts\.gstatic\.com\/.*/i,
+    handler: 'CacheFirst',
+    options: CACHE_POLICIES.gstaticFonts,
+  },
+  {
+    urlPattern: /^https:\/\/tile\.openstreetmap\.org\/.*/i,
+    handler: 'StaleWhileRevalidate',
+    options: CACHE_POLICIES.osmTiles,
+  },
+  {
+    urlPattern: /^https:\/\/server\.arcgisonline\.com\/.*/i,
+    handler: 'CacheFirst',
+    options: CACHE_POLICIES.esriTiles,
+  },
+  {
+    urlPattern: /^https:\/\/tiles\.openfreemap\.org\/.*/i,
+    handler: 'StaleWhileRevalidate',
+    options: CACHE_POLICIES.openFreeMap,
+  },
+  {
+    urlPattern: /^https:\/\/api\.open-meteo\.com\/.*/i,
+    handler: 'NetworkFirst',
+    options: CACHE_POLICIES.weatherApi,
+  },
+  {
+    urlPattern: ({ url, request }: UrlMatchContext) =>
+      request.method === 'GET' && url.pathname === '/api/reports',
+    handler: 'NetworkFirst',
+    options: CACHE_POLICIES.apiReports,
+  },
+  {
+    urlPattern: ({ url, request }: UrlMatchContext) =>
+      url.pathname.startsWith('/api/railradar/') ||
+      (url.pathname === '/api/reports' && request.method !== 'GET'),
+    handler: 'NetworkOnly',
+  },
+];
 
 export const ACTIVE_RUNTIME_CACHE_NAMES: ReadonlySet<string> = new Set(Object.values(RUNTIME_CACHES));
 
