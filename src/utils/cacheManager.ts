@@ -1,19 +1,16 @@
 import {
   API_CACHE_NAMES,
-  CACHE_MAINTENANCE_INTERVAL_MS,
-  CACHE_MAINTENANCE_THROTTLE_MS,
+  CACHE_MAINTENANCE_TIMINGS,
   FONT_CACHE_NAMES,
-  STORAGE_CRITICAL_RATIO,
-  STORAGE_EMERGENCY_RATIO,
-  STORAGE_WARN_RATIO,
+  STORAGE_QUOTA_THRESHOLDS,
   TILE_CACHE_NAMES,
-  WARN_API_MAX_ENTRIES,
-  WARN_TILE_MAX_ENTRIES,
+  WARN_ENTRY_CAPS,
   isObsoleteCacheName,
 } from './cacheConfig.ts';
 
 let activeMaintenance: Promise<void> | null = null;
 let lastMaintenanceAt = 0;
+let lastQuotaPurgeAt = 0;
 
 /**
  * Deletes all caches from older versions (unversioned, v1, v2, or mismatched
@@ -73,20 +70,20 @@ export async function enforceStorageQuota(): Promise<void> {
     if (quota <= 0) return;
     const ratio = usage / quota;
 
-    if (ratio >= STORAGE_EMERGENCY_RATIO) {
+    if (ratio >= STORAGE_QUOTA_THRESHOLDS.emergency) {
       await deleteCachesIfPresent([...TILE_CACHE_NAMES, ...API_CACHE_NAMES, ...FONT_CACHE_NAMES]);
       return;
     }
 
-    if (ratio >= STORAGE_CRITICAL_RATIO) {
+    if (ratio >= STORAGE_QUOTA_THRESHOLDS.critical) {
       await deleteCachesIfPresent([...TILE_CACHE_NAMES, ...API_CACHE_NAMES]);
       return;
     }
 
-    if (ratio >= STORAGE_WARN_RATIO) {
+    if (ratio >= STORAGE_QUOTA_THRESHOLDS.warn) {
       await Promise.all([
-        ...TILE_CACHE_NAMES.map((name) => trimCacheEntries(name, WARN_TILE_MAX_ENTRIES)),
-        ...API_CACHE_NAMES.map((name) => trimCacheEntries(name, WARN_API_MAX_ENTRIES)),
+        ...TILE_CACHE_NAMES.map((name) => trimCacheEntries(name, WARN_ENTRY_CAPS.tiles)),
+        ...API_CACHE_NAMES.map((name) => trimCacheEntries(name, WARN_ENTRY_CAPS.api)),
       ]);
     }
   } catch {
@@ -103,7 +100,7 @@ export function runCacheMaintenance(force = false): Promise<void> {
     return activeMaintenance;
   }
   const now = Date.now();
-  if (!force && now - lastMaintenanceAt < CACHE_MAINTENANCE_THROTTLE_MS) {
+  if (!force && now - lastMaintenanceAt < CACHE_MAINTENANCE_TIMINGS.throttleMs) {
     return Promise.resolve();
   }
   lastMaintenanceAt = now;
@@ -123,7 +120,7 @@ export function runCacheMaintenance(force = false): Promise<void> {
 /**
  * Starts automatic background cache pruning and quota enforcement.
  * Runs immediately on startup, on periodic interval, when returning to foreground,
- * and if a QuotaExceededError rejection occurs.
+ * and (with cooldown) if a QuotaExceededError rejection occurs.
  */
 export function startCacheMaintenance(): () => void {
   if (typeof window === 'undefined' || !('caches' in window)) {
@@ -134,7 +131,7 @@ export function startCacheMaintenance(): () => void {
 
   const intervalId = window.setInterval(() => {
     void runCacheMaintenance(true);
-  }, CACHE_MAINTENANCE_INTERVAL_MS);
+  }, CACHE_MAINTENANCE_TIMINGS.intervalMs);
 
   const handleVisibility = () => {
     if (document.visibilityState === 'visible') {
@@ -144,9 +141,11 @@ export function startCacheMaintenance(): () => void {
 
   const handleUnhandledRejection = (event: PromiseRejectionEvent) => {
     const reason = event.reason as { name?: string } | undefined;
-    if (reason?.name === 'QuotaExceededError') {
-      void deleteCachesIfPresent([...TILE_CACHE_NAMES, ...API_CACHE_NAMES]).catch(() => {});
-    }
+    if (reason?.name !== 'QuotaExceededError') return;
+    const now = Date.now();
+    if (now - lastQuotaPurgeAt < CACHE_MAINTENANCE_TIMINGS.quotaErrorCooldownMs) return;
+    lastQuotaPurgeAt = now;
+    void deleteCachesIfPresent([...TILE_CACHE_NAMES, ...API_CACHE_NAMES]).catch(() => {});
   };
 
   document.addEventListener('visibilitychange', handleVisibility);

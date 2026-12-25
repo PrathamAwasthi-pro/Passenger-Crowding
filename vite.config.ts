@@ -5,7 +5,7 @@ import path from 'path';
 import {defineConfig} from 'vite';
 import {VitePWA} from 'vite-plugin-pwa';
 
-import {CACHE_ID, RUNTIME_CACHES} from './src/utils/cacheConfig.ts';
+import {CACHE_ID, CACHE_POLICIES} from './src/utils/cacheConfig.ts';
 
 export default defineConfig(() => {
   return {
@@ -64,68 +64,38 @@ export default defineConfig(() => {
             {
               urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
               handler: 'CacheFirst',
-              options: {
-                cacheName: RUNTIME_CACHES.googleFonts,
-                expiration: { maxEntries: 10, maxAgeSeconds: 60 * 60 * 24 * 365, purgeOnQuotaError: true },
-                cacheableResponse: { statuses: [0, 200] },
-              },
+              options: {...CACHE_POLICIES.googleFonts},
             },
             {
               urlPattern: /^https:\/\/fonts\.gstatic\.com\/.*/i,
               handler: 'CacheFirst',
-              options: {
-                cacheName: RUNTIME_CACHES.gstaticFonts,
-                expiration: { maxEntries: 10, maxAgeSeconds: 60 * 60 * 24 * 365, purgeOnQuotaError: true },
-                cacheableResponse: { statuses: [0, 200] },
-              },
+              options: {...CACHE_POLICIES.gstaticFonts},
             },
             {
               urlPattern: /^https:\/\/tile\.openstreetmap\.org\/.*/i,
               handler: 'StaleWhileRevalidate',
-              options: {
-                cacheName: RUNTIME_CACHES.osmTiles,
-                expiration: { maxEntries: 250, maxAgeSeconds: 60 * 60 * 24 * 7, purgeOnQuotaError: true },
-                cacheableResponse: { statuses: [0, 200] },
-              },
+              options: {...CACHE_POLICIES.osmTiles},
             },
             {
               urlPattern: /^https:\/\/server\.arcgisonline\.com\/.*/i,
               handler: 'CacheFirst',
-              options: {
-                cacheName: RUNTIME_CACHES.esriTiles,
-                expiration: { maxEntries: 300, maxAgeSeconds: 60 * 60 * 24 * 14, purgeOnQuotaError: true },
-                cacheableResponse: { statuses: [0, 200] },
-              },
+              options: {...CACHE_POLICIES.esriTiles},
             },
             {
               urlPattern: /^https:\/\/tiles\.openfreemap\.org\/.*/i,
               handler: 'StaleWhileRevalidate',
-              options: {
-                cacheName: RUNTIME_CACHES.openFreeMap,
-                expiration: { maxEntries: 150, maxAgeSeconds: 60 * 60 * 24 * 7, purgeOnQuotaError: true },
-                cacheableResponse: { statuses: [0, 200] },
-              },
+              options: {...CACHE_POLICIES.openFreeMap},
             },
             {
               urlPattern: /^https:\/\/api\.open-meteo\.com\/.*/i,
               handler: 'NetworkFirst',
-              options: {
-                cacheName: RUNTIME_CACHES.weatherApi,
-                networkTimeoutSeconds: 4,
-                expiration: { maxEntries: 30, maxAgeSeconds: 60 * 30, purgeOnQuotaError: true },
-                cacheableResponse: { statuses: [0, 200] },
-              },
+              options: {...CACHE_POLICIES.weatherApi},
             },
             {
               urlPattern: ({ url, request }) =>
                 request.method === 'GET' && url.pathname === '/api/reports',
               handler: 'NetworkFirst',
-              options: {
-                cacheName: RUNTIME_CACHES.apiReports,
-                networkTimeoutSeconds: 4,
-                expiration: { maxEntries: 40, maxAgeSeconds: 60 * 10, purgeOnQuotaError: true },
-                cacheableResponse: { statuses: [0, 200] },
-              },
+              options: {...CACHE_POLICIES.apiReports},
             },
             {
               urlPattern: ({ url, request }) =>

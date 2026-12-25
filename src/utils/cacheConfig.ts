@@ -1,6 +1,21 @@
 export const CACHE_VERSION = 'v3';
 export const CACHE_ID = `passengerlens-${CACHE_VERSION}`;
 
+export interface RuntimeCachePolicy {
+  readonly cacheName: string;
+  readonly expiration: {
+    readonly maxEntries: number;
+    readonly maxAgeSeconds: number;
+    readonly purgeOnQuotaError: true;
+  };
+  readonly cacheableResponse: {
+    readonly statuses: number[];
+  };
+  readonly networkTimeoutSeconds?: number;
+}
+
+const DAY_SECONDS = 60 * 60 * 24;
+
 export const RUNTIME_CACHES = {
   googleFonts: `google-fonts-cache-${CACHE_VERSION}`,
   gstaticFonts: `gstatic-fonts-cache-${CACHE_VERSION}`,
@@ -11,22 +26,62 @@ export const RUNTIME_CACHES = {
   apiReports: `api-reports-cache-${CACHE_VERSION}`,
 } as const;
 
+export const CACHE_POLICIES = {
+  googleFonts: {
+    cacheName: RUNTIME_CACHES.googleFonts,
+    expiration: { maxEntries: 10, maxAgeSeconds: DAY_SECONDS * 365, purgeOnQuotaError: true },
+    cacheableResponse: { statuses: [0, 200] },
+  },
+  gstaticFonts: {
+    cacheName: RUNTIME_CACHES.gstaticFonts,
+    expiration: { maxEntries: 10, maxAgeSeconds: DAY_SECONDS * 365, purgeOnQuotaError: true },
+    cacheableResponse: { statuses: [0, 200] },
+  },
+  osmTiles: {
+    cacheName: RUNTIME_CACHES.osmTiles,
+    expiration: { maxEntries: 250, maxAgeSeconds: DAY_SECONDS * 7, purgeOnQuotaError: true },
+    cacheableResponse: { statuses: [0, 200] },
+  },
+  esriTiles: {
+    cacheName: RUNTIME_CACHES.esriTiles,
+    expiration: { maxEntries: 300, maxAgeSeconds: DAY_SECONDS * 14, purgeOnQuotaError: true },
+    cacheableResponse: { statuses: [0, 200] },
+  },
+  openFreeMap: {
+    cacheName: RUNTIME_CACHES.openFreeMap,
+    expiration: { maxEntries: 150, maxAgeSeconds: DAY_SECONDS * 7, purgeOnQuotaError: true },
+    cacheableResponse: { statuses: [0, 200] },
+  },
+  weatherApi: {
+    cacheName: RUNTIME_CACHES.weatherApi,
+    networkTimeoutSeconds: 4,
+    expiration: { maxEntries: 30, maxAgeSeconds: 60 * 30, purgeOnQuotaError: true },
+    cacheableResponse: { statuses: [0, 200] },
+  },
+  apiReports: {
+    cacheName: RUNTIME_CACHES.apiReports,
+    networkTimeoutSeconds: 4,
+    expiration: { maxEntries: 40, maxAgeSeconds: 60 * 10, purgeOnQuotaError: true },
+    cacheableResponse: { statuses: [0, 200] },
+  },
+} as const satisfies Record<keyof typeof RUNTIME_CACHES, RuntimeCachePolicy>;
+
 export const ACTIVE_RUNTIME_CACHE_NAMES: ReadonlySet<string> = new Set(Object.values(RUNTIME_CACHES));
 
 export const TILE_CACHE_NAMES: readonly string[] = [
-  RUNTIME_CACHES.osmTiles,
-  RUNTIME_CACHES.esriTiles,
-  RUNTIME_CACHES.openFreeMap,
+  CACHE_POLICIES.osmTiles.cacheName,
+  CACHE_POLICIES.esriTiles.cacheName,
+  CACHE_POLICIES.openFreeMap.cacheName,
 ];
 
 export const API_CACHE_NAMES: readonly string[] = [
-  RUNTIME_CACHES.weatherApi,
-  RUNTIME_CACHES.apiReports,
+  CACHE_POLICIES.weatherApi.cacheName,
+  CACHE_POLICIES.apiReports.cacheName,
 ];
 
 export const FONT_CACHE_NAMES: readonly string[] = [
-  RUNTIME_CACHES.googleFonts,
-  RUNTIME_CACHES.gstaticFonts,
+  CACHE_POLICIES.googleFonts.cacheName,
+  CACHE_POLICIES.gstaticFonts.cacheName,
 ];
 
 // Base prefixes for all managed runtime caches (catches unversioned, -v1, -v2, etc.)
@@ -41,20 +96,36 @@ export const MANAGED_CACHE_BASES: readonly string[] = [
   'map-tiles-cache',
 ];
 
-export const STORAGE_WARN_RATIO = 0.75;
-export const STORAGE_CRITICAL_RATIO = 0.88;
-export const STORAGE_EMERGENCY_RATIO = 0.95;
+export const STORAGE_QUOTA_THRESHOLDS = {
+  warn: 0.75,
+  critical: 0.88,
+  emergency: 0.95,
+} as const;
 
-export const WARN_TILE_MAX_ENTRIES = 80;
-export const WARN_API_MAX_ENTRIES = 15;
+export const WARN_ENTRY_CAPS = {
+  tiles: 80,
+  api: 15,
+} as const;
 
-export const CACHE_MAINTENANCE_INTERVAL_MS = 10 * 60 * 1000;
-export const CACHE_MAINTENANCE_THROTTLE_MS = 60 * 1000;
+export const CACHE_MAINTENANCE_TIMINGS = {
+  intervalMs: 10 * 60 * 1000,
+  throttleMs: 60 * 1000,
+  quotaErrorCooldownMs: 15 * 1000,
+} as const;
 
 function matchesManagedBase(cacheName: string): boolean {
   return MANAGED_CACHE_BASES.some(
     (base) => cacheName === base || cacheName.startsWith(`${base}-`)
   );
+}
+
+function matchesExactCacheId(cacheName: string): boolean {
+  return cacheName === CACHE_ID || cacheName.startsWith(`${CACHE_ID}-`);
+}
+
+function includesExactCacheId(cacheName: string): boolean {
+  const escaped = CACHE_ID.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return new RegExp(`(?:^|-)${escaped}(?:-|$)`).test(cacheName);
 }
 
 /**
@@ -68,13 +139,13 @@ export function isObsoleteCacheName(cacheName: string): boolean {
   if (matchesManagedBase(cacheName)) {
     return true;
   }
-  if (cacheName.startsWith('passengerlens-') && !cacheName.startsWith(`${CACHE_ID}`)) {
+  if (cacheName.startsWith('passengerlens-') && !matchesExactCacheId(cacheName)) {
     return true;
   }
-  if (cacheName.startsWith('workbox-precache-') && !cacheName.includes(CACHE_ID)) {
+  if (cacheName.startsWith('workbox-precache-') && !includesExactCacheId(cacheName)) {
     return true;
   }
-  if (cacheName.startsWith('workbox-runtime-') && !cacheName.includes(CACHE_ID)) {
+  if (cacheName.startsWith('workbox-runtime-') && !includesExactCacheId(cacheName)) {
     return true;
   }
   return false;
