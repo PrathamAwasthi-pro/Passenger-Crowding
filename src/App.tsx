@@ -1,10 +1,16 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   Accessibility,
+  BellRing,
   Bus,
+  Calculator,
   CalendarDays,
+  Car,
+  Columns3,
   Cpu,
   Globe,
+  Layers,
+  Leaf,
   LocateFixed,
   Monitor,
   Moon,
@@ -69,6 +75,14 @@ import { NearMeDiscoveryPanel } from './components/NearMeDiscoveryPanel';
 import { CoachGateGuidancePanel } from './components/CoachGateGuidancePanel';
 import { AccessibilityComfortPanel } from './components/AccessibilityComfortPanel';
 import { EventDisruptionCalendar } from './components/EventDisruptionCalendar';
+import { HubComparisonPanel } from './components/HubComparisonPanel';
+import { FarePassCalculatorPanel } from './components/FarePassCalculatorPanel';
+import { LastMilePanel } from './components/LastMilePanel';
+import { MultiCityFloorplanPanel } from './components/MultiCityFloorplanPanel';
+import { DepartureRemindersPanel } from './components/DepartureRemindersPanel';
+import { QrShareModal } from './components/QrShareModal';
+import { CarbonImpactPanel } from './components/CarbonImpactPanel';
+import { DisruptionBanner } from './components/DisruptionBanner';
 import {
   computeHourMultiplier,
   formatHourLabel,
@@ -80,7 +94,8 @@ import {
   PROFILE_CHANGE_EVENT,
   type CommuterProfile,
   type SavedRoute,
-  loadCommuterProfile
+  loadCommuterProfile,
+  updateDepartureReminder
 } from './utils/profileStorage';
 import { useI18n } from './i18n/I18nContext';
 import {
@@ -227,8 +242,23 @@ export default function App() {
 
   // Commuter toolkit, local profile, heatmap time-lapse & events state
   const [profileOpen, setProfileOpen] = useState(false);
+  const [shareOpen, setShareOpen] = useState(false);
+  const [bannerDismissed, setBannerDismissed] = useState(false);
+  const [reminderNotice, setReminderNotice] = useState<string | null>(null);
   const [profile, setProfile] = useState<CommuterProfile>(() => loadCommuterProfile());
-  const [commuterTab, setCommuterTab] = useState<'planner' | 'nearby' | 'guidance' | 'comfort' | 'events'>('planner');
+  const [commuterTab, setCommuterTab] = useState<
+    | 'planner'
+    | 'nearby'
+    | 'compare'
+    | 'fares'
+    | 'guidance'
+    | 'lastmile'
+    | 'floorplan'
+    | 'comfort'
+    | 'reminders'
+    | 'events'
+    | 'impact'
+  >('planner');
   const currentHour = new Date().getHours();
   const [selectedHour, setSelectedHour] = useState<number>(() => new Date().getHours());
   const [timeLapseActive, setTimeLapseActive] = useState(false);
@@ -278,6 +308,68 @@ export default function App() {
     const syncProfile = () => setProfile(loadCommuterProfile());
     window.addEventListener(PROFILE_CHANGE_EVENT, syncProfile);
     return () => window.removeEventListener(PROFILE_CHANGE_EVENT, syncProfile);
+  }, []);
+
+  // Hydrate shared QR / deep-link query params once on mount
+  useEffect(() => {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const qCity = params.get('city');
+      const qHub = params.get('hub');
+      const qIata = params.get('iata');
+      const qTab = params.get('tab');
+      if (qCity && CITIES.some(c => c.id === qCity)) {
+        setCityId(qCity);
+        setHubs(buildCityHubs(qCity));
+        setIndiaMode(false);
+      }
+      if (qHub && ['metro', 'train', 'airport', 'gtfs'].includes(qHub)) {
+        setCurrentHub(qHub as HubKey);
+      }
+      if (qIata && ALL_AIRPORTS.some(a => a.iata.toUpperCase() === qIata.toUpperCase())) {
+        const code = qIata.toUpperCase();
+        setSelectedAirportIata(code);
+        setCurrentHub('airport');
+        setHubs(prev => ({ ...prev, airport: buildAirportHubFromIata(BASE_HUBS.airport, code) }));
+        setIndiaMode(false);
+      }
+      if (
+        qTab &&
+        ['planner', 'nearby', 'compare', 'fares', 'guidance', 'lastmile', 'floorplan', 'comfort', 'reminders', 'events', 'impact'].includes(qTab)
+      ) {
+        setCommuterTab(qTab as typeof commuterTab);
+      }
+    } catch {
+      // ignore malformed URLs
+    }
+  }, []);
+
+  // Check scheduled departure reminders every 30s
+  useEffect(() => {
+    const checkReminders = () => {
+      const now = new Date();
+      const hhmm = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+      const todayIso = getTodayIso();
+      const currentProfile = loadCommuterProfile();
+      const due = currentProfile.reminders.find(
+        r => r.enabled && r.timeHHMM === hhmm && r.lastTriggeredDate !== todayIso
+      );
+      if (!due) return;
+      const updated = updateDepartureReminder(due.id, { lastTriggeredDate: todayIso });
+      setProfile(updated);
+      const cityLabel = CITIES.find(c => c.id === due.cityId)?.name || due.cityId;
+      const msg = `Reminder: Check ${cityLabel} ${due.mode.toUpperCase()} (${due.label}).`;
+      setReminderNotice(msg);
+      if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
+        try {
+          new Notification('PassengerLens Departure Reminder', { body: msg });
+        } catch {
+          // ignore restricted notification contexts
+        }
+      }
+    };
+    const timer = window.setInterval(checkReminders, 30000);
+    return () => window.clearInterval(timer);
   }, []);
 
   // Check whether server-side RAILRADAR_API_KEY is configured
@@ -798,7 +890,35 @@ export default function App() {
             return activeHeadcount.pct;
           }}
           onOpenProfile={() => setProfileOpen(true)}
+          onShare={() => setShareOpen(true)}
         />
+
+        {reminderNotice && (
+          <div className="rounded-2xl border border-pink-200 dark:border-pink-500/30 bg-pink-50 dark:bg-pink-500/10 px-4 py-2.5 flex items-center justify-between gap-3 text-xs font-medium text-pink-800 dark:text-pink-200">
+            <span className="flex items-center gap-2">
+              <BellRing className="w-4 h-4 shrink-0" />
+              <span>{reminderNotice}</span>
+            </span>
+            <button
+              type="button"
+              onClick={() => setReminderNotice(null)}
+              aria-label="Dismiss reminder notice"
+              className="p-1 rounded-lg hover:bg-black/5 dark:hover:bg-white/10"
+            >
+              <X className="w-3.5 h-3.5" />
+            </button>
+          </div>
+        )}
+
+        {screen === 'india' && !bannerDismissed && (
+          <DisruptionBanner
+            events={eventImpact.matching}
+            extraDelayMin={effectiveDelayMinutes}
+            cityName={activeCityName}
+            onInspectEvents={() => setCommuterTab('events')}
+            onDismiss={() => setBannerDismissed(true)}
+          />
+        )}
 
         {/* Crowd Settings Panel (shared across both screens) */}
         {sensorPanelOpen && (
@@ -1082,46 +1202,50 @@ export default function App() {
               onToggleHeatmap={() => setHeatmapOn(v => !v)}
             />
 
-            {/* Tabbed Commuter Toolkit (Features #3–#7) */}
+            {/* Tabbed Commuter Toolkit */}
             <section
               aria-label="Commuter toolkit"
               className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-5 space-y-4"
             >
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
-                <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Commuter toolkit tabs">
-                  {(
+              <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar border-b border-slate-200 dark:border-slate-800 pb-3" role="tablist" aria-label="Commuter toolkit tabs">
+                {(
+                  [
+                    ['planner', 'Trip Planner', Route],
+                    ['nearby', 'Near Me', LocateFixed],
+                    ['compare', 'Compare', Columns3],
+                    ['fares', 'Fares & Pass', Calculator],
+                    ['guidance', 'Coaches & Gates', Users],
+                    ['lastmile', 'Last Mile', Car],
+                    ['floorplan', 'Floorplan', Layers],
+                    ['comfort', 'Accessibility', Accessibility],
+                    ['reminders', 'Reminders', BellRing],
                     [
-                      ['planner', 'Trip Planner', Route],
-                      ['nearby', 'Near Me', LocateFixed],
-                      ['guidance', 'Coaches & Gates', Users],
-                      ['comfort', 'Accessibility', Accessibility],
-                      [
-                        'events',
-                        eventImpact.matching.length > 0 ? `Events (${eventImpact.matching.length})` : 'Events',
-                        CalendarDays
-                      ]
-                    ] as const
-                  ).map(([id, label, Icon]) => {
-                    const active = commuterTab === id;
-                    return (
-                      <button
-                        key={id}
-                        type="button"
-                        role="tab"
-                        aria-selected={active}
-                        onClick={() => setCommuterTab(id)}
-                        className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 border transition-colors whitespace-nowrap shrink-0 ${
-                          active
-                            ? 'bg-pink-600 text-white border-pink-600'
-                            : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-pink-400'
-                        }`}
-                      >
-                        <Icon className="w-3.5 h-3.5" />
-                        <span>{label}</span>
-                      </button>
-                    );
-                  })}
-                </div>
+                      'events',
+                      eventImpact.matching.length > 0 ? `Events (${eventImpact.matching.length})` : 'Events',
+                      CalendarDays
+                    ],
+                    ['impact', 'Eco Impact', Leaf]
+                  ] as const
+                ).map(([id, label, Icon]) => {
+                  const active = commuterTab === id;
+                  return (
+                    <button
+                      key={id}
+                      type="button"
+                      role="tab"
+                      aria-selected={active}
+                      onClick={() => setCommuterTab(id)}
+                      className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 border transition-colors whitespace-nowrap shrink-0 ${
+                        active
+                          ? 'bg-pink-600 text-white border-pink-600'
+                          : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-pink-400'
+                      }`}
+                    >
+                      <Icon className="w-3.5 h-3.5" />
+                      <span>{label}</span>
+                    </button>
+                  );
+                })}
               </div>
 
               {commuterTab === 'planner' && (
@@ -1160,6 +1284,25 @@ export default function App() {
                 />
               )}
 
+              {commuterTab === 'compare' && (
+                <HubComparisonPanel
+                  cityId={cityId}
+                  crowdMultiplier={effectiveCrowdMultiplier}
+                  delayMinutes={effectiveDelayMinutes}
+                  onJumpToOption={opt => {
+                    setScreen('india');
+                    if (opt.mode === 'airport' && opt.iata) {
+                      handleSelectAirport(opt.iata);
+                    } else {
+                      handleCityChange(opt.cityId);
+                      handleSwitchHub(opt.mode);
+                    }
+                  }}
+                />
+              )}
+
+              {commuterTab === 'fares' && <FarePassCalculatorPanel />}
+
               {commuterTab === 'guidance' && (
                 <CoachGateGuidancePanel
                   hubKey={currentHub}
@@ -1169,12 +1312,36 @@ export default function App() {
                 />
               )}
 
+              {commuterTab === 'lastmile' && (
+                <LastMilePanel
+                  hubKey={currentHub}
+                  hub={activeHub}
+                  crowdMultiplier={effectiveCrowdMultiplier}
+                />
+              )}
+
+              {commuterTab === 'floorplan' && (
+                <MultiCityFloorplanPanel cityId={cityId} isDark={isDark} />
+              )}
+
               {commuterTab === 'comfort' && (
                 <AccessibilityComfortPanel
                   hubKey={currentHub}
                   hub={activeHub}
                   crowdMultiplier={effectiveCrowdMultiplier}
                   eventBoostPct={0}
+                />
+              )}
+
+              {commuterTab === 'reminders' && (
+                <DepartureRemindersPanel
+                  profile={profile}
+                  cityId={cityId}
+                  currentHub={currentHub}
+                  currentCrowdPct={activeHeadcount.pct}
+                  activeDelayMin={effectiveDelayMinutes}
+                  activeEventCount={eventImpact.matching.length}
+                  onProfileUpdated={setProfile}
                 />
               )}
 
@@ -1191,6 +1358,10 @@ export default function App() {
                   onSelectDate={setEventDateIso}
                   onToggleApplyBoost={() => setApplyEventBoost(v => !v)}
                 />
+              )}
+
+              {commuterTab === 'impact' && (
+                <CarbonImpactPanel profile={profile} onProfileUpdated={setProfile} />
               )}
             </section>
 
@@ -1385,6 +1556,24 @@ export default function App() {
           setCommuterTab('planner');
           setPendingRouteLoad(route);
         }}
+      />
+
+      <QrShareModal
+        open={shareOpen}
+        title={screen === 'international' ? 'International Transit Hub' : activeHub.name}
+        subtitle={`${activeHeadcount.pct}% full · ${activeCrowdStyle.word}${
+          effectiveDelayMinutes > 0 ? ` · +${effectiveDelayMinutes} min delay` : ''
+        }`}
+        shareUrl={(() => {
+          const url = new URL(window.location.href);
+          url.search = '';
+          url.searchParams.set('city', cityId);
+          url.searchParams.set('hub', currentHub);
+          if (currentHub === 'airport') url.searchParams.set('iata', selectedAirportIata);
+          url.searchParams.set('tab', commuterTab);
+          return url.toString();
+        })()}
+        onClose={() => setShareOpen(false)}
       />
 
       <OfflineIndicator />

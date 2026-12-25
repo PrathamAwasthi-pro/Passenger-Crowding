@@ -24,7 +24,19 @@ export interface CheckInHistoryItem {
   targetLabel: string;
   level: 'quiet' | 'busy' | 'packed';
   note: string;
+  tags?: string[];
   createdAt: string;
+}
+
+export interface DepartureReminder {
+  id: string;
+  label: string;
+  timeHHMM: string; // e.g. "08:15"
+  cityId: string;
+  mode: 'metro' | 'train' | 'airport' | 'gtfs';
+  thresholdPct: number;
+  enabled: boolean;
+  lastTriggeredDate?: string;
 }
 
 export interface CommuterProfile {
@@ -36,6 +48,8 @@ export interface CommuterProfile {
   favorites: StoredFavorite[];
   savedRoutes: SavedRoute[];
   checkInHistory: CheckInHistoryItem[];
+  reminders: DepartureReminder[];
+  commuteTripsLogged: number;
   updatedAt: string;
 }
 
@@ -63,6 +77,8 @@ export function createDefaultProfile(): CommuterProfile {
     favorites: legacyFavs,
     savedRoutes: [],
     checkInHistory: [],
+    reminders: [],
+    commuteTripsLogged: 0,
     updatedAt: new Date().toISOString()
   };
 }
@@ -125,7 +141,34 @@ function sanitizeCheckIn(item: unknown): CheckInHistoryItem | null {
     targetLabel,
     level: level as CheckInHistoryItem['level'],
     note: typeof obj.note === 'string' ? obj.note.slice(0, 180) : '',
+    tags: Array.isArray(obj.tags)
+      ? obj.tags.filter((t): t is string => typeof t === 'string').map(t => t.slice(0, 24)).slice(0, 4)
+      : undefined,
     createdAt: typeof obj.createdAt === 'string' ? obj.createdAt.slice(0, 40) : new Date().toISOString()
+  };
+}
+
+function sanitizeReminder(item: unknown): DepartureReminder | null {
+  if (!item || typeof item !== 'object') return null;
+  const obj = item as Record<string, unknown>;
+  const id = typeof obj.id === 'string' ? obj.id.slice(0, 60) : '';
+  const label = typeof obj.label === 'string' ? obj.label.trim().slice(0, 60) : '';
+  const timeHHMM = typeof obj.timeHHMM === 'string' && /^\d{2}:\d{2}$/.test(obj.timeHHMM) ? obj.timeHHMM : '';
+  const cityId = typeof obj.cityId === 'string' ? obj.cityId.slice(0, 32) : 'delhi';
+  const mode = String(obj.mode || 'metro');
+  if (!id || !label || !timeHHMM || !['metro', 'train', 'airport', 'gtfs'].includes(mode)) {
+    return null;
+  }
+  const threshold = Number(obj.thresholdPct);
+  return {
+    id,
+    label,
+    timeHHMM,
+    cityId,
+    mode: mode as DepartureReminder['mode'],
+    thresholdPct: Number.isFinite(threshold) ? Math.max(40, Math.min(95, Math.round(threshold))) : 75,
+    enabled: obj.enabled !== false,
+    lastTriggeredDate: typeof obj.lastTriggeredDate === 'string' ? obj.lastTriggeredDate.slice(0, 16) : undefined
   };
 }
 
@@ -148,6 +191,14 @@ export function sanitizeProfile(raw: unknown): CommuterProfile {
     ? obj.checkInHistory.map(sanitizeCheckIn).filter((x): x is CheckInHistoryItem => Boolean(x)).slice(0, 60)
     : [];
 
+  const reminders = Array.isArray(obj.reminders)
+    ? obj.reminders.map(sanitizeReminder).filter((x): x is DepartureReminder => Boolean(x)).slice(0, 15)
+    : [];
+
+  const commuteTripsLogged = Number.isFinite(Number(obj.commuteTripsLogged))
+    ? Math.max(0, Math.min(10000, Math.round(Number(obj.commuteTripsLogged))))
+    : 0;
+
   return {
     displayName:
       typeof obj.displayName === 'string' && obj.displayName.trim()
@@ -160,6 +211,8 @@ export function sanitizeProfile(raw: unknown): CommuterProfile {
     favorites,
     savedRoutes,
     checkInHistory,
+    reminders,
+    commuteTripsLogged,
     updatedAt: typeof obj.updatedAt === 'string' ? obj.updatedAt.slice(0, 40) : new Date().toISOString()
   };
 }
@@ -224,6 +277,45 @@ export function removeSavedRoute(routeId: string): CommuterProfile {
   return saveCommuterProfile({
     ...current,
     savedRoutes: current.savedRoutes.filter(r => r.id !== routeId)
+  });
+}
+
+export function addDepartureReminder(reminder: Omit<DepartureReminder, 'id'>): CommuterProfile {
+  const current = loadCommuterProfile();
+  const entry: DepartureReminder = {
+    ...reminder,
+    id: `rem-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`
+  };
+  return saveCommuterProfile({
+    ...current,
+    reminders: [entry, ...current.reminders].slice(0, 15)
+  });
+}
+
+export function updateDepartureReminder(
+  id: string,
+  patch: Partial<Pick<DepartureReminder, 'enabled' | 'lastTriggeredDate' | 'thresholdPct' | 'timeHHMM'>>
+): CommuterProfile {
+  const current = loadCommuterProfile();
+  return saveCommuterProfile({
+    ...current,
+    reminders: current.reminders.map(r => (r.id === id ? { ...r, ...patch } : r))
+  });
+}
+
+export function removeDepartureReminder(id: string): CommuterProfile {
+  const current = loadCommuterProfile();
+  return saveCommuterProfile({
+    ...current,
+    reminders: current.reminders.filter(r => r.id !== id)
+  });
+}
+
+export function incrementLoggedCommutes(count = 1): CommuterProfile {
+  const current = loadCommuterProfile();
+  return saveCommuterProfile({
+    ...current,
+    commuteTripsLogged: Math.max(0, current.commuteTripsLogged + count)
   });
 }
 

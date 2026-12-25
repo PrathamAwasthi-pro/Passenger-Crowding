@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Bell, BellRing, Bookmark, Trash2, User } from 'lucide-react';
+import { Bell, BellRing, Bookmark, QrCode, Trash2, User } from 'lucide-react';
 import { useI18n } from '../i18n/I18nContext';
 import {
   PROFILE_CHANGE_EVENT,
@@ -21,6 +21,7 @@ interface FavoritesAlertsBarProps {
   onJump: (fav: SavedFavorite) => void;
   getLivePct: (fav: SavedFavorite) => number;
   onOpenProfile?: () => void;
+  onShare?: () => void;
 }
 
 export const FavoritesAlertsBar: React.FC<FavoritesAlertsBarProps> = ({
@@ -33,7 +34,8 @@ export const FavoritesAlertsBar: React.FC<FavoritesAlertsBarProps> = ({
   currentLineId,
   onJump,
   getLivePct,
-  onOpenProfile
+  onOpenProfile,
+  onShare
 }) => {
   const { t } = useI18n();
   const [favorites, setFavorites] = useState<SavedFavorite[]>(() => loadCommuterProfile().favorites);
@@ -154,6 +156,16 @@ export const FavoritesAlertsBar: React.FC<FavoritesAlertsBarProps> = ({
             {notifEnabled ? <BellRing className="w-3 h-3" /> : <Bell className="w-3 h-3" />}
             <span className="hidden sm:inline">{notifEnabled ? t('enableNotifications') : 'Notify'}</span>
           </button>
+          {onShare && (
+            <button
+              type="button"
+              onClick={onShare}
+              className="px-2.5 py-1 rounded-lg font-semibold flex items-center gap-1 border whitespace-nowrap bg-slate-100 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-pink-400"
+            >
+              <QrCode className="w-3 h-3 text-pink-600 dark:text-pink-400" />
+              <span className="hidden sm:inline">Share QR</span>
+            </button>
+          )}
           {onOpenProfile && (
             <button
               type="button"

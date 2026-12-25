@@ -11832,6 +11832,36 @@ var Bell = createLucideIcon("bell", [["path", {
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var Bike = createLucideIcon("bike", [
+	["circle", {
+		cx: "18.5",
+		cy: "17.5",
+		r: "3.5",
+		key: "15x4ox"
+	}],
+	["circle", {
+		cx: "5.5",
+		cy: "17.5",
+		r: "3.5",
+		key: "1noe27"
+	}],
+	["circle", {
+		cx: "15",
+		cy: "5",
+		r: "1",
+		key: "19l28e"
+	}],
+	["path", {
+		d: "M12 17.5V14l-3-3 4-3 2 3h2",
+		key: "1npguv"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var Bookmark = createLucideIcon("bookmark", [["path", {
 	d: "m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z",
 	key: "1fy3hk"
@@ -11938,6 +11968,64 @@ var Bus = createLucideIcon("bus", [
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var Calculator = createLucideIcon("calculator", [
+	["rect", {
+		width: "16",
+		height: "20",
+		x: "4",
+		y: "2",
+		rx: "2",
+		key: "1nb95v"
+	}],
+	["line", {
+		x1: "8",
+		x2: "16",
+		y1: "6",
+		y2: "6",
+		key: "x4nwl0"
+	}],
+	["line", {
+		x1: "16",
+		x2: "16",
+		y1: "14",
+		y2: "18",
+		key: "wjye3r"
+	}],
+	["path", {
+		d: "M16 10h.01",
+		key: "1m94wz"
+	}],
+	["path", {
+		d: "M12 10h.01",
+		key: "1nrarc"
+	}],
+	["path", {
+		d: "M8 10h.01",
+		key: "19clt8"
+	}],
+	["path", {
+		d: "M12 14h.01",
+		key: "1etili"
+	}],
+	["path", {
+		d: "M8 14h.01",
+		key: "6423bh"
+	}],
+	["path", {
+		d: "M12 18h.01",
+		key: "mhygvu"
+	}],
+	["path", {
+		d: "M8 18h.01",
+		key: "lrp35t"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var CalendarDays = createLucideIcon("calendar-days", [
 	["path", {
 		d: "M8 2v4",
@@ -11982,6 +12070,34 @@ var CalendarDays = createLucideIcon("calendar-days", [
 	["path", {
 		d: "M16 18h.01",
 		key: "kzsmim"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Car = createLucideIcon("car", [
+	["path", {
+		d: "M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2",
+		key: "5owen"
+	}],
+	["circle", {
+		cx: "7",
+		cy: "17",
+		r: "2",
+		key: "u2ysq9"
+	}],
+	["path", {
+		d: "M9 17h6",
+		key: "r8uit2"
+	}],
+	["circle", {
+		cx: "17",
+		cy: "17",
+		r: "2",
+		key: "axvx0g"
 	}]
 ]);
 /**
@@ -12104,6 +12220,30 @@ var Cloud = createLucideIcon("cloud", [["path", {
 	d: "M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z",
 	key: "p7xjir"
 }]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Columns3 = createLucideIcon("columns-3", [
+	["rect", {
+		width: "18",
+		height: "18",
+		x: "3",
+		y: "3",
+		rx: "2",
+		key: "afitv7"
+	}],
+	["path", {
+		d: "M9 3v18",
+		key: "fh3hqa"
+	}],
+	["path", {
+		d: "M15 3v18",
+		key: "14nvp0"
+	}]
+]);
 /**
 * @license lucide-react v0.546.0 - ISC
 *
@@ -12402,6 +12542,19 @@ var Layers = createLucideIcon("layers", [
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var Leaf = createLucideIcon("leaf", [["path", {
+	d: "M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z",
+	key: "nnexq3"
+}], ["path", {
+	d: "M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12",
+	key: "mt58a7"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var LocateFixed = createLucideIcon("locate-fixed", [
 	["line", {
 		x1: "2",
@@ -12615,6 +12768,87 @@ var Play = createLucideIcon("play", [["path", {
 	d: "M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z",
 	key: "10ikf1"
 }]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Plus = createLucideIcon("plus", [["path", {
+	d: "M5 12h14",
+	key: "1ays0h"
+}], ["path", {
+	d: "M12 5v14",
+	key: "s699le"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var QrCode = createLucideIcon("qr-code", [
+	["rect", {
+		width: "5",
+		height: "5",
+		x: "3",
+		y: "3",
+		rx: "1",
+		key: "1tu5fj"
+	}],
+	["rect", {
+		width: "5",
+		height: "5",
+		x: "16",
+		y: "3",
+		rx: "1",
+		key: "1v8r4q"
+	}],
+	["rect", {
+		width: "5",
+		height: "5",
+		x: "3",
+		y: "16",
+		rx: "1",
+		key: "1x03jg"
+	}],
+	["path", {
+		d: "M21 16h-3a2 2 0 0 0-2 2v3",
+		key: "177gqh"
+	}],
+	["path", {
+		d: "M21 21v.01",
+		key: "ents32"
+	}],
+	["path", {
+		d: "M12 7v3a2 2 0 0 1-2 2H7",
+		key: "8crl2c"
+	}],
+	["path", {
+		d: "M3 12h.01",
+		key: "nlz23k"
+	}],
+	["path", {
+		d: "M12 3h.01",
+		key: "n36tog"
+	}],
+	["path", {
+		d: "M12 16v.01",
+		key: "133mhm"
+	}],
+	["path", {
+		d: "M16 12h1",
+		key: "1slzba"
+	}],
+	["path", {
+		d: "M21 12v.01",
+		key: "1lwtk9"
+	}],
+	["path", {
+		d: "M12 21v-1",
+		key: "1880an"
+	}]
+]);
 /**
 * @license lucide-react v0.546.0 - ISC
 *
@@ -12835,6 +13069,23 @@ var SlidersHorizontal = createLucideIcon("sliders-horizontal", [
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var SquareParking = createLucideIcon("square-parking", [["rect", {
+	width: "18",
+	height: "18",
+	x: "3",
+	y: "3",
+	rx: "2",
+	key: "afitv7"
+}], ["path", {
+	d: "M9 17V7h4a3 3 0 0 1 0 6H9",
+	key: "1dfk2c"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var Sun = createLucideIcon("sun", [
 	["circle", {
 		cx: "12",
@@ -12875,6 +13126,19 @@ var Sun = createLucideIcon("sun", [
 		key: "1shlcs"
 	}]
 ]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var ThumbsUp = createLucideIcon("thumbs-up", [["path", {
+	d: "M7 10v12",
+	key: "1qc93n"
+}], ["path", {
+	d: "M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z",
+	key: "emmmcr"
+}]]);
 /**
 * @license lucide-react v0.546.0 - ISC
 *
@@ -12969,6 +13233,26 @@ var Trash2 = createLucideIcon("trash-2", [
 	["path", {
 		d: "M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2",
 		key: "e791ji"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var TriangleAlert = createLucideIcon("triangle-alert", [
+	["path", {
+		d: "m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3",
+		key: "wmoenq"
+	}],
+	["path", {
+		d: "M12 9v4",
+		key: "juzpu7"
+	}],
+	["path", {
+		d: "M12 17h.01",
+		key: "p32p05"
 	}]
 ]);
 /**
@@ -77116,6 +77400,8 @@ function createDefaultProfile() {
 		favorites: legacyFavs,
 		savedRoutes: [],
 		checkInHistory: [],
+		reminders: [],
+		commuteTripsLogged: 0,
 		updatedAt: (/* @__PURE__ */ new Date()).toISOString()
 	};
 }
@@ -77181,7 +77467,34 @@ function sanitizeCheckIn(item) {
 		targetLabel,
 		level,
 		note: typeof obj.note === "string" ? obj.note.slice(0, 180) : "",
+		tags: Array.isArray(obj.tags) ? obj.tags.filter((t) => typeof t === "string").map((t) => t.slice(0, 24)).slice(0, 4) : void 0,
 		createdAt: typeof obj.createdAt === "string" ? obj.createdAt.slice(0, 40) : (/* @__PURE__ */ new Date()).toISOString()
+	};
+}
+function sanitizeReminder(item) {
+	if (!item || typeof item !== "object") return null;
+	const obj = item;
+	const id = typeof obj.id === "string" ? obj.id.slice(0, 60) : "";
+	const label = typeof obj.label === "string" ? obj.label.trim().slice(0, 60) : "";
+	const timeHHMM = typeof obj.timeHHMM === "string" && /^\d{2}:\d{2}$/.test(obj.timeHHMM) ? obj.timeHHMM : "";
+	const cityId = typeof obj.cityId === "string" ? obj.cityId.slice(0, 32) : "delhi";
+	const mode = String(obj.mode || "metro");
+	if (!id || !label || !timeHHMM || ![
+		"metro",
+		"train",
+		"airport",
+		"gtfs"
+	].includes(mode)) return null;
+	const threshold = Number(obj.thresholdPct);
+	return {
+		id,
+		label,
+		timeHHMM,
+		cityId,
+		mode,
+		thresholdPct: Number.isFinite(threshold) ? Math.max(40, Math.min(95, Math.round(threshold))) : 75,
+		enabled: obj.enabled !== false,
+		lastTriggeredDate: typeof obj.lastTriggeredDate === "string" ? obj.lastTriggeredDate.slice(0, 16) : void 0
 	};
 }
 function sanitizeProfile(raw) {
@@ -77193,6 +77506,8 @@ function sanitizeProfile(raw) {
 	const favorites = Array.isArray(obj.favorites) ? obj.favorites.map(sanitizeFavorite).filter((x) => Boolean(x)).slice(0, 25) : base.favorites;
 	const savedRoutes = Array.isArray(obj.savedRoutes) ? obj.savedRoutes.map(sanitizeRoute).filter((x) => Boolean(x)).slice(0, 25) : [];
 	const checkInHistory = Array.isArray(obj.checkInHistory) ? obj.checkInHistory.map(sanitizeCheckIn).filter((x) => Boolean(x)).slice(0, 60) : [];
+	const reminders = Array.isArray(obj.reminders) ? obj.reminders.map(sanitizeReminder).filter((x) => Boolean(x)).slice(0, 15) : [];
+	const commuteTripsLogged = Number.isFinite(Number(obj.commuteTripsLogged)) ? Math.max(0, Math.min(1e4, Math.round(Number(obj.commuteTripsLogged)))) : 0;
 	return {
 		displayName: typeof obj.displayName === "string" && obj.displayName.trim() ? obj.displayName.trim().slice(0, 40) : base.displayName,
 		homeCityId: typeof obj.homeCityId === "string" && obj.homeCityId.trim() ? obj.homeCityId.slice(0, 32) : "delhi",
@@ -77202,6 +77517,8 @@ function sanitizeProfile(raw) {
 		favorites,
 		savedRoutes,
 		checkInHistory,
+		reminders,
+		commuteTripsLogged,
 		updatedAt: typeof obj.updatedAt === "string" ? obj.updatedAt.slice(0, 40) : (/* @__PURE__ */ new Date()).toISOString()
 	};
 }
@@ -77258,6 +77575,41 @@ function removeSavedRoute(routeId) {
 		savedRoutes: current.savedRoutes.filter((r) => r.id !== routeId)
 	});
 }
+function addDepartureReminder(reminder) {
+	const current = loadCommuterProfile();
+	const entry = {
+		...reminder,
+		id: `rem-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`
+	};
+	return saveCommuterProfile({
+		...current,
+		reminders: [entry, ...current.reminders].slice(0, 15)
+	});
+}
+function updateDepartureReminder(id, patch) {
+	const current = loadCommuterProfile();
+	return saveCommuterProfile({
+		...current,
+		reminders: current.reminders.map((r) => r.id === id ? {
+			...r,
+			...patch
+		} : r)
+	});
+}
+function removeDepartureReminder(id) {
+	const current = loadCommuterProfile();
+	return saveCommuterProfile({
+		...current,
+		reminders: current.reminders.filter((r) => r.id !== id)
+	});
+}
+function incrementLoggedCommutes(count = 1) {
+	const current = loadCommuterProfile();
+	return saveCommuterProfile({
+		...current,
+		commuteTripsLogged: Math.max(0, current.commuteTripsLogged + count)
+	});
+}
 function exportProfileBackup(profile) {
 	return JSON.stringify({
 		app: "PassengerLens India",
@@ -77277,21 +77629,56 @@ function parseProfileBackup(jsonText) {
 	}
 }
 // src/components/CrowdCheckInWidget.tsx
+var REPORT_TAGS = [
+	{
+		id: "gate-queue",
+		label: "Gate queue"
+	},
+	{
+		id: "platform-jam",
+		label: "Platform jam"
+	},
+	{
+		id: "lift-down",
+		label: "Lift down"
+	},
+	{
+		id: "ac-issue",
+		label: "AC issue"
+	},
+	{
+		id: "clear-exit",
+		label: "Clear exit"
+	},
+	{
+		id: "delayed",
+		label: "Delayed"
+	}
+];
+var TAG_LABEL_MAP = new Map(REPORT_TAGS.map((t) => [t.id, t.label]));
 var CrowdCheckInWidget = ({ targetKey, targetLabel }) => {
 	const { t } = useI18n();
 	const [reports, setReports] = import_react.useState([]);
+	const [confidence, setConfidence] = import_react.useState(null);
+	const [selectedTags, setSelectedTags] = import_react.useState([]);
+	const [confirmedIds, setConfirmedIds] = import_react.useState({});
 	const [note, setNote] = import_react.useState("");
 	const [submitting, setSubmitting] = import_react.useState(false);
 	const [justSent, setJustSent] = import_react.useState(null);
 	import_react.useEffect(() => {
 		let active = true;
 		fetch(`/api/reports?targetKey=${encodeURIComponent(targetKey)}`).then((r) => r.ok ? r.json() : null).then((json) => {
-			if (active && json?.reports) setReports(json.reports);
+			if (!active || !json) return;
+			if (Array.isArray(json.reports)) setReports(json.reports);
+			if (json.confidence) setConfidence(json.confidence);
 		}).catch(() => {});
 		return () => {
 			active = false;
 		};
 	}, [targetKey]);
+	const toggleTag = (tagId) => {
+		setSelectedTags((prev) => prev.includes(tagId) ? prev.filter((x) => x !== tagId) : prev.length < 3 ? [...prev, tagId] : prev);
+	};
 	const sendReport = async (level) => {
 		const trimmedNote = note.trim();
 		const fallbackEntry = {
@@ -77300,6 +77687,8 @@ var CrowdCheckInWidget = ({ targetKey, targetLabel }) => {
 			targetLabel,
 			level,
 			note: trimmedNote,
+			tags: selectedTags,
+			confirms: 0,
 			createdAt: (/* @__PURE__ */ new Date()).toISOString()
 		};
 		setSubmitting(true);
@@ -77311,12 +77700,14 @@ var CrowdCheckInWidget = ({ targetKey, targetLabel }) => {
 					targetKey,
 					targetLabel,
 					level,
-					note: trimmedNote
+					note: trimmedNote,
+					tags: selectedTags
 				})
 			});
 			if (res.ok) {
 				const json = await res.json();
 				if (Array.isArray(json.reports)) setReports(json.reports);
+				if (json.confidence) setConfidence(json.confidence);
 				const serverEntry = Array.isArray(json.reports) && json.reports.length > 0 ? json.reports[0] : fallbackEntry;
 				appendCheckInHistory({
 					id: String(serverEntry.id || fallbackEntry.id),
@@ -77324,25 +77715,38 @@ var CrowdCheckInWidget = ({ targetKey, targetLabel }) => {
 					targetLabel,
 					level,
 					note: trimmedNote,
+					tags: selectedTags,
 					createdAt: String(serverEntry.createdAt || fallbackEntry.createdAt)
 				});
-				setNote("");
-				setJustSent(level);
-				setTimeout(() => setJustSent(null), 2500);
-			} else {
-				appendCheckInHistory(fallbackEntry);
-				setNote("");
-				setJustSent(level);
-				setTimeout(() => setJustSent(null), 2500);
-			}
+			} else appendCheckInHistory(fallbackEntry);
+			setNote("");
+			setSelectedTags([]);
+			setJustSent(level);
+			setTimeout(() => setJustSent(null), 2500);
 		} catch {
 			appendCheckInHistory(fallbackEntry);
 			setNote("");
+			setSelectedTags([]);
 			setJustSent(level);
 			setTimeout(() => setJustSent(null), 2500);
 		} finally {
 			setSubmitting(false);
 		}
+	};
+	const confirmReport = async (reportId) => {
+		if (confirmedIds[reportId]) return;
+		setConfirmedIds((prev) => ({
+			...prev,
+			[reportId]: true
+		}));
+		try {
+			const res = await fetch(`/api/reports/${encodeURIComponent(reportId)}/confirm`, { method: "POST" });
+			if (res.ok) {
+				const json = await res.json();
+				if (Array.isArray(json.reports)) setReports(json.reports);
+				if (json.confidence) setConfidence(json.confidence);
+			}
+		} catch {}
 	};
 	const counts = reports.reduce((acc, r) => {
 		acc[r.level] += 1;
@@ -77352,6 +77756,7 @@ var CrowdCheckInWidget = ({ targetKey, targetLabel }) => {
 		busy: 0,
 		packed: 0
 	});
+	const confidenceTone = !confidence || confidence.score === 0 ? "text-slate-400" : confidence.score >= 75 ? "text-emerald-600 dark:text-emerald-400" : confidence.score >= 45 ? "text-amber-600 dark:text-amber-400" : "text-slate-500 dark:text-slate-400";
 	return /* @__PURE__ */ import_jsx_runtime.jsxs("section", {
 		className: "rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 space-y-3",
 		children: [
@@ -77360,10 +77765,23 @@ var CrowdCheckInWidget = ({ targetKey, targetLabel }) => {
 				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("h3", {
 					className: "font-bold text-sm text-slate-900 dark:text-slate-100 flex items-center gap-1.5",
 					children: [/* @__PURE__ */ import_jsx_runtime.jsx(Users, { className: "w-4 h-4 text-pink-600 dark:text-pink-400" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: t("checkIn") })]
-				}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-					className: "text-[11px] font-mono tabular-nums text-slate-500 dark:text-slate-400",
-					children: [reports.length, " reports"]
+				}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+					className: `text-[11px] font-mono tabular-nums font-semibold ${confidenceTone}`,
+					children: confidence && confidence.score > 0 ? `${confidence.score}% confidence · ${reports.length} reports` : `${reports.length} reports`
 				})]
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+				className: "flex flex-wrap gap-1.5",
+				"aria-label": "Quick status tags",
+				children: REPORT_TAGS.map((tag) => {
+					const active = selectedTags.includes(tag.id);
+					return /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+						type: "button",
+						onClick: () => toggleTag(tag.id),
+						className: `px-2 py-1 rounded-lg border text-[11px] font-medium transition-colors ${active ? "border-pink-500 bg-pink-600 text-white" : "border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-600 dark:text-slate-300 hover:border-pink-400"}`,
+						children: tag.label
+					}, tag.id);
+				})
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsx("input", {
 				type: "text",
@@ -77423,21 +77841,41 @@ var CrowdCheckInWidget = ({ targetKey, targetLabel }) => {
 				] })]
 			}),
 			reports.length > 0 && /* @__PURE__ */ import_jsx_runtime.jsx("ul", {
-				className: "space-y-1.5 max-h-36 overflow-y-auto pr-1 text-[11px]",
-				children: reports.slice(0, 4).map((r) => /* @__PURE__ */ import_jsx_runtime.jsxs("li", {
-					className: "flex items-start justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800",
-					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-						className: "text-slate-700 dark:text-slate-300 min-w-0",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsx("strong", {
-							className: r.level === "quiet" ? "text-emerald-600 dark:text-emerald-400" : r.level === "packed" ? "text-rose-600 dark:text-rose-400" : "text-amber-600 dark:text-amber-400",
-							children: r.level.toUpperCase()
-						}), r.note ? ` — ${r.note}` : ""]
-					}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-						className: "font-mono text-slate-400 shrink-0",
-						children: new Date(r.createdAt).toLocaleTimeString([], {
-							hour: "2-digit",
-							minute: "2-digit"
-						})
+				className: "space-y-1.5 max-h-48 overflow-y-auto pr-1 text-[11px]",
+				children: reports.slice(0, 5).map((r) => /* @__PURE__ */ import_jsx_runtime.jsxs("li", {
+					className: "px-2.5 py-2 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-1",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "flex items-start justify-between gap-2",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+							className: "text-slate-700 dark:text-slate-300 min-w-0",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("strong", {
+								className: r.level === "quiet" ? "text-emerald-600 dark:text-emerald-400" : r.level === "packed" ? "text-rose-600 dark:text-rose-400" : "text-amber-600 dark:text-amber-400",
+								children: r.level.toUpperCase()
+							}), r.note ? ` — ${r.note}` : ""]
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+							className: "font-mono text-slate-400 shrink-0",
+							children: new Date(r.createdAt).toLocaleTimeString([], {
+								hour: "2-digit",
+								minute: "2-digit"
+							})
+						})]
+					}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "flex items-center justify-between gap-2",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+							className: "text-[10px] text-slate-500 dark:text-slate-400 truncate",
+							children: r.tags && r.tags.length > 0 ? r.tags.map((tId) => TAG_LABEL_MAP.get(tId) || tId).join(" · ") : "Community report"
+						}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+							type: "button",
+							disabled: Boolean(confirmedIds[r.id]),
+							onClick: () => confirmReport(r.id),
+							className: `inline-flex items-center gap-1 text-[10px] font-mono font-semibold shrink-0 transition-colors ${confirmedIds[r.id] ? "text-emerald-600 dark:text-emerald-400" : "text-slate-500 dark:text-slate-400 hover:text-pink-600 dark:hover:text-pink-400"}`,
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(ThumbsUp, { className: "w-3 h-3" }), /* @__PURE__ */ import_jsx_runtime.jsxs("span", { children: [
+								confirmedIds[r.id] ? "Confirmed" : "Confirm",
+								" (",
+								r.confirms || 0,
+								")"
+							] })]
+						})]
 					})]
 				}, r.id))
 			})
@@ -79772,7 +80210,7 @@ var OfflineIndicator = () => {
 	});
 };
 // src/components/FavoritesAlertsBar.tsx
-var FavoritesAlertsBar = ({ currentKey, currentLabel, currentMode, currentPct, currentCityId, currentIata, currentLineId, onJump, getLivePct, onOpenProfile }) => {
+var FavoritesAlertsBar = ({ currentKey, currentLabel, currentMode, currentPct, currentCityId, currentIata, currentLineId, onJump, getLivePct, onOpenProfile, onShare }) => {
 	const { t } = useI18n();
 	const [favorites, setFavorites] = import_react.useState(() => loadCommuterProfile().favorites);
 	const [notifEnabled, setNotifEnabled] = import_react.useState(typeof Notification !== "undefined" && Notification.permission === "granted");
@@ -79872,6 +80310,15 @@ var FavoritesAlertsBar = ({ currentKey, currentLabel, currentMode, currentPct, c
 							children: [notifEnabled ? /* @__PURE__ */ import_jsx_runtime.jsx(BellRing, { className: "w-3 h-3" }) : /* @__PURE__ */ import_jsx_runtime.jsx(Bell, { className: "w-3 h-3" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 								className: "hidden sm:inline",
 								children: notifEnabled ? t("enableNotifications") : "Notify"
+							})]
+						}),
+						onShare && /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+							type: "button",
+							onClick: onShare,
+							className: "px-2.5 py-1 rounded-lg font-semibold flex items-center gap-1 border whitespace-nowrap bg-slate-100 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-pink-400",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(QrCode, { className: "w-3 h-3 text-pink-600 dark:text-pink-400" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+								className: "hidden sm:inline",
+								children: "Share QR"
 							})]
 						}),
 						onOpenProfile && /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
@@ -80422,6 +80869,762 @@ var GlobalToolsDrawer = ({ open, initialTab = "search", crowdMultiplier, tickPha
 		})
 	});
 };
+// src/data/commuterInsights.ts
+function buildComparisonOptions() {
+	const options = [];
+	CITIES.forEach((c) => {
+		if (c.metro) options.push({
+			id: `${c.id}:metro`,
+			label: `${c.name} Metro (${c.metro.short})`,
+			cityId: c.id,
+			cityName: c.name,
+			mode: "metro"
+		});
+		if (c.rail) options.push({
+			id: `${c.id}:train`,
+			label: `${c.name} Rail (${c.rail.code})`,
+			cityId: c.id,
+			cityName: c.name,
+			mode: "train"
+		});
+		if (c.air) {
+			const ap = ALL_AIRPORTS.find((a) => a.iata === c.air?.iata);
+			if (ap) options.push({
+				id: `${c.id}:airport:${ap.iata}`,
+				label: `${c.name} Airport (${ap.iata})`,
+				cityId: c.id,
+				cityName: c.name,
+				mode: "airport",
+				iata: ap.iata
+			});
+		}
+	});
+	return options;
+}
+function getComparisonMetrics(option, crowdMultiplier, delayMinutes) {
+	const city = CITIES.find((c) => c.id === option.cityId);
+	if (option.mode === "airport" && option.iata) {
+		const cr = getAirportCrowd(ALL_AIRPORTS.find((a) => a.iata === option.iata) || ALL_AIRPORTS[0], crowdMultiplier);
+		return {
+			option,
+			crowdPct: cr.pct,
+			waitMin: Math.round(cr.digiyatraWaitMin + delayMinutes * .4),
+			bestZone: "DigiYatra Lane 1",
+			peakWindow: "06:30–09:30, 18:00–21:00",
+			fareFromInr: 120,
+			accessibility: "PRM lane & buggy"
+		};
+	}
+	if (option.mode === "train" && city?.rail) {
+		const avg = Math.round(city.rail.vehicles.reduce((sum, v) => sum + scaleDensity(v[5], crowdMultiplier), 0) / Math.max(1, city.rail.vehicles.length));
+		return {
+			option,
+			crowdPct: avg,
+			waitMin: Math.max(4, Math.round(7 + avg / 100 * 8 + delayMinutes * .6)),
+			bestZone: "AC Coach A1 / B2",
+			peakWindow: "08:00–10:30, 17:30–20:30",
+			fareFromInr: 15,
+			accessibility: "Ramps & lifts on main PF"
+		};
+	}
+	const avg = city?.metro ? Math.round(city.metro.vehicles.reduce((sum, v) => sum + scaleDensity(v[5], crowdMultiplier), 0) / Math.max(1, city.metro.vehicles.length)) : Math.round(45 + crowdMultiplier * 40);
+	return {
+		option,
+		crowdPct: avg,
+		waitMin: Math.max(2, Math.round(3 + avg / 100 * 5 + delayMinutes * .35)),
+		bestZone: "Coach C7 / C8 (Rear)",
+		peakWindow: "08:30–10:30, 17:45–20:15",
+		fareFromInr: 20,
+		accessibility: "Step-free lifts & tactile"
+	};
+}
+function calculateFareAndPassOptions(mode, distanceKm, tripsPerWeek, hasSmartCard) {
+	const safeDist = Math.max(1, Math.min(80, distanceKm));
+	const safeTrips = Math.max(1, Math.min(30, tripsPerWeek));
+	let baseSingle = 20;
+	let dailyPassInr = 150;
+	let weeklyPassInr = 650;
+	let monthlyPassInr = 1950;
+	if (mode === "metro") {
+		baseSingle = safeDist <= 2 ? 10 : safeDist <= 5 ? 20 : safeDist <= 12 ? 30 : safeDist <= 21 ? 40 : safeDist <= 32 ? 50 : 60;
+		dailyPassInr = 150;
+		weeklyPassInr = 680;
+		monthlyPassInr = 1900;
+	} else if (mode === "rail") {
+		baseSingle = safeDist <= 10 ? 10 : safeDist <= 25 ? 15 : safeDist <= 45 ? 20 : 30;
+		dailyPassInr = 90;
+		weeklyPassInr = 380;
+		monthlyPassInr = Math.round(safeDist <= 15 ? 420 : safeDist <= 30 ? 640 : 920);
+	} else {
+		baseSingle = safeDist <= 4 ? 10 : safeDist <= 10 ? 15 : safeDist <= 18 ? 25 : 35;
+		dailyPassInr = 65;
+		weeklyPassInr = 320;
+		monthlyPassInr = 1e3;
+	}
+	const singleFareInr = hasSmartCard && mode === "metro" ? Math.max(10, Math.round(baseSingle * .9)) : baseSingle;
+	const monthlySingleCostInr = Math.round(safeTrips * 4.33) * singleFareInr;
+	const dailyCostInr = Math.round(singleFareInr * Math.max(1, safeTrips / 5));
+	const recommended = monthlyPassInr < monthlySingleCostInr ? "Monthly Pass" : dailyPassInr < singleFareInr * 4 && safeTrips >= 18 ? "Daily Pass" : "Single / Smart Card";
+	const monthlySavingsInr = Math.max(0, monthlySingleCostInr - monthlyPassInr);
+	const breakEvenTripsPerMonth = Math.ceil(monthlyPassInr / Math.max(1, singleFareInr));
+	return {
+		mode,
+		singleFareInr,
+		dailyCostInr,
+		monthlySingleCostInr,
+		dailyPassInr,
+		weeklyPassInr,
+		monthlyPassInr,
+		recommended,
+		monthlySavingsInr,
+		breakEvenTripsPerMonth
+	};
+}
+function getLastMileSnapshot(hubKey, hub, crowdMultiplier) {
+	const seed = hub.short.split("").reduce((a, ch) => a + ch.charCodeAt(0), 0);
+	const load = Math.max(.15, Math.min(1, crowdMultiplier));
+	const jitter = (offset) => ((seed + offset * 7) % 9 - 4) * 2;
+	const clamp = (v) => Math.max(12, Math.min(97, Math.round(v)));
+	const carFill = clamp(42 + load * 48 + jitter(1));
+	const twoWheelerFill = clamp(48 + load * 46 + jitter(2));
+	const autoWait = Math.max(2, Math.round(2 + load * 8));
+	const cabWait = Math.max(3, Math.round(4 + load * 12));
+	const bikeFree = Math.max(2, Math.round(18 - load * 11));
+	const feederFill = clamp(32 + load * 52 + jitter(3));
+	return [
+		{
+			id: "lm-parking-car",
+			label: hubKey === "airport" ? "Multi-Level Car Park (MLCP)" : "Metro Park & Ride (4-Wheeler)",
+			kind: "Parking",
+			status: carFill >= 85 ? "Nearly Full" : carFill >= 60 ? "Filling Fast" : "Available",
+			waitOrFill: `${carFill}% full`,
+			pct: carFill,
+			note: hubKey === "airport" ? "Level 2 & 3 usually clear fastest." : "Fastest entry via north service lane."
+		},
+		{
+			id: "lm-parking-2w",
+			label: "Two-Wheeler & EV Charging Bays",
+			kind: "Parking",
+			status: twoWheelerFill >= 88 ? "Limited" : "Available",
+			waitOrFill: `${twoWheelerFill}% full`,
+			pct: twoWheelerFill,
+			note: "Dedicated EV charging slots near Gate B."
+		},
+		{
+			id: "lm-auto",
+			label: "Prepaid Auto / E-Rickshaw Stand",
+			kind: "Auto / E-Rickshaw",
+			status: autoWait >= 7 ? "Queueing" : "Moving Fast",
+			waitOrFill: `~${autoWait} min wait`,
+			pct: clamp(autoWait * 9),
+			note: "Use prepaid kiosk during evening peak to skip surge pricing."
+		},
+		{
+			id: "lm-cab",
+			label: "App Cab & Taxi Pickup Zone",
+			kind: "Cab Pickup",
+			status: cabWait >= 11 ? "High Surge" : "Moderate",
+			waitOrFill: `~${cabWait} min pickup`,
+			pct: clamp(cabWait * 6),
+			note: "Walk 80 m past main exit to beat lane congestion."
+		},
+		{
+			id: "lm-bike",
+			label: "Shared Cycle & E-Bike Dock",
+			kind: "Bike Dock",
+			status: bikeFree <= 4 ? "Low Bikes" : "Ready",
+			waitOrFill: `${bikeFree} bikes free`,
+			pct: clamp(100 - bikeFree * 5),
+			note: "Best option for 1–3 km last-mile hops."
+		},
+		{
+			id: "lm-feeder",
+			label: "Electric Feeder Bus Loop",
+			kind: "Feeder Bus",
+			status: feederFill >= 78 ? "Standing Only" : "Seats Open",
+			waitOrFill: `${feederFill}% load`,
+			pct: feederFill,
+			note: "Low-floor step-free buses every 6–10 minutes."
+		}
+	];
+}
+var CITY_FLOORPLANS = [
+	{
+		cityId: "delhi",
+		cityName: "Delhi",
+		stationName: "Rajiv Chowk Interchange",
+		linesLabel: "Blue Line (UG-2) · Yellow Line (UG-3)",
+		levels: [
+			{
+				id: "street",
+				label: "Street · Gates 1–8",
+				summary: "Connaught Place Inner Circle & Central Park",
+				y: 24,
+				h: 64
+			},
+			{
+				id: "concourse",
+				label: "UG-1 · Concourse",
+				summary: "AFC gates, ticket counters, customer care & galleries",
+				y: 108,
+				h: 86
+			},
+			{
+				id: "blue",
+				label: "UG-2 · Blue Line",
+				summary: "Side platforms · Dwarka ↔ Noida/Vaishali",
+				y: 214,
+				h: 82
+			},
+			{
+				id: "yellow",
+				label: "UG-3 · Yellow Line",
+				summary: "Island platform · Samaypur Badli ↔ Gurugram",
+				y: 316,
+				h: 82
+			}
+		],
+		amenities: [
+			{
+				id: "del-exit1",
+				label: "Gate 2 / 3 Exit",
+				kind: "exit",
+				level: "Street",
+				x: 118,
+				y: 56,
+				status: "Open",
+				detail: "Fastest access to PVR Plaza & D Block."
+			},
+			{
+				id: "del-lift1",
+				label: "Main Lift A",
+				kind: "lift",
+				level: "Concourse",
+				x: 220,
+				y: 150,
+				status: "Operational",
+				detail: "Step-free lift linking Street → Concourse → Yellow Line."
+			},
+			{
+				id: "del-help",
+				label: "Help Desk",
+				kind: "help",
+				level: "Concourse",
+				x: 370,
+				y: 150,
+				status: "Staffed",
+				detail: "Lost & found, wheelchair loan & smart-card top-up."
+			},
+			{
+				id: "del-wc",
+				label: "Washrooms",
+				kind: "washroom",
+				level: "Concourse",
+				x: 520,
+				y: 150,
+				status: "Open",
+				detail: "Accessible restroom & drinking water station."
+			},
+			{
+				id: "del-quiet",
+				label: "Quiet Bay C7–C8",
+				kind: "quiet",
+				level: "Blue Line",
+				x: 560,
+				y: 256,
+				status: "Low crowd",
+				detail: "Rear coach boarding zone away from main escalator."
+			},
+			{
+				id: "del-lift2",
+				label: "Interchange Lift B",
+				kind: "lift",
+				level: "Yellow Line",
+				x: 180,
+				y: 356,
+				status: "Operational",
+				detail: "Direct transfer to Yellow Line island platform."
+			}
+		]
+	},
+	{
+		cityId: "mumbai",
+		cityName: "Mumbai",
+		stationName: "Dadar / Ghatkopar Interchange",
+		linesLabel: "Central / Western Suburban · Metro Line 1",
+		levels: [
+			{
+				id: "fob",
+				label: "Skywalk & FOB",
+				summary: "Elevated footbridges connecting East–West concourses",
+				y: 24,
+				h: 64
+			},
+			{
+				id: "concourse",
+				label: "Metro Concourse",
+				summary: "AFC smart gates, luggage scan & feeder bus bridge",
+				y: 108,
+				h: 86
+			},
+			{
+				id: "suburban",
+				label: "Platform Level",
+				summary: "Fast & Slow suburban bays · Ladies coach markers",
+				y: 214,
+				h: 82
+			},
+			{
+				id: "street",
+				label: "Street Exit",
+				summary: "Prepaid taxi stand, BEST bus bays & auto queue",
+				y: 316,
+				h: 82
+			}
+		],
+		amenities: [
+			{
+				id: "bom-exit",
+				label: "West Exit FOB",
+				kind: "exit",
+				level: "Skywalk",
+				x: 130,
+				y: 56,
+				status: "Open",
+				detail: "Direct skywalk to BEST bus depot & cabs."
+			},
+			{
+				id: "bom-lift",
+				label: "Metro Lift 1",
+				kind: "lift",
+				level: "Concourse",
+				x: 250,
+				y: 150,
+				status: "Operational",
+				detail: "Step-free bridge elevator to elevated Metro Line 1."
+			},
+			{
+				id: "bom-help",
+				label: "RPF / Help Booth",
+				kind: "help",
+				level: "Concourse",
+				x: 400,
+				y: 150,
+				status: "Staffed",
+				detail: "24/7 commuter assistance & medical desk."
+			},
+			{
+				id: "bom-wc",
+				label: "Restroom",
+				kind: "washroom",
+				level: "Platform",
+				x: 540,
+				y: 256,
+				status: "Open",
+				detail: "Paid & accessible washroom near PF 3 north."
+			},
+			{
+				id: "bom-quiet",
+				label: "First Class / Quiet",
+				kind: "quiet",
+				level: "Platform",
+				x: 210,
+				y: 256,
+				status: "Moderate",
+				detail: "Marked boarding zone away from central stair rush."
+			},
+			{
+				id: "bom-feeder",
+				label: "BEST Bus Bay",
+				kind: "exit",
+				level: "Street",
+				x: 440,
+				y: 356,
+				status: "Active",
+				detail: "AC Chalo feeder buses departing every 8 min."
+			}
+		]
+	},
+	{
+		cityId: "bengaluru",
+		cityName: "Bengaluru",
+		stationName: "Majestic (Nadaprabhu Kempegowda)",
+		linesLabel: "Purple Line (Level -1) · Green Line (Level -2)",
+		levels: [
+			{
+				id: "street",
+				label: "Street & Bus Stand",
+				summary: "Direct subway to KSR Railway & BMTC Terminal",
+				y: 24,
+				h: 64
+			},
+			{
+				id: "concourse",
+				label: "Concourse",
+				summary: "UPI/QR kiosks, baggage check & wide exits",
+				y: 108,
+				h: 86
+			},
+			{
+				id: "purple",
+				label: "UG-1 · Purple Line",
+				summary: "Whitefield ↔ Challaghatta platforms",
+				y: 214,
+				h: 82
+			},
+			{
+				id: "green",
+				label: "UG-2 · Green Line",
+				summary: "Madavara ↔ Silk Institute platforms",
+				y: 316,
+				h: 82
+			}
+		],
+		amenities: [
+			{
+				id: "blr-exit",
+				label: "BMTC Tunnel Exit",
+				kind: "exit",
+				level: "Street",
+				x: 145,
+				y: 56,
+				status: "Open",
+				detail: "Covered walkway to Kempegowda Bus Station."
+			},
+			{
+				id: "blr-lift",
+				label: "Glass Elevator",
+				kind: "lift",
+				level: "Concourse",
+				x: 280,
+				y: 150,
+				status: "Operational",
+				detail: "Full wheelchair access across both metro lines."
+			},
+			{
+				id: "blr-help",
+				label: "Customer Care",
+				kind: "help",
+				level: "Concourse",
+				x: 430,
+				y: 150,
+				status: "Staffed",
+				detail: "NCMC smart card desk & tourist directions."
+			},
+			{
+				id: "blr-wc",
+				label: "Washrooms",
+				kind: "washroom",
+				level: "Concourse",
+				x: 560,
+				y: 150,
+				status: "Open",
+				detail: "Clean restrooms near Exit B."
+			},
+			{
+				id: "blr-quiet",
+				label: "Rear Bay C5–C6",
+				kind: "quiet",
+				level: "Purple Line",
+				x: 490,
+				y: 256,
+				status: "Low crowd",
+				detail: "Lower rush past central interchange stairs."
+			},
+			{
+				id: "blr-lift2",
+				label: "Green Line Lift",
+				kind: "lift",
+				level: "Green Line",
+				x: 210,
+				y: 356,
+				status: "Operational",
+				detail: "Step-free link to south-bound trains."
+			}
+		]
+	},
+	{
+		cityId: "chennai",
+		cityName: "Chennai",
+		stationName: "Chennai Central Metro & Rail",
+		linesLabel: "Blue & Green Lines · Suburban Terminal",
+		levels: [
+			{
+				id: "street",
+				label: "Street Plaza",
+				summary: "Subway links to MGR Central Rail & MTC buses",
+				y: 24,
+				h: 64
+			},
+			{
+				id: "concourse",
+				label: "Concourse",
+				summary: "Ticketing, retail corridor & security hall",
+				y: 108,
+				h: 86
+			},
+			{
+				id: "blue",
+				label: "UG-1 · Blue Line",
+				summary: "Wimco Nagar ↔ Airport direct line",
+				y: 214,
+				h: 82
+			},
+			{
+				id: "green",
+				label: "UG-2 · Green Line",
+				summary: "Central ↔ St. Thomas Mount",
+				y: 316,
+				h: 82
+			}
+		],
+		amenities: [
+			{
+				id: "maa-exit",
+				label: "Rail Subway Link",
+				kind: "exit",
+				level: "Street",
+				x: 160,
+				y: 56,
+				status: "Open",
+				detail: "Air-conditioned pedestrian tunnel to rail concourse."
+			},
+			{
+				id: "maa-lift",
+				label: "PRM Lift A",
+				kind: "lift",
+				level: "Concourse",
+				x: 300,
+				y: 150,
+				status: "Operational",
+				detail: "Wide luggage-friendly elevator for airport flyers."
+			},
+			{
+				id: "maa-help",
+				label: "Airport Info Desk",
+				kind: "help",
+				level: "Concourse",
+				x: 440,
+				y: 150,
+				status: "Staffed",
+				detail: "Check-in guidance for Blue Line Airport Express."
+			},
+			{
+				id: "maa-wc",
+				label: "Restrooms",
+				kind: "washroom",
+				level: "Concourse",
+				x: 560,
+				y: 150,
+				status: "Open",
+				detail: "Accessible restroom & baby-care room."
+			},
+			{
+				id: "maa-quiet",
+				label: "Quiet Seating Zone",
+				kind: "quiet",
+				level: "Blue Line",
+				x: 470,
+				y: 256,
+				status: "Low crowd",
+				detail: "Wait benches near Coach 4 for airport trains."
+			}
+		]
+	},
+	{
+		cityId: "kolkata",
+		cityName: "Kolkata",
+		stationName: "Esplanade / Howrah Metro Hub",
+		linesLabel: "Blue Line (N–S) · Green Line (E–W)",
+		levels: [
+			{
+				id: "street",
+				label: "Street Plaza",
+				summary: "Direct exits to Dharmatala / bus & tram stops",
+				y: 24,
+				h: 64
+			},
+			{
+				id: "concourse",
+				label: "Concourse",
+				summary: "UPI QR gates, interchange ramp & help desk",
+				y: 108,
+				h: 86
+			},
+			{
+				id: "blue",
+				label: "UG-1 · Blue Line",
+				summary: "Dakshineswar ↔ Kavi Subhash",
+				y: 214,
+				h: 82
+			},
+			{
+				id: "green",
+				label: "UG-2 · Green Line",
+				summary: "Howrah Maidan ↔ Salt Lake Sector V",
+				y: 316,
+				h: 82
+			}
+		],
+		amenities: [
+			{
+				id: "ccu-exit",
+				label: "Gate 4 Bus Plaza",
+				kind: "exit",
+				level: "Street",
+				x: 150,
+				y: 56,
+				status: "Open",
+				detail: "Closest exit for state buses & taxis."
+			},
+			{
+				id: "ccu-lift",
+				label: "Interchange Lift",
+				kind: "lift",
+				level: "Concourse",
+				x: 270,
+				y: 150,
+				status: "Operational",
+				detail: "Connects Green Line deep level to concourse."
+			},
+			{
+				id: "ccu-help",
+				label: "Commuter Help",
+				kind: "help",
+				level: "Concourse",
+				x: 420,
+				y: 150,
+				status: "Staffed",
+				detail: "Smart card assistance & medical first-aid."
+			},
+			{
+				id: "ccu-wc",
+				label: "Washrooms",
+				kind: "washroom",
+				level: "Concourse",
+				x: 555,
+				y: 150,
+				status: "Open",
+				detail: "Accessible restroom on unpaid side."
+			},
+			{
+				id: "ccu-quiet",
+				label: "End Coach Zone",
+				kind: "quiet",
+				level: "Green Line",
+				x: 350,
+				y: 356,
+				status: "Low crowd",
+				detail: "Evenly spaced waiting zone near north shaft."
+			}
+		]
+	},
+	{
+		cityId: "hyderabad",
+		cityName: "Hyderabad",
+		stationName: "Ameerpet Interchange Hub",
+		linesLabel: "Red Line (Level 2) · Blue Line (Level 3)",
+		levels: [
+			{
+				id: "street",
+				label: "Street & Feeder",
+				summary: "TSRTC bus bays, auto stand & bike rental dock",
+				y: 24,
+				h: 64
+			},
+			{
+				id: "concourse",
+				label: "L1 · Concourse",
+				summary: "Retail concourse, smart-card gates & lifts",
+				y: 108,
+				h: 86
+			},
+			{
+				id: "red",
+				label: "L2 · Red Line",
+				summary: "Miyapur ↔ LB Nagar elevated platform",
+				y: 214,
+				h: 82
+			},
+			{
+				id: "blue",
+				label: "L3 · Blue Line",
+				summary: "Nagole ↔ Raidurg elevated platform",
+				y: 316,
+				h: 82
+			}
+		],
+		amenities: [
+			{
+				id: "hyd-exit",
+				label: "Arm B Street Exit",
+				kind: "exit",
+				level: "Street",
+				x: 165,
+				y: 56,
+				status: "Open",
+				detail: "Shaded pickup area for cabs & autos."
+			},
+			{
+				id: "hyd-lift",
+				label: "Elevator Bank",
+				kind: "lift",
+				level: "Concourse",
+				x: 295,
+				y: 150,
+				status: "Operational",
+				detail: "Dedicated lifts serving both elevated decks."
+			},
+			{
+				id: "hyd-help",
+				label: "Control Desk",
+				kind: "help",
+				level: "Concourse",
+				x: 435,
+				y: 150,
+				status: "Staffed",
+				detail: "Assistance for transfers & wheelchair escort."
+			},
+			{
+				id: "hyd-wc",
+				label: "Washrooms",
+				kind: "washroom",
+				level: "Concourse",
+				x: 560,
+				y: 150,
+				status: "Open",
+				detail: "Restrooms near L1 south wing."
+			},
+			{
+				id: "hyd-quiet",
+				label: "Raidurg Quiet Zone",
+				kind: "quiet",
+				level: "Blue Line",
+				x: 510,
+				y: 356,
+				status: "Low crowd",
+				detail: "Lighter boarding past center footbridge."
+			}
+		]
+	}
+];
+function getCityFloorplan(cityId) {
+	return CITY_FLOORPLANS.find((fp) => fp.cityId === cityId) || CITY_FLOORPLANS[0];
+}
+function computeImpactSummary(profile) {
+	const quietCheckIns = profile.checkInHistory.filter((c) => c.level === "quiet").length;
+	const totalTrips = Math.max(0, profile.commuteTripsLogged + profile.checkInHistory.length + profile.savedRoutes.length * 2);
+	const estimatedKm = Math.round(totalTrips * 9.5);
+	const co2SavedKg = Number((estimatedKm * .15).toFixed(1));
+	return {
+		totalTrips,
+		estimatedKm,
+		co2SavedKg,
+		moneySavedInr: Math.round(estimatedKm * 8.5),
+		peakMinutesAvoided: Math.round(quietCheckIns * 6 + profile.commuteTripsLogged * 4 + profile.savedRoutes.length * 5),
+		treesEquivalent: Number((co2SavedKg / 21).toFixed(2))
+	};
+}
 // src/components/CommuterProfileModal.tsx
 var CommuterProfileModal = ({ open, profile, onClose, onSaveProfile, onLoadRoute }) => {
 	const [displayName, setDisplayName] = import_react.useState(profile.displayName);
@@ -80551,6 +81754,35 @@ var CommuterProfileModal = ({ open, profile, onClose, onSaveProfile, onLoadRoute
 						className: `rounded-xl border px-3 py-2 text-xs font-medium ${errorMessage ? "border-rose-200 dark:border-rose-500/30 bg-rose-50 dark:bg-rose-500/10 text-rose-700 dark:text-rose-300" : "border-emerald-200 dark:border-emerald-500/30 bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"}`,
 						children: errorMessage || statusMessage
 					}),
+					(() => {
+						const impact = computeImpactSummary(profile);
+						return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "grid grid-cols-3 gap-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 p-3 text-center",
+							children: [
+								/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+									className: "text-[10px] uppercase tracking-wide text-slate-500 dark:text-slate-400",
+									children: "CO₂ Saved"
+								}), /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+									className: "text-sm font-extrabold font-mono tabular-nums text-emerald-600 dark:text-emerald-400",
+									children: [impact.co2SavedKg, " kg"]
+								})] }),
+								/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+									className: "text-[10px] uppercase tracking-wide text-slate-500 dark:text-slate-400",
+									children: "Money Saved"
+								}), /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+									className: "text-sm font-extrabold font-mono tabular-nums text-slate-900 dark:text-white",
+									children: ["₹", impact.moneySavedInr]
+								})] }),
+								/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+									className: "text-[10px] uppercase tracking-wide text-slate-500 dark:text-slate-400",
+									children: "Peak Avoided"
+								}), /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+									className: "text-sm font-extrabold font-mono tabular-nums text-pink-600 dark:text-pink-400",
+									children: [impact.peakMinutesAvoided, " min"]
+								})] })
+							]
+						});
+					})(),
 					/* @__PURE__ */ import_jsx_runtime.jsxs("form", {
 						onSubmit: handleSaveSettings,
 						className: "space-y-4",
@@ -82464,6 +83696,3500 @@ var EventDisruptionCalendar = ({ events, cityId, cityName, hubKey, selectedDateI
 		]
 	});
 };
+// src/components/HubComparisonPanel.tsx
+var HubComparisonPanel = ({ cityId, crowdMultiplier, delayMinutes, onJumpToOption }) => {
+	const options = import_react.useMemo(() => buildComparisonOptions(), []);
+	const defaultIds = import_react.useMemo(() => {
+		const first = options.find((o) => o.cityId === cityId && o.mode === "metro")?.id || options[0]?.id || "";
+		const second = options.find((o) => o.cityId !== cityId && o.mode === "metro")?.id || options.find((o) => o.id !== first)?.id || "";
+		return [
+			first,
+			second,
+			options.find((o) => o.cityId === cityId && o.mode === "airport")?.id || options.find((o) => o.id !== first && o.id !== second)?.id || ""
+		];
+	}, [options, cityId]);
+	const [selectedIds, setSelectedIds] = import_react.useState(defaultIds);
+	const metrics = import_react.useMemo(() => {
+		return selectedIds.map((id) => options.find((o) => o.id === id)).filter((o) => Boolean(o)).map((opt) => getComparisonMetrics(opt, crowdMultiplier, delayMinutes));
+	}, [
+		selectedIds,
+		options,
+		crowdMultiplier,
+		delayMinutes
+	]);
+	const lowestCrowd = metrics.length ? Math.min(...metrics.map((m) => m.crowdPct)) : 0;
+	const setSlot = (idx, value) => {
+		setSelectedIds((prev) => {
+			const next = [...prev];
+			next[idx] = value;
+			return next;
+		});
+	};
+	const crowdColor = (pct) => pct >= 78 ? "text-rose-600 dark:text-rose-400" : pct >= 55 ? "text-amber-600 dark:text-amber-400" : "text-emerald-600 dark:text-emerald-400";
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+		className: "space-y-4",
+		children: [
+			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "flex flex-wrap items-center justify-between gap-2",
+				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("h4", {
+					className: "text-sm font-bold text-slate-900 dark:text-slate-100 flex items-center gap-1.5",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx(Columns3, { className: "w-4 h-4 text-pink-600 dark:text-pink-400" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Compare Up to 3 Hubs Side-by-Side" })]
+				}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+					className: "text-[11px] text-slate-500 dark:text-slate-400",
+					children: "Live load, wait time, best zone & peak windows"
+				})]
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+				className: "grid grid-cols-1 md:grid-cols-3 gap-2.5",
+				children: [
+					0,
+					1,
+					2
+				].map((idx) => /* @__PURE__ */ import_jsx_runtime.jsxs("label", {
+					className: "block space-y-1",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+						className: "text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400",
+						children: ["Hub ", idx + 1]
+					}), /* @__PURE__ */ import_jsx_runtime.jsx("select", {
+						value: selectedIds[idx],
+						onChange: (e) => setSlot(idx, e.target.value),
+						className: "w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-xs text-slate-900 dark:text-slate-100",
+						children: options.map((opt) => /* @__PURE__ */ import_jsx_runtime.jsx("option", {
+							value: opt.id,
+							children: opt.label
+						}, opt.id))
+					})]
+				}, idx))
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+				className: "overflow-x-auto border border-slate-200 dark:border-slate-800 rounded-xl",
+				children: /* @__PURE__ */ import_jsx_runtime.jsxs("table", {
+					className: "w-full text-left border-collapse text-xs min-w-[540px]",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx("thead", {
+						className: "bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 text-[11px] uppercase tracking-wide text-slate-500 dark:text-slate-400",
+						children: /* @__PURE__ */ import_jsx_runtime.jsxs("tr", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("th", {
+							className: "px-3.5 py-2.5 font-semibold",
+							children: "Metric"
+						}), metrics.map((m, i) => /* @__PURE__ */ import_jsx_runtime.jsx("th", {
+							className: "px-3.5 py-2.5 font-bold text-slate-900 dark:text-slate-100",
+							children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "flex items-center justify-between gap-2",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+									className: "truncate",
+									children: m.option.label
+								}), m.crowdPct === lowestCrowd && /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+									className: "text-[10px] font-semibold text-emerald-600 dark:text-emerald-400 shrink-0",
+									children: "Quietest"
+								})]
+							})
+						}, `${m.option.id}-${i}`))] })
+					}), /* @__PURE__ */ import_jsx_runtime.jsxs("tbody", {
+						className: "divide-y divide-slate-200 dark:divide-slate-800",
+						children: [
+							/* @__PURE__ */ import_jsx_runtime.jsxs("tr", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("td", {
+								className: "px-3.5 py-2.5 text-slate-500 dark:text-slate-400 font-medium",
+								children: "Crowd Load"
+							}), metrics.map((m, i) => /* @__PURE__ */ import_jsx_runtime.jsxs("td", {
+								className: `px-3.5 py-2.5 font-mono tabular-nums font-bold ${crowdColor(m.crowdPct)}`,
+								children: [m.crowdPct, "%"]
+							}, `crowd-${i}`))] }),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("tr", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("td", {
+								className: "px-3.5 py-2.5 text-slate-500 dark:text-slate-400 font-medium",
+								children: "Est. Wait"
+							}), metrics.map((m, i) => /* @__PURE__ */ import_jsx_runtime.jsxs("td", {
+								className: "px-3.5 py-2.5 font-mono tabular-nums text-slate-800 dark:text-slate-200",
+								children: [
+									"~",
+									m.waitMin,
+									" min"
+								]
+							}, `wait-${i}`))] }),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("tr", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("td", {
+								className: "px-3.5 py-2.5 text-slate-500 dark:text-slate-400 font-medium",
+								children: "Best Coach / Lane"
+							}), metrics.map((m, i) => /* @__PURE__ */ import_jsx_runtime.jsx("td", {
+								className: "px-3.5 py-2.5 text-slate-800 dark:text-slate-200 font-medium",
+								children: m.bestZone
+							}, `zone-${i}`))] }),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("tr", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("td", {
+								className: "px-3.5 py-2.5 text-slate-500 dark:text-slate-400 font-medium",
+								children: "Peak Hours"
+							}), metrics.map((m, i) => /* @__PURE__ */ import_jsx_runtime.jsx("td", {
+								className: "px-3.5 py-2.5 font-mono tabular-nums text-[11px] text-slate-600 dark:text-slate-300",
+								children: m.peakWindow
+							}, `peak-${i}`))] }),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("tr", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("td", {
+								className: "px-3.5 py-2.5 text-slate-500 dark:text-slate-400 font-medium",
+								children: "Fare From"
+							}), metrics.map((m, i) => /* @__PURE__ */ import_jsx_runtime.jsxs("td", {
+								className: "px-3.5 py-2.5 font-mono tabular-nums text-slate-800 dark:text-slate-200",
+								children: ["₹", m.fareFromInr]
+							}, `fare-${i}`))] }),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("tr", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("td", {
+								className: "px-3.5 py-2.5 text-slate-500 dark:text-slate-400 font-medium",
+								children: "Accessibility"
+							}), metrics.map((m, i) => /* @__PURE__ */ import_jsx_runtime.jsx("td", {
+								className: "px-3.5 py-2.5 text-slate-600 dark:text-slate-300",
+								children: m.accessibility
+							}, `acc-${i}`))] }),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("tr", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("td", {
+								className: "px-3.5 py-2.5 text-slate-500 dark:text-slate-400 font-medium",
+								children: "Action"
+							}), metrics.map((m, i) => /* @__PURE__ */ import_jsx_runtime.jsx("td", {
+								className: "px-3.5 py-2.5",
+								children: /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+									type: "button",
+									onClick: () => onJumpToOption(m.option),
+									className: "px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:border-pink-400 text-[11px] font-semibold text-slate-700 dark:text-slate-200 inline-flex items-center gap-1",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx(Navigation, { className: "w-3 h-3" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Open Hub" })]
+								})
+							}, `act-${i}`))] })
+						]
+					})]
+				})
+			})
+		]
+	});
+};
+// src/components/FarePassCalculatorPanel.tsx
+var FarePassCalculatorPanel = () => {
+	const [mode, setMode] = import_react.useState("metro");
+	const [distanceKm, setDistanceKm] = import_react.useState(14);
+	const [tripsPerWeek, setTripsPerWeek] = import_react.useState(10);
+	const [hasSmartCard, setHasSmartCard] = import_react.useState(true);
+	const result = import_react.useMemo(() => calculateFareAndPassOptions(mode, distanceKm, tripsPerWeek, hasSmartCard), [
+		mode,
+		distanceKm,
+		tripsPerWeek,
+		hasSmartCard
+	]);
+	const monthlyTrips = Math.round(tripsPerWeek * 4.33);
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+		className: "space-y-4",
+		children: [
+			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "flex flex-wrap items-center justify-between gap-2",
+				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("h4", {
+					className: "text-sm font-bold text-slate-900 dark:text-slate-100 flex items-center gap-1.5",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx(Calculator, { className: "w-4 h-4 text-pink-600 dark:text-pink-400" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Fare & Pass Break-Even Calculator" })]
+				}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+					className: "flex gap-1.5",
+					children: [
+						["metro", "Metro"],
+						["rail", "Suburban Rail"],
+						["bus", "City Bus"]
+					].map(([id, label]) => /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+						type: "button",
+						onClick: () => setMode(id),
+						className: `px-3 py-1 rounded-lg border text-xs font-semibold transition-colors ${mode === id ? "bg-pink-600 text-white border-pink-600" : "bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-pink-400"}`,
+						children: label
+					}, id))
+				})]
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "grid grid-cols-1 sm:grid-cols-2 gap-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 p-4",
+				children: [
+					/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
+						className: "space-y-1.5",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+							className: "text-xs font-semibold text-slate-700 dark:text-slate-200 flex justify-between",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "One-Way Trip Distance" }), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+								className: "font-mono tabular-nums text-pink-600 dark:text-pink-400",
+								children: [distanceKm, " km"]
+							})]
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
+							type: "range",
+							min: 2,
+							max: 50,
+							value: distanceKm,
+							onChange: (e) => setDistanceKm(Number(e.target.value)),
+							className: "w-full accent-pink-600"
+						})]
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
+						className: "space-y-1.5",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+							className: "text-xs font-semibold text-slate-700 dark:text-slate-200 flex justify-between",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "One-Way Trips Per Week" }), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+								className: "font-mono tabular-nums text-pink-600 dark:text-pink-400",
+								children: [
+									tripsPerWeek,
+									" (~",
+									monthlyTrips,
+									"/mo)"
+								]
+							})]
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
+							type: "range",
+							min: 2,
+							max: 24,
+							value: tripsPerWeek,
+							onChange: (e) => setTripsPerWeek(Number(e.target.value)),
+							className: "w-full accent-pink-600"
+						})]
+					}),
+					mode === "metro" && /* @__PURE__ */ import_jsx_runtime.jsxs("label", {
+						className: "sm:col-span-2 inline-flex items-center gap-2 text-xs text-slate-700 dark:text-slate-300 cursor-pointer",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx("input", {
+							type: "checkbox",
+							checked: hasSmartCard,
+							onChange: (e) => setHasSmartCard(e.target.checked),
+							className: "rounded border-slate-300 dark:border-slate-600 accent-pink-600"
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Apply typical 10% smart-card / NCMC discount on single trips" })]
+					})
+				]
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "grid grid-cols-1 sm:grid-cols-3 gap-3",
+				children: [
+					/* @__PURE__ */ import_jsx_runtime.jsxs("article", {
+						className: `rounded-xl border p-3.5 space-y-1 ${result.recommended === "Single / Smart Card" ? "border-emerald-400/70 dark:border-emerald-500/50 bg-emerald-50/40 dark:bg-emerald-500/5" : "border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/60"}`,
+						children: [
+							/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+								className: "text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400",
+								children: "Single / Smart Card"
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+								className: "text-xl font-extrabold font-mono tabular-nums text-slate-900 dark:text-white flex items-center gap-0.5",
+								children: [
+									/* @__PURE__ */ import_jsx_runtime.jsx(IndianRupee, { className: "w-4 h-4 text-slate-400" }),
+									result.singleFareInr,
+									/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+										className: "text-xs font-medium text-slate-500 dark:text-slate-400 ml-1",
+										children: "/ trip"
+									})
+								]
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+								className: "text-xs font-mono tabular-nums text-slate-600 dark:text-slate-300",
+								children: [
+									"Est. ₹",
+									result.monthlySingleCostInr,
+									" / month"
+								]
+							})
+						]
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsxs("article", {
+						className: `rounded-xl border p-3.5 space-y-1 ${result.recommended === "Daily Pass" ? "border-emerald-400/70 dark:border-emerald-500/50 bg-emerald-50/40 dark:bg-emerald-500/5" : "border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/60"}`,
+						children: [
+							/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+								className: "text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400",
+								children: "Daily / Weekly Pass"
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+								className: "text-xl font-extrabold font-mono tabular-nums text-slate-900 dark:text-white flex items-center gap-0.5",
+								children: [
+									/* @__PURE__ */ import_jsx_runtime.jsx(IndianRupee, { className: "w-4 h-4 text-slate-400" }),
+									result.dailyPassInr,
+									/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+										className: "text-xs font-medium text-slate-500 dark:text-slate-400 ml-1",
+										children: "/ day"
+									})
+								]
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+								className: "text-xs font-mono tabular-nums text-slate-600 dark:text-slate-300",
+								children: ["Weekly pass: ₹", result.weeklyPassInr]
+							})
+						]
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsxs("article", {
+						className: `rounded-xl border p-3.5 space-y-1 ${result.recommended === "Monthly Pass" ? "border-emerald-400/70 dark:border-emerald-500/50 bg-emerald-50/40 dark:bg-emerald-500/5" : "border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/60"}`,
+						children: [
+							/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+								className: "text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400",
+								children: "Monthly Pass"
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+								className: "text-xl font-extrabold font-mono tabular-nums text-slate-900 dark:text-white flex items-center gap-0.5",
+								children: [
+									/* @__PURE__ */ import_jsx_runtime.jsx(IndianRupee, { className: "w-4 h-4 text-slate-400" }),
+									result.monthlyPassInr,
+									/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+										className: "text-xs font-medium text-slate-500 dark:text-slate-400 ml-1",
+										children: "/ month"
+									})
+								]
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+								className: "text-xs font-mono tabular-nums text-slate-600 dark:text-slate-300",
+								children: [
+									"Break-even at ",
+									result.breakEvenTripsPerMonth,
+									" trips/mo"
+								]
+							})
+						]
+					})
+				]
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "rounded-xl border border-emerald-200 dark:border-emerald-500/30 bg-emerald-50 dark:bg-emerald-500/10 px-3.5 py-2.5 text-xs font-medium text-emerald-700 dark:text-emerald-300 flex items-center gap-2",
+				children: [/* @__PURE__ */ import_jsx_runtime.jsx(CircleCheck, { className: "w-4 h-4 shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsxs("span", { children: [
+					"Best value: ",
+					/* @__PURE__ */ import_jsx_runtime.jsx("strong", { children: result.recommended }),
+					result.monthlySavingsInr > 0 ? ` — saves roughly ₹${result.monthlySavingsInr} per month compared with pay-per-trip.` : ` — paying per trip stays cheaper until you pass ${result.breakEvenTripsPerMonth} rides per month.`
+				] })]
+			})
+		]
+	});
+};
+// src/components/LastMilePanel.tsx
+var LastMilePanel = ({ hubKey, hub, crowdMultiplier }) => {
+	const options = import_react.useMemo(() => getLastMileSnapshot(hubKey, hub, crowdMultiplier), [
+		hubKey,
+		hub,
+		crowdMultiplier
+	]);
+	const iconFor = (kind) => {
+		if (kind === "Parking") return SquareParking;
+		if (kind === "Bike Dock") return Bike;
+		if (kind === "Feeder Bus") return Bus;
+		return Car;
+	};
+	const barTone = (pct) => pct >= 82 ? "bg-rose-500" : pct >= 58 ? "bg-amber-500" : "bg-emerald-500";
+	const statusTone = (pct) => pct >= 82 ? "text-rose-600 dark:text-rose-400" : pct >= 58 ? "text-amber-600 dark:text-amber-400" : "text-emerald-600 dark:text-emerald-400";
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+		className: "space-y-4",
+		children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+			className: "flex flex-wrap items-center justify-between gap-2",
+			children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("h4", {
+				className: "text-sm font-bold text-slate-900 dark:text-slate-100",
+				children: "Parking, Feeder & Last-Mile Access"
+			}), /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+				className: "text-xs text-slate-500 dark:text-slate-400",
+				children: [hub.name, " · Estimated stand waits & bay occupancy"]
+			})] })
+		}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+			className: "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3",
+			children: options.map((item) => {
+				const Icon = iconFor(item.kind);
+				return /* @__PURE__ */ import_jsx_runtime.jsxs("article", {
+					className: "rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/60 p-3.5 space-y-2.5",
+					children: [
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "flex items-start justify-between gap-2",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "flex items-start gap-2 min-w-0",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx(Icon, { className: "w-4 h-4 text-pink-600 dark:text-pink-400 shrink-0 mt-0.5" }), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "min-w-0",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx("h5", {
+										className: "text-xs font-bold text-slate-900 dark:text-slate-100 truncate",
+										children: item.label
+									}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+										className: "text-[11px] text-slate-500 dark:text-slate-400",
+										children: item.kind
+									})]
+								})]
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+								className: `font-mono tabular-nums text-[11px] font-bold shrink-0 ${statusTone(item.pct)}`,
+								children: item.status
+							})]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "space-y-1",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "flex justify-between text-[11px] font-mono tabular-nums text-slate-600 dark:text-slate-300",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Current status" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+									className: "font-semibold text-slate-900 dark:text-slate-100",
+									children: item.waitOrFill
+								})]
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								className: "h-1.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden",
+								children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+									className: `h-full rounded-full transition-all ${barTone(item.pct)}`,
+									style: { width: `${item.pct}%` }
+								})
+							})]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+							className: "text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed",
+							children: item.note
+						})
+					]
+				}, item.id);
+			})
+		})]
+	});
+};
+// src/components/MultiCityFloorplanPanel.tsx
+var AMENITY_STYLE = {
+	lift: {
+		badge: "L",
+		color: "#0284c7",
+		label: "Elevator / Lift"
+	},
+	washroom: {
+		badge: "W",
+		color: "#10b981",
+		label: "Washroom"
+	},
+	help: {
+		badge: "?",
+		color: "#f59e0b",
+		label: "Help Desk"
+	},
+	exit: {
+		badge: "E",
+		color: "#ec4899",
+		label: "Exit / Gate"
+	},
+	quiet: {
+		badge: "Q",
+		color: "#8b5cf6",
+		label: "Quiet Zone"
+	}
+};
+var MultiCityFloorplanPanel = ({ cityId, isDark }) => {
+	const [selectedCityId, setSelectedCityId] = import_react.useState(CITY_FLOORPLANS.some((fp) => fp.cityId === cityId) ? cityId : "delhi");
+	const plan = getCityFloorplan(selectedCityId);
+	const [selectedAmenityId, setSelectedAmenityId] = import_react.useState(plan.amenities[0]?.id || "");
+	import_react.useEffect(() => {
+		if (CITY_FLOORPLANS.some((fp) => fp.cityId === cityId)) setSelectedCityId(cityId);
+	}, [cityId]);
+	import_react.useEffect(() => {
+		setSelectedAmenityId(plan.amenities[0]?.id || "");
+	}, [plan.cityId, plan.amenities]);
+	const activeAmenity = plan.amenities.find((a) => a.id === selectedAmenityId) || plan.amenities[0];
+	const svgBg = isDark ? "#020617" : "#ffffff";
+	const levelBg = isDark ? "#0f172a" : "#f8fafc";
+	const levelBorder = isDark ? "#334155" : "#cbd5e1";
+	const titleText = isDark ? "#e2e8f0" : "#0f172a";
+	const subText = isDark ? "#94a3b8" : "#475569";
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+		className: "space-y-4",
+		children: [
+			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "flex flex-wrap items-center justify-between gap-2",
+				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("h4", {
+					className: "text-sm font-bold text-slate-900 dark:text-slate-100 flex items-center gap-1.5",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx(Layers, { className: "w-4 h-4 text-pink-600 dark:text-pink-400" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: plan.stationName })]
+				}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+					className: "text-xs text-slate-500 dark:text-slate-400",
+					children: plan.linesLabel
+				})] }), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+					className: "flex flex-wrap gap-1.5",
+					children: CITY_FLOORPLANS.map((fp) => /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+						type: "button",
+						onClick: () => setSelectedCityId(fp.cityId),
+						className: `px-2.5 py-1 rounded-lg border text-xs font-semibold transition-colors ${selectedCityId === fp.cityId ? "bg-pink-600 text-white border-pink-600" : "bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-pink-400"}`,
+						children: fp.cityName
+					}, fp.cityId))
+				})]
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+				className: "rounded-xl border border-slate-200 dark:border-slate-800 overflow-x-auto bg-white dark:bg-slate-950",
+				children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+					className: "min-w-[640px]",
+					children: /* @__PURE__ */ import_jsx_runtime.jsxs("svg", {
+						viewBox: "0 0 680 420",
+						className: "w-full h-auto block",
+						role: "img",
+						"aria-label": `Interactive multi-level floorplan for ${plan.stationName}`,
+						children: [
+							/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
+								width: "680",
+								height: "420",
+								fill: svgBg
+							}),
+							plan.levels.map((lv) => /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
+								/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
+									x: "20",
+									y: lv.y,
+									width: "640",
+									height: lv.h,
+									rx: "10",
+									fill: levelBg,
+									stroke: levelBorder,
+									strokeWidth: "1.2"
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+									x: "34",
+									y: lv.y + 20,
+									fontSize: "11",
+									fontWeight: "700",
+									fill: titleText,
+									children: lv.label
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+									x: "34",
+									y: lv.y + 36,
+									fontSize: "10",
+									fill: subText,
+									children: lv.summary
+								})
+							] }, lv.id)),
+							plan.amenities.map((item) => {
+								const st = AMENITY_STYLE[item.kind];
+								const active = activeAmenity?.id === item.id;
+								return /* @__PURE__ */ import_jsx_runtime.jsxs("g", {
+									onClick: () => setSelectedAmenityId(item.id),
+									style: { cursor: "pointer" },
+									children: [
+										active && /* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+											cx: item.x,
+											cy: item.y,
+											r: "20",
+											fill: st.color,
+											fillOpacity: "0.22"
+										}),
+										/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+											cx: item.x,
+											cy: item.y,
+											r: "14",
+											fill: st.color,
+											stroke: active ? "#ffffff" : svgBg,
+											strokeWidth: active ? "3" : "2"
+										}),
+										/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+											x: item.x,
+											y: item.y + 4,
+											fontSize: "11",
+											fontWeight: "800",
+											fill: "#ffffff",
+											textAnchor: "middle",
+											children: st.badge
+										}),
+										/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+											x: item.x + 20,
+											y: item.y + 4,
+											fontSize: "10",
+											fontWeight: active ? "700" : "600",
+											fill: titleText,
+											children: item.label
+										})
+									]
+								}, item.id);
+							})
+						]
+					})
+				})
+			}),
+			activeAmenity && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 px-4 py-3 flex flex-wrap items-start justify-between gap-2",
+				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "space-y-0.5",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+						className: "text-xs font-bold text-slate-900 dark:text-slate-100",
+						children: [
+							activeAmenity.label,
+							" · ",
+							AMENITY_STYLE[activeAmenity.kind].label,
+							" (",
+							activeAmenity.level,
+							")"
+						]
+					}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+						className: "text-xs text-slate-600 dark:text-slate-300",
+						children: activeAmenity.detail
+					})]
+				}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+					className: "text-[11px] font-mono font-bold text-emerald-600 dark:text-emerald-400",
+					children: activeAmenity.status
+				})]
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+				className: "flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-slate-500 dark:text-slate-400",
+				children: Object.entries(AMENITY_STYLE).map(([k, v]) => /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+					className: "inline-flex items-center gap-1.5",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+						className: "w-4 h-4 rounded-full text-[9px] font-bold text-white inline-flex items-center justify-center",
+						style: { backgroundColor: v.color },
+						children: v.badge
+					}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: v.label })]
+				}, k))
+			})
+		]
+	});
+};
+// src/components/DepartureRemindersPanel.tsx
+var DepartureRemindersPanel = ({ profile, cityId, currentHub, currentCrowdPct, activeDelayMin, activeEventCount, onProfileUpdated }) => {
+	const [label, setLabel] = import_react.useState("Morning Office Commute");
+	const [timeHHMM, setTimeHHMM] = import_react.useState("08:15");
+	const [remCityId, setRemCityId] = import_react.useState(cityId);
+	const [remMode, setRemMode] = import_react.useState(currentHub);
+	const [thresholdPct, setThresholdPct] = import_react.useState(75);
+	const [feedback, setFeedback] = import_react.useState(null);
+	const cityName = import_react.useMemo(() => CITIES.find((c) => c.id === cityId)?.name || "Delhi", [cityId]);
+	const handleAdd = (e) => {
+		e.preventDefault();
+		const clean = label.trim() || "Daily Commute Check";
+		onProfileUpdated(addDepartureReminder({
+			label: clean,
+			timeHHMM,
+			cityId: remCityId,
+			mode: remMode,
+			thresholdPct,
+			enabled: true
+		}));
+		setLabel("");
+		setFeedback(`Reminder set for ${timeHHMM} (${clean}).`);
+		window.setTimeout(() => setFeedback(null), 2600);
+	};
+	const handleTestNotify = async () => {
+		const body = `${cityName} ${currentHub.toUpperCase()} is at ${currentCrowdPct}% crowd${activeDelayMin > 0 ? ` with +${activeDelayMin} min delay` : ""}.`;
+		if (typeof Notification !== "undefined") try {
+			if (Notification.permission === "default") await Notification.requestPermission();
+			if (Notification.permission === "granted") {
+				new Notification("PassengerLens Commute Digest", { body });
+				setFeedback("Browser notification sent.");
+				window.setTimeout(() => setFeedback(null), 2400);
+				return;
+			}
+		} catch {}
+		setFeedback(`Digest preview: ${body}`);
+		window.setTimeout(() => setFeedback(null), 3500);
+	};
+	const digestAdvice = currentCrowdPct >= 78 ? "Leave 15 minutes earlier or take the quietest coach/feeder option." : currentCrowdPct >= 55 ? "Moderate rush right now — aim for outer boarding bays." : "Good departure window — platforms and roads are relatively clear.";
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+		className: "space-y-4",
+		children: [
+			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 p-4 flex flex-wrap items-start justify-between gap-3",
+				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "space-y-1 min-w-0",
+					children: [
+						/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+							className: "text-[11px] font-semibold uppercase tracking-wide text-pink-600 dark:text-pink-400",
+							children: "Today's Commute Digest"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("h4", {
+							className: "text-sm font-bold text-slate-900 dark:text-slate-100",
+							children: [
+								cityName,
+								" · ",
+								currentHub.toUpperCase(),
+								" is at",
+								" ",
+								/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+									className: "font-mono tabular-nums",
+									children: [currentCrowdPct, "%"]
+								}),
+								activeDelayMin > 0 && /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+									className: "text-amber-600 dark:text-amber-400 font-mono tabular-nums",
+									children: [
+										" ",
+										"· +",
+										activeDelayMin,
+										" min delay"
+									]
+								})
+							]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+							className: "text-xs text-slate-600 dark:text-slate-300",
+							children: [digestAdvice, activeEventCount > 0 ? ` (${activeEventCount} active event advisories today.)` : ""]
+						})
+					]
+				}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+					type: "button",
+					onClick: handleTestNotify,
+					className: "px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-pink-400 text-xs font-semibold text-slate-700 dark:text-slate-200 inline-flex items-center gap-1.5 shrink-0",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx(BellRing, { className: "w-3.5 h-3.5 text-pink-600 dark:text-pink-400" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Send Digest Now" })]
+				})]
+			}),
+			feedback && /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+				className: "text-xs font-medium text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/30 rounded-xl px-3 py-2",
+				children: feedback
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsxs("form", {
+				onSubmit: handleAdd,
+				className: "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 items-end",
+				children: [
+					/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
+						className: "block space-y-1 lg:col-span-2",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+							className: "text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400",
+							children: "Reminder Name"
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
+							type: "text",
+							value: label,
+							maxLength: 60,
+							onChange: (e) => setLabel(e.target.value),
+							placeholder: "e.g., Check Rajiv Chowk",
+							className: "w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-xs text-slate-900 dark:text-slate-100"
+						})]
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
+						className: "block space-y-1",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+							className: "text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400",
+							children: "Time"
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
+							type: "time",
+							value: timeHHMM,
+							onChange: (e) => setTimeHHMM(e.target.value),
+							className: "w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-xs font-mono text-slate-900 dark:text-slate-100"
+						})]
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
+						className: "block space-y-1",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+							className: "text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400",
+							children: "City & Mode"
+						}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "flex gap-1.5",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("select", {
+								value: remCityId,
+								onChange: (e) => setRemCityId(e.target.value),
+								className: "w-1/2 px-2 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-xs text-slate-900 dark:text-slate-100",
+								children: CITIES.map((c) => /* @__PURE__ */ import_jsx_runtime.jsx("option", {
+									value: c.id,
+									children: c.name
+								}, c.id))
+							}), /* @__PURE__ */ import_jsx_runtime.jsxs("select", {
+								value: remMode,
+								onChange: (e) => setRemMode(e.target.value),
+								className: "w-1/2 px-2 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-xs text-slate-900 dark:text-slate-100",
+								children: [
+									/* @__PURE__ */ import_jsx_runtime.jsx("option", {
+										value: "metro",
+										children: "Metro"
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsx("option", {
+										value: "train",
+										children: "Rail"
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsx("option", {
+										value: "airport",
+										children: "Airport"
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsx("option", {
+										value: "gtfs",
+										children: "Bus"
+									})
+								]
+							})]
+						})]
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+						type: "submit",
+						className: "h-9 px-3 rounded-xl bg-pink-600 hover:bg-pink-700 text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx(Plus, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Add" })]
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
+						className: "sm:col-span-2 lg:col-span-5 flex items-center gap-3 text-[11px] text-slate-600 dark:text-slate-300",
+						children: [
+							/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Alert threshold:" }),
+							/* @__PURE__ */ import_jsx_runtime.jsx("input", {
+								type: "range",
+								min: 45,
+								max: 95,
+								step: 5,
+								value: thresholdPct,
+								onChange: (e) => setThresholdPct(Number(e.target.value)),
+								className: "w-40 accent-pink-600"
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+								className: "font-mono tabular-nums font-bold",
+								children: [
+									"≥ ",
+									thresholdPct,
+									"% crowd"
+								]
+							})
+						]
+					})
+				]
+			}),
+			profile.reminders.length === 0 ? /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+				className: "text-xs text-slate-500 dark:text-slate-400",
+				children: "No scheduled reminders yet. Add a morning or evening time above to get crowd nudges."
+			}) : /* @__PURE__ */ import_jsx_runtime.jsx("ul", {
+				className: "divide-y divide-slate-200 dark:divide-slate-800 border-y border-slate-200 dark:border-slate-800",
+				children: profile.reminders.map((rem) => {
+					const remCity = CITIES.find((c) => c.id === rem.cityId)?.name || rem.cityId;
+					return /* @__PURE__ */ import_jsx_runtime.jsxs("li", {
+						className: "py-2.5 flex items-center justify-between gap-3",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "min-w-0",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+								className: "text-xs font-bold text-slate-900 dark:text-slate-100 truncate",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+									className: "font-mono tabular-nums text-pink-600 dark:text-pink-400 mr-2",
+									children: rem.timeHHMM
+								}), rem.label]
+							}), /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+								className: "text-[11px] text-slate-500 dark:text-slate-400",
+								children: [
+									remCity,
+									" · ",
+									rem.mode.toUpperCase(),
+									" · Alert at ≥ ",
+									rem.thresholdPct,
+									"%"
+								]
+							})]
+						}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "flex items-center gap-2 shrink-0",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+								type: "button",
+								onClick: () => onProfileUpdated(updateDepartureReminder(rem.id, { enabled: !rem.enabled })),
+								className: `px-2.5 py-1 rounded-lg border text-[11px] font-semibold inline-flex items-center gap-1 ${rem.enabled ? "border-emerald-300 dark:border-emerald-500/40 bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-300" : "border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-500 dark:text-slate-400"}`,
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx(Bell, { className: "w-3 h-3" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: rem.enabled ? "On" : "Paused" })]
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+								type: "button",
+								onClick: () => onProfileUpdated(removeDepartureReminder(rem.id)),
+								"aria-label": `Delete reminder ${rem.label}`,
+								className: "p-1.5 rounded-lg text-slate-400 hover:text-rose-600",
+								children: /* @__PURE__ */ import_jsx_runtime.jsx(Trash2, { className: "w-3.5 h-3.5" })
+							})]
+						})]
+					}, rem.id);
+				})
+			})
+		]
+	});
+};
+// node_modules/qrcode/lib/can-promise.js
+var require_can_promise = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+	module.exports = function() {
+		return typeof Promise === "function" && Promise.prototype && Promise.prototype.then;
+	};
+}));
+// node_modules/qrcode/lib/core/utils.js
+var require_utils$1 = /* @__PURE__ */ __commonJSMin(((exports) => {
+	var toSJISFunction;
+	var CODEWORDS_COUNT = [
+		0,
+		26,
+		44,
+		70,
+		100,
+		134,
+		172,
+		196,
+		242,
+		292,
+		346,
+		404,
+		466,
+		532,
+		581,
+		655,
+		733,
+		815,
+		901,
+		991,
+		1085,
+		1156,
+		1258,
+		1364,
+		1474,
+		1588,
+		1706,
+		1828,
+		1921,
+		2051,
+		2185,
+		2323,
+		2465,
+		2611,
+		2761,
+		2876,
+		3034,
+		3196,
+		3362,
+		3532,
+		3706
+	];
+	/**
+	* Returns the QR Code size for the specified version
+	*
+	* @param  {Number} version QR Code version
+	* @return {Number}         size of QR code
+	*/
+	exports.getSymbolSize = function getSymbolSize(version) {
+		if (!version) throw new Error("\"version\" cannot be null or undefined");
+		if (version < 1 || version > 40) throw new Error("\"version\" should be in range from 1 to 40");
+		return version * 4 + 17;
+	};
+	/**
+	* Returns the total number of codewords used to store data and EC information.
+	*
+	* @param  {Number} version QR Code version
+	* @return {Number}         Data length in bits
+	*/
+	exports.getSymbolTotalCodewords = function getSymbolTotalCodewords(version) {
+		return CODEWORDS_COUNT[version];
+	};
+	/**
+	* Encode data with Bose-Chaudhuri-Hocquenghem
+	*
+	* @param  {Number} data Value to encode
+	* @return {Number}      Encoded value
+	*/
+	exports.getBCHDigit = function(data) {
+		let digit = 0;
+		while (data !== 0) {
+			digit++;
+			data >>>= 1;
+		}
+		return digit;
+	};
+	exports.setToSJISFunction = function setToSJISFunction(f) {
+		if (typeof f !== "function") throw new Error("\"toSJISFunc\" is not a valid function.");
+		toSJISFunction = f;
+	};
+	exports.isKanjiModeEnabled = function() {
+		return typeof toSJISFunction !== "undefined";
+	};
+	exports.toSJIS = function toSJIS(kanji) {
+		return toSJISFunction(kanji);
+	};
+}));
+// node_modules/qrcode/lib/core/error-correction-level.js
+var require_error_correction_level = /* @__PURE__ */ __commonJSMin(((exports) => {
+	exports.L = { bit: 1 };
+	exports.M = { bit: 0 };
+	exports.Q = { bit: 3 };
+	exports.H = { bit: 2 };
+	function fromString(string) {
+		if (typeof string !== "string") throw new Error("Param is not a string");
+		switch (string.toLowerCase()) {
+			case "l":
+			case "low": return exports.L;
+			case "m":
+			case "medium": return exports.M;
+			case "q":
+			case "quartile": return exports.Q;
+			case "h":
+			case "high": return exports.H;
+			default: throw new Error("Unknown EC Level: " + string);
+		}
+	}
+	exports.isValid = function isValid(level) {
+		return level && typeof level.bit !== "undefined" && level.bit >= 0 && level.bit < 4;
+	};
+	exports.from = function from(value, defaultValue) {
+		if (exports.isValid(value)) return value;
+		try {
+			return fromString(value);
+		} catch (e) {
+			return defaultValue;
+		}
+	};
+}));
+// node_modules/qrcode/lib/core/bit-buffer.js
+var require_bit_buffer = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+	function BitBuffer() {
+		this.buffer = [];
+		this.length = 0;
+	}
+	BitBuffer.prototype = {
+		get: function(index) {
+			const bufIndex = Math.floor(index / 8);
+			return (this.buffer[bufIndex] >>> 7 - index % 8 & 1) === 1;
+		},
+		put: function(num, length) {
+			for (let i = 0; i < length; i++) this.putBit((num >>> length - i - 1 & 1) === 1);
+		},
+		getLengthInBits: function() {
+			return this.length;
+		},
+		putBit: function(bit) {
+			const bufIndex = Math.floor(this.length / 8);
+			if (this.buffer.length <= bufIndex) this.buffer.push(0);
+			if (bit) this.buffer[bufIndex] |= 128 >>> this.length % 8;
+			this.length++;
+		}
+	};
+	module.exports = BitBuffer;
+}));
+// node_modules/qrcode/lib/core/bit-matrix.js
+var require_bit_matrix = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+	/**
+	* Helper class to handle QR Code symbol modules
+	*
+	* @param {Number} size Symbol size
+	*/
+	function BitMatrix(size) {
+		if (!size || size < 1) throw new Error("BitMatrix size must be defined and greater than 0");
+		this.size = size;
+		this.data = new Uint8Array(size * size);
+		this.reservedBit = new Uint8Array(size * size);
+	}
+	/**
+	* Set bit value at specified location
+	* If reserved flag is set, this bit will be ignored during masking process
+	*
+	* @param {Number}  row
+	* @param {Number}  col
+	* @param {Boolean} value
+	* @param {Boolean} reserved
+	*/
+	BitMatrix.prototype.set = function(row, col, value, reserved) {
+		const index = row * this.size + col;
+		this.data[index] = value;
+		if (reserved) this.reservedBit[index] = true;
+	};
+	/**
+	* Returns bit value at specified location
+	*
+	* @param  {Number}  row
+	* @param  {Number}  col
+	* @return {Boolean}
+	*/
+	BitMatrix.prototype.get = function(row, col) {
+		return this.data[row * this.size + col];
+	};
+	/**
+	* Applies xor operator at specified location
+	* (used during masking process)
+	*
+	* @param {Number}  row
+	* @param {Number}  col
+	* @param {Boolean} value
+	*/
+	BitMatrix.prototype.xor = function(row, col, value) {
+		this.data[row * this.size + col] ^= value;
+	};
+	/**
+	* Check if bit at specified location is reserved
+	*
+	* @param {Number}   row
+	* @param {Number}   col
+	* @return {Boolean}
+	*/
+	BitMatrix.prototype.isReserved = function(row, col) {
+		return this.reservedBit[row * this.size + col];
+	};
+	module.exports = BitMatrix;
+}));
+// node_modules/qrcode/lib/core/alignment-pattern.js
+var require_alignment_pattern = /* @__PURE__ */ __commonJSMin(((exports) => {
+	/**
+	* Alignment pattern are fixed reference pattern in defined positions
+	* in a matrix symbology, which enables the decode software to re-synchronise
+	* the coordinate mapping of the image modules in the event of moderate amounts
+	* of distortion of the image.
+	*
+	* Alignment patterns are present only in QR Code symbols of version 2 or larger
+	* and their number depends on the symbol version.
+	*/
+	var getSymbolSize = require_utils$1().getSymbolSize;
+	/**
+	* Calculate the row/column coordinates of the center module of each alignment pattern
+	* for the specified QR Code version.
+	*
+	* The alignment patterns are positioned symmetrically on either side of the diagonal
+	* running from the top left corner of the symbol to the bottom right corner.
+	*
+	* Since positions are simmetrical only half of the coordinates are returned.
+	* Each item of the array will represent in turn the x and y coordinate.
+	* @see {@link getPositions}
+	*
+	* @param  {Number} version QR Code version
+	* @return {Array}          Array of coordinate
+	*/
+	exports.getRowColCoords = function getRowColCoords(version) {
+		if (version === 1) return [];
+		const posCount = Math.floor(version / 7) + 2;
+		const size = getSymbolSize(version);
+		const intervals = size === 145 ? 26 : Math.ceil((size - 13) / (2 * posCount - 2)) * 2;
+		const positions = [size - 7];
+		for (let i = 1; i < posCount - 1; i++) positions[i] = positions[i - 1] - intervals;
+		positions.push(6);
+		return positions.reverse();
+	};
+	/**
+	* Returns an array containing the positions of each alignment pattern.
+	* Each array's element represent the center point of the pattern as (x, y) coordinates
+	*
+	* Coordinates are calculated expanding the row/column coordinates returned by {@link getRowColCoords}
+	* and filtering out the items that overlaps with finder pattern
+	*
+	* @example
+	* For a Version 7 symbol {@link getRowColCoords} returns values 6, 22 and 38.
+	* The alignment patterns, therefore, are to be centered on (row, column)
+	* positions (6,22), (22,6), (22,22), (22,38), (38,22), (38,38).
+	* Note that the coordinates (6,6), (6,38), (38,6) are occupied by finder patterns
+	* and are not therefore used for alignment patterns.
+	*
+	* let pos = getPositions(7)
+	* // [[6,22], [22,6], [22,22], [22,38], [38,22], [38,38]]
+	*
+	* @param  {Number} version QR Code version
+	* @return {Array}          Array of coordinates
+	*/
+	exports.getPositions = function getPositions(version) {
+		const coords = [];
+		const pos = exports.getRowColCoords(version);
+		const posLength = pos.length;
+		for (let i = 0; i < posLength; i++) for (let j = 0; j < posLength; j++) {
+			if (i === 0 && j === 0 || i === 0 && j === posLength - 1 || i === posLength - 1 && j === 0) continue;
+			coords.push([pos[i], pos[j]]);
+		}
+		return coords;
+	};
+}));
+// node_modules/qrcode/lib/core/finder-pattern.js
+var require_finder_pattern = /* @__PURE__ */ __commonJSMin(((exports) => {
+	var getSymbolSize = require_utils$1().getSymbolSize;
+	var FINDER_PATTERN_SIZE = 7;
+	/**
+	* Returns an array containing the positions of each finder pattern.
+	* Each array's element represent the top-left point of the pattern as (x, y) coordinates
+	*
+	* @param  {Number} version QR Code version
+	* @return {Array}          Array of coordinates
+	*/
+	exports.getPositions = function getPositions(version) {
+		const size = getSymbolSize(version);
+		return [
+			[0, 0],
+			[size - FINDER_PATTERN_SIZE, 0],
+			[0, size - FINDER_PATTERN_SIZE]
+		];
+	};
+}));
+// node_modules/qrcode/lib/core/mask-pattern.js
+var require_mask_pattern = /* @__PURE__ */ __commonJSMin(((exports) => {
+	/**
+	* Data mask pattern reference
+	* @type {Object}
+	*/
+	exports.Patterns = {
+		PATTERN000: 0,
+		PATTERN001: 1,
+		PATTERN010: 2,
+		PATTERN011: 3,
+		PATTERN100: 4,
+		PATTERN101: 5,
+		PATTERN110: 6,
+		PATTERN111: 7
+	};
+	/**
+	* Weighted penalty scores for the undesirable features
+	* @type {Object}
+	*/
+	var PenaltyScores = {
+		N1: 3,
+		N2: 3,
+		N3: 40,
+		N4: 10
+	};
+	/**
+	* Check if mask pattern value is valid
+	*
+	* @param  {Number}  mask    Mask pattern
+	* @return {Boolean}         true if valid, false otherwise
+	*/
+	exports.isValid = function isValid(mask) {
+		return mask != null && mask !== "" && !isNaN(mask) && mask >= 0 && mask <= 7;
+	};
+	/**
+	* Returns mask pattern from a value.
+	* If value is not valid, returns undefined
+	*
+	* @param  {Number|String} value        Mask pattern value
+	* @return {Number}                     Valid mask pattern or undefined
+	*/
+	exports.from = function from(value) {
+		return exports.isValid(value) ? parseInt(value, 10) : void 0;
+	};
+	/**
+	* Find adjacent modules in row/column with the same color
+	* and assign a penalty value.
+	*
+	* Points: N1 + i
+	* i is the amount by which the number of adjacent modules of the same color exceeds 5
+	*/
+	exports.getPenaltyN1 = function getPenaltyN1(data) {
+		const size = data.size;
+		let points = 0;
+		let sameCountCol = 0;
+		let sameCountRow = 0;
+		let lastCol = null;
+		let lastRow = null;
+		for (let row = 0; row < size; row++) {
+			sameCountCol = sameCountRow = 0;
+			lastCol = lastRow = null;
+			for (let col = 0; col < size; col++) {
+				let module = data.get(row, col);
+				if (module === lastCol) sameCountCol++;
+				else {
+					if (sameCountCol >= 5) points += PenaltyScores.N1 + (sameCountCol - 5);
+					lastCol = module;
+					sameCountCol = 1;
+				}
+				module = data.get(col, row);
+				if (module === lastRow) sameCountRow++;
+				else {
+					if (sameCountRow >= 5) points += PenaltyScores.N1 + (sameCountRow - 5);
+					lastRow = module;
+					sameCountRow = 1;
+				}
+			}
+			if (sameCountCol >= 5) points += PenaltyScores.N1 + (sameCountCol - 5);
+			if (sameCountRow >= 5) points += PenaltyScores.N1 + (sameCountRow - 5);
+		}
+		return points;
+	};
+	/**
+	* Find 2x2 blocks with the same color and assign a penalty value
+	*
+	* Points: N2 * (m - 1) * (n - 1)
+	*/
+	exports.getPenaltyN2 = function getPenaltyN2(data) {
+		const size = data.size;
+		let points = 0;
+		for (let row = 0; row < size - 1; row++) for (let col = 0; col < size - 1; col++) {
+			const last = data.get(row, col) + data.get(row, col + 1) + data.get(row + 1, col) + data.get(row + 1, col + 1);
+			if (last === 4 || last === 0) points++;
+		}
+		return points * PenaltyScores.N2;
+	};
+	/**
+	* Find 1:1:3:1:1 ratio (dark:light:dark:light:dark) pattern in row/column,
+	* preceded or followed by light area 4 modules wide
+	*
+	* Points: N3 * number of pattern found
+	*/
+	exports.getPenaltyN3 = function getPenaltyN3(data) {
+		const size = data.size;
+		let points = 0;
+		let bitsCol = 0;
+		let bitsRow = 0;
+		for (let row = 0; row < size; row++) {
+			bitsCol = bitsRow = 0;
+			for (let col = 0; col < size; col++) {
+				bitsCol = bitsCol << 1 & 2047 | data.get(row, col);
+				if (col >= 10 && (bitsCol === 1488 || bitsCol === 93)) points++;
+				bitsRow = bitsRow << 1 & 2047 | data.get(col, row);
+				if (col >= 10 && (bitsRow === 1488 || bitsRow === 93)) points++;
+			}
+		}
+		return points * PenaltyScores.N3;
+	};
+	/**
+	* Calculate proportion of dark modules in entire symbol
+	*
+	* Points: N4 * k
+	*
+	* k is the rating of the deviation of the proportion of dark modules
+	* in the symbol from 50% in steps of 5%
+	*/
+	exports.getPenaltyN4 = function getPenaltyN4(data) {
+		let darkCount = 0;
+		const modulesCount = data.data.length;
+		for (let i = 0; i < modulesCount; i++) darkCount += data.data[i];
+		return Math.abs(Math.ceil(darkCount * 100 / modulesCount / 5) - 10) * PenaltyScores.N4;
+	};
+	/**
+	* Return mask value at given position
+	*
+	* @param  {Number} maskPattern Pattern reference value
+	* @param  {Number} i           Row
+	* @param  {Number} j           Column
+	* @return {Boolean}            Mask value
+	*/
+	function getMaskAt(maskPattern, i, j) {
+		switch (maskPattern) {
+			case exports.Patterns.PATTERN000: return (i + j) % 2 === 0;
+			case exports.Patterns.PATTERN001: return i % 2 === 0;
+			case exports.Patterns.PATTERN010: return j % 3 === 0;
+			case exports.Patterns.PATTERN011: return (i + j) % 3 === 0;
+			case exports.Patterns.PATTERN100: return (Math.floor(i / 2) + Math.floor(j / 3)) % 2 === 0;
+			case exports.Patterns.PATTERN101: return i * j % 2 + i * j % 3 === 0;
+			case exports.Patterns.PATTERN110: return (i * j % 2 + i * j % 3) % 2 === 0;
+			case exports.Patterns.PATTERN111: return (i * j % 3 + (i + j) % 2) % 2 === 0;
+			default: throw new Error("bad maskPattern:" + maskPattern);
+		}
+	}
+	/**
+	* Apply a mask pattern to a BitMatrix
+	*
+	* @param  {Number}    pattern Pattern reference number
+	* @param  {BitMatrix} data    BitMatrix data
+	*/
+	exports.applyMask = function applyMask(pattern, data) {
+		const size = data.size;
+		for (let col = 0; col < size; col++) for (let row = 0; row < size; row++) {
+			if (data.isReserved(row, col)) continue;
+			data.xor(row, col, getMaskAt(pattern, row, col));
+		}
+	};
+	/**
+	* Returns the best mask pattern for data
+	*
+	* @param  {BitMatrix} data
+	* @return {Number} Mask pattern reference number
+	*/
+	exports.getBestMask = function getBestMask(data, setupFormatFunc) {
+		const numPatterns = Object.keys(exports.Patterns).length;
+		let bestPattern = 0;
+		let lowerPenalty = 1e400;
+		for (let p = 0; p < numPatterns; p++) {
+			setupFormatFunc(p);
+			exports.applyMask(p, data);
+			const penalty = exports.getPenaltyN1(data) + exports.getPenaltyN2(data) + exports.getPenaltyN3(data) + exports.getPenaltyN4(data);
+			exports.applyMask(p, data);
+			if (penalty < lowerPenalty) {
+				lowerPenalty = penalty;
+				bestPattern = p;
+			}
+		}
+		return bestPattern;
+	};
+}));
+// node_modules/qrcode/lib/core/error-correction-code.js
+var require_error_correction_code = /* @__PURE__ */ __commonJSMin(((exports) => {
+	var ECLevel = require_error_correction_level();
+	var EC_BLOCKS_TABLE = [
+		1,
+		1,
+		1,
+		1,
+		1,
+		1,
+		1,
+		1,
+		1,
+		1,
+		2,
+		2,
+		1,
+		2,
+		2,
+		4,
+		1,
+		2,
+		4,
+		4,
+		2,
+		4,
+		4,
+		4,
+		2,
+		4,
+		6,
+		5,
+		2,
+		4,
+		6,
+		6,
+		2,
+		5,
+		8,
+		8,
+		4,
+		5,
+		8,
+		8,
+		4,
+		5,
+		8,
+		11,
+		4,
+		8,
+		10,
+		11,
+		4,
+		9,
+		12,
+		16,
+		4,
+		9,
+		16,
+		16,
+		6,
+		10,
+		12,
+		18,
+		6,
+		10,
+		17,
+		16,
+		6,
+		11,
+		16,
+		19,
+		6,
+		13,
+		18,
+		21,
+		7,
+		14,
+		21,
+		25,
+		8,
+		16,
+		20,
+		25,
+		8,
+		17,
+		23,
+		25,
+		9,
+		17,
+		23,
+		34,
+		9,
+		18,
+		25,
+		30,
+		10,
+		20,
+		27,
+		32,
+		12,
+		21,
+		29,
+		35,
+		12,
+		23,
+		34,
+		37,
+		12,
+		25,
+		34,
+		40,
+		13,
+		26,
+		35,
+		42,
+		14,
+		28,
+		38,
+		45,
+		15,
+		29,
+		40,
+		48,
+		16,
+		31,
+		43,
+		51,
+		17,
+		33,
+		45,
+		54,
+		18,
+		35,
+		48,
+		57,
+		19,
+		37,
+		51,
+		60,
+		19,
+		38,
+		53,
+		63,
+		20,
+		40,
+		56,
+		66,
+		21,
+		43,
+		59,
+		70,
+		22,
+		45,
+		62,
+		74,
+		24,
+		47,
+		65,
+		77,
+		25,
+		49,
+		68,
+		81
+	];
+	var EC_CODEWORDS_TABLE = [
+		7,
+		10,
+		13,
+		17,
+		10,
+		16,
+		22,
+		28,
+		15,
+		26,
+		36,
+		44,
+		20,
+		36,
+		52,
+		64,
+		26,
+		48,
+		72,
+		88,
+		36,
+		64,
+		96,
+		112,
+		40,
+		72,
+		108,
+		130,
+		48,
+		88,
+		132,
+		156,
+		60,
+		110,
+		160,
+		192,
+		72,
+		130,
+		192,
+		224,
+		80,
+		150,
+		224,
+		264,
+		96,
+		176,
+		260,
+		308,
+		104,
+		198,
+		288,
+		352,
+		120,
+		216,
+		320,
+		384,
+		132,
+		240,
+		360,
+		432,
+		144,
+		280,
+		408,
+		480,
+		168,
+		308,
+		448,
+		532,
+		180,
+		338,
+		504,
+		588,
+		196,
+		364,
+		546,
+		650,
+		224,
+		416,
+		600,
+		700,
+		224,
+		442,
+		644,
+		750,
+		252,
+		476,
+		690,
+		816,
+		270,
+		504,
+		750,
+		900,
+		300,
+		560,
+		810,
+		960,
+		312,
+		588,
+		870,
+		1050,
+		336,
+		644,
+		952,
+		1110,
+		360,
+		700,
+		1020,
+		1200,
+		390,
+		728,
+		1050,
+		1260,
+		420,
+		784,
+		1140,
+		1350,
+		450,
+		812,
+		1200,
+		1440,
+		480,
+		868,
+		1290,
+		1530,
+		510,
+		924,
+		1350,
+		1620,
+		540,
+		980,
+		1440,
+		1710,
+		570,
+		1036,
+		1530,
+		1800,
+		570,
+		1064,
+		1590,
+		1890,
+		600,
+		1120,
+		1680,
+		1980,
+		630,
+		1204,
+		1770,
+		2100,
+		660,
+		1260,
+		1860,
+		2220,
+		720,
+		1316,
+		1950,
+		2310,
+		750,
+		1372,
+		2040,
+		2430
+	];
+	/**
+	* Returns the number of error correction block that the QR Code should contain
+	* for the specified version and error correction level.
+	*
+	* @param  {Number} version              QR Code version
+	* @param  {Number} errorCorrectionLevel Error correction level
+	* @return {Number}                      Number of error correction blocks
+	*/
+	exports.getBlocksCount = function getBlocksCount(version, errorCorrectionLevel) {
+		switch (errorCorrectionLevel) {
+			case ECLevel.L: return EC_BLOCKS_TABLE[(version - 1) * 4 + 0];
+			case ECLevel.M: return EC_BLOCKS_TABLE[(version - 1) * 4 + 1];
+			case ECLevel.Q: return EC_BLOCKS_TABLE[(version - 1) * 4 + 2];
+			case ECLevel.H: return EC_BLOCKS_TABLE[(version - 1) * 4 + 3];
+			default: return;
+		}
+	};
+	/**
+	* Returns the number of error correction codewords to use for the specified
+	* version and error correction level.
+	*
+	* @param  {Number} version              QR Code version
+	* @param  {Number} errorCorrectionLevel Error correction level
+	* @return {Number}                      Number of error correction codewords
+	*/
+	exports.getTotalCodewordsCount = function getTotalCodewordsCount(version, errorCorrectionLevel) {
+		switch (errorCorrectionLevel) {
+			case ECLevel.L: return EC_CODEWORDS_TABLE[(version - 1) * 4 + 0];
+			case ECLevel.M: return EC_CODEWORDS_TABLE[(version - 1) * 4 + 1];
+			case ECLevel.Q: return EC_CODEWORDS_TABLE[(version - 1) * 4 + 2];
+			case ECLevel.H: return EC_CODEWORDS_TABLE[(version - 1) * 4 + 3];
+			default: return;
+		}
+	};
+}));
+// node_modules/qrcode/lib/core/galois-field.js
+var require_galois_field = /* @__PURE__ */ __commonJSMin(((exports) => {
+	var EXP_TABLE = /* @__PURE__ */ new Uint8Array(512);
+	var LOG_TABLE = /* @__PURE__ */ new Uint8Array(256);
+	(function initTables() {
+		let x = 1;
+		for (let i = 0; i < 255; i++) {
+			EXP_TABLE[i] = x;
+			LOG_TABLE[x] = i;
+			x <<= 1;
+			if (x & 256) x ^= 285;
+		}
+		for (let i = 255; i < 512; i++) EXP_TABLE[i] = EXP_TABLE[i - 255];
+	})();
+	/**
+	* Returns log value of n inside Galois Field
+	*
+	* @param  {Number} n
+	* @return {Number}
+	*/
+	exports.log = function log(n) {
+		if (n < 1) throw new Error("log(" + n + ")");
+		return LOG_TABLE[n];
+	};
+	/**
+	* Returns anti-log value of n inside Galois Field
+	*
+	* @param  {Number} n
+	* @return {Number}
+	*/
+	exports.exp = function exp(n) {
+		return EXP_TABLE[n];
+	};
+	/**
+	* Multiplies two number inside Galois Field
+	*
+	* @param  {Number} x
+	* @param  {Number} y
+	* @return {Number}
+	*/
+	exports.mul = function mul(x, y) {
+		if (x === 0 || y === 0) return 0;
+		return EXP_TABLE[LOG_TABLE[x] + LOG_TABLE[y]];
+	};
+}));
+// node_modules/qrcode/lib/core/polynomial.js
+var require_polynomial = /* @__PURE__ */ __commonJSMin(((exports) => {
+	var GF = require_galois_field();
+	/**
+	* Multiplies two polynomials inside Galois Field
+	*
+	* @param  {Uint8Array} p1 Polynomial
+	* @param  {Uint8Array} p2 Polynomial
+	* @return {Uint8Array}    Product of p1 and p2
+	*/
+	exports.mul = function mul(p1, p2) {
+		const coeff = new Uint8Array(p1.length + p2.length - 1);
+		for (let i = 0; i < p1.length; i++) for (let j = 0; j < p2.length; j++) coeff[i + j] ^= GF.mul(p1[i], p2[j]);
+		return coeff;
+	};
+	/**
+	* Calculate the remainder of polynomials division
+	*
+	* @param  {Uint8Array} divident Polynomial
+	* @param  {Uint8Array} divisor  Polynomial
+	* @return {Uint8Array}          Remainder
+	*/
+	exports.mod = function mod(divident, divisor) {
+		let result = new Uint8Array(divident);
+		while (result.length - divisor.length >= 0) {
+			const coeff = result[0];
+			for (let i = 0; i < divisor.length; i++) result[i] ^= GF.mul(divisor[i], coeff);
+			let offset = 0;
+			while (offset < result.length && result[offset] === 0) offset++;
+			result = result.slice(offset);
+		}
+		return result;
+	};
+	/**
+	* Generate an irreducible generator polynomial of specified degree
+	* (used by Reed-Solomon encoder)
+	*
+	* @param  {Number} degree Degree of the generator polynomial
+	* @return {Uint8Array}    Buffer containing polynomial coefficients
+	*/
+	exports.generateECPolynomial = function generateECPolynomial(degree) {
+		let poly = new Uint8Array([1]);
+		for (let i = 0; i < degree; i++) poly = exports.mul(poly, new Uint8Array([1, GF.exp(i)]));
+		return poly;
+	};
+}));
+// node_modules/qrcode/lib/core/reed-solomon-encoder.js
+var require_reed_solomon_encoder = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+	var Polynomial = require_polynomial();
+	function ReedSolomonEncoder(degree) {
+		this.genPoly = void 0;
+		this.degree = degree;
+		if (this.degree) this.initialize(this.degree);
+	}
+	/**
+	* Initialize the encoder.
+	* The input param should correspond to the number of error correction codewords.
+	*
+	* @param  {Number} degree
+	*/
+	ReedSolomonEncoder.prototype.initialize = function initialize(degree) {
+		this.degree = degree;
+		this.genPoly = Polynomial.generateECPolynomial(this.degree);
+	};
+	/**
+	* Encodes a chunk of data
+	*
+	* @param  {Uint8Array} data Buffer containing input data
+	* @return {Uint8Array}      Buffer containing encoded data
+	*/
+	ReedSolomonEncoder.prototype.encode = function encode(data) {
+		if (!this.genPoly) throw new Error("Encoder not initialized");
+		const paddedData = new Uint8Array(data.length + this.degree);
+		paddedData.set(data);
+		const remainder = Polynomial.mod(paddedData, this.genPoly);
+		const start = this.degree - remainder.length;
+		if (start > 0) {
+			const buff = new Uint8Array(this.degree);
+			buff.set(remainder, start);
+			return buff;
+		}
+		return remainder;
+	};
+	module.exports = ReedSolomonEncoder;
+}));
+// node_modules/qrcode/lib/core/version-check.js
+var require_version_check = /* @__PURE__ */ __commonJSMin(((exports) => {
+	/**
+	* Check if QR Code version is valid
+	*
+	* @param  {Number}  version QR Code version
+	* @return {Boolean}         true if valid version, false otherwise
+	*/
+	exports.isValid = function isValid(version) {
+		return !isNaN(version) && version >= 1 && version <= 40;
+	};
+}));
+// node_modules/qrcode/lib/core/regex.js
+var require_regex = /* @__PURE__ */ __commonJSMin(((exports) => {
+	var numeric = "[0-9]+";
+	var alphanumeric = "[A-Z $%*+\\-./:]+";
+	var kanji = "(?:[u3000-u303F]|[u3040-u309F]|[u30A0-u30FF]|[uFF00-uFFEF]|[u4E00-u9FAF]|[u2605-u2606]|[u2190-u2195]|u203B|[u2010u2015u2018u2019u2025u2026u201Cu201Du2225u2260]|[u0391-u0451]|[u00A7u00A8u00B1u00B4u00D7u00F7])+";
+	kanji = kanji.replace(/u/g, "\\u");
+	var byte = "(?:(?![A-Z0-9 $%*+\\-./:]|" + kanji + ")(?:.|[\r\n]))+";
+	exports.KANJI = new RegExp(kanji, "g");
+	exports.BYTE_KANJI = /* @__PURE__ */ new RegExp("[^A-Z0-9 $%*+\\-./:]+", "g");
+	exports.BYTE = new RegExp(byte, "g");
+	exports.NUMERIC = new RegExp(numeric, "g");
+	exports.ALPHANUMERIC = new RegExp(alphanumeric, "g");
+	var TEST_KANJI = new RegExp("^" + kanji + "$");
+	var TEST_NUMERIC = /* @__PURE__ */ new RegExp("^[0-9]+$");
+	var TEST_ALPHANUMERIC = /* @__PURE__ */ new RegExp("^[A-Z0-9 $%*+\\-./:]+$");
+	exports.testKanji = function testKanji(str) {
+		return TEST_KANJI.test(str);
+	};
+	exports.testNumeric = function testNumeric(str) {
+		return TEST_NUMERIC.test(str);
+	};
+	exports.testAlphanumeric = function testAlphanumeric(str) {
+		return TEST_ALPHANUMERIC.test(str);
+	};
+}));
+// node_modules/qrcode/lib/core/mode.js
+var require_mode = /* @__PURE__ */ __commonJSMin(((exports) => {
+	var VersionCheck = require_version_check();
+	var Regex = require_regex();
+	/**
+	* Numeric mode encodes data from the decimal digit set (0 - 9)
+	* (byte values 30HEX to 39HEX).
+	* Normally, 3 data characters are represented by 10 bits.
+	*
+	* @type {Object}
+	*/
+	exports.NUMERIC = {
+		id: "Numeric",
+		bit: 1,
+		ccBits: [
+			10,
+			12,
+			14
+		]
+	};
+	/**
+	* Alphanumeric mode encodes data from a set of 45 characters,
+	* i.e. 10 numeric digits (0 - 9),
+	*      26 alphabetic characters (A - Z),
+	*   and 9 symbols (SP, $, %, *, +, -, ., /, :).
+	* Normally, two input characters are represented by 11 bits.
+	*
+	* @type {Object}
+	*/
+	exports.ALPHANUMERIC = {
+		id: "Alphanumeric",
+		bit: 2,
+		ccBits: [
+			9,
+			11,
+			13
+		]
+	};
+	/**
+	* In byte mode, data is encoded at 8 bits per character.
+	*
+	* @type {Object}
+	*/
+	exports.BYTE = {
+		id: "Byte",
+		bit: 4,
+		ccBits: [
+			8,
+			16,
+			16
+		]
+	};
+	/**
+	* The Kanji mode efficiently encodes Kanji characters in accordance with
+	* the Shift JIS system based on JIS X 0208.
+	* The Shift JIS values are shifted from the JIS X 0208 values.
+	* JIS X 0208 gives details of the shift coded representation.
+	* Each two-byte character value is compacted to a 13-bit binary codeword.
+	*
+	* @type {Object}
+	*/
+	exports.KANJI = {
+		id: "Kanji",
+		bit: 8,
+		ccBits: [
+			8,
+			10,
+			12
+		]
+	};
+	/**
+	* Mixed mode will contain a sequences of data in a combination of any of
+	* the modes described above
+	*
+	* @type {Object}
+	*/
+	exports.MIXED = { bit: -1 };
+	/**
+	* Returns the number of bits needed to store the data length
+	* according to QR Code specifications.
+	*
+	* @param  {Mode}   mode    Data mode
+	* @param  {Number} version QR Code version
+	* @return {Number}         Number of bits
+	*/
+	exports.getCharCountIndicator = function getCharCountIndicator(mode, version) {
+		if (!mode.ccBits) throw new Error("Invalid mode: " + mode);
+		if (!VersionCheck.isValid(version)) throw new Error("Invalid version: " + version);
+		if (version >= 1 && version < 10) return mode.ccBits[0];
+		else if (version < 27) return mode.ccBits[1];
+		return mode.ccBits[2];
+	};
+	/**
+	* Returns the most efficient mode to store the specified data
+	*
+	* @param  {String} dataStr Input data string
+	* @return {Mode}           Best mode
+	*/
+	exports.getBestModeForData = function getBestModeForData(dataStr) {
+		if (Regex.testNumeric(dataStr)) return exports.NUMERIC;
+		else if (Regex.testAlphanumeric(dataStr)) return exports.ALPHANUMERIC;
+		else if (Regex.testKanji(dataStr)) return exports.KANJI;
+		else return exports.BYTE;
+	};
+	/**
+	* Return mode name as string
+	*
+	* @param {Mode} mode Mode object
+	* @returns {String}  Mode name
+	*/
+	exports.toString = function toString(mode) {
+		if (mode && mode.id) return mode.id;
+		throw new Error("Invalid mode");
+	};
+	/**
+	* Check if input param is a valid mode object
+	*
+	* @param   {Mode}    mode Mode object
+	* @returns {Boolean} True if valid mode, false otherwise
+	*/
+	exports.isValid = function isValid(mode) {
+		return mode && mode.bit && mode.ccBits;
+	};
+	/**
+	* Get mode object from its name
+	*
+	* @param   {String} string Mode name
+	* @returns {Mode}          Mode object
+	*/
+	function fromString(string) {
+		if (typeof string !== "string") throw new Error("Param is not a string");
+		switch (string.toLowerCase()) {
+			case "numeric": return exports.NUMERIC;
+			case "alphanumeric": return exports.ALPHANUMERIC;
+			case "kanji": return exports.KANJI;
+			case "byte": return exports.BYTE;
+			default: throw new Error("Unknown mode: " + string);
+		}
+	}
+	/**
+	* Returns mode from a value.
+	* If value is not a valid mode, returns defaultValue
+	*
+	* @param  {Mode|String} value        Encoding mode
+	* @param  {Mode}        defaultValue Fallback value
+	* @return {Mode}                     Encoding mode
+	*/
+	exports.from = function from(value, defaultValue) {
+		if (exports.isValid(value)) return value;
+		try {
+			return fromString(value);
+		} catch (e) {
+			return defaultValue;
+		}
+	};
+}));
+// node_modules/qrcode/lib/core/version.js
+var require_version = /* @__PURE__ */ __commonJSMin(((exports) => {
+	var Utils = require_utils$1();
+	var ECCode = require_error_correction_code();
+	var ECLevel = require_error_correction_level();
+	var Mode = require_mode();
+	var VersionCheck = require_version_check();
+	var G18 = 7973;
+	var G18_BCH = Utils.getBCHDigit(G18);
+	function getBestVersionForDataLength(mode, length, errorCorrectionLevel) {
+		for (let currentVersion = 1; currentVersion <= 40; currentVersion++) if (length <= exports.getCapacity(currentVersion, errorCorrectionLevel, mode)) return currentVersion;
+	}
+	function getReservedBitsCount(mode, version) {
+		return Mode.getCharCountIndicator(mode, version) + 4;
+	}
+	function getTotalBitsFromDataArray(segments, version) {
+		let totalBits = 0;
+		segments.forEach(function(data) {
+			const reservedBits = getReservedBitsCount(data.mode, version);
+			totalBits += reservedBits + data.getBitsLength();
+		});
+		return totalBits;
+	}
+	function getBestVersionForMixedData(segments, errorCorrectionLevel) {
+		for (let currentVersion = 1; currentVersion <= 40; currentVersion++) if (getTotalBitsFromDataArray(segments, currentVersion) <= exports.getCapacity(currentVersion, errorCorrectionLevel, Mode.MIXED)) return currentVersion;
+	}
+	/**
+	* Returns version number from a value.
+	* If value is not a valid version, returns defaultValue
+	*
+	* @param  {Number|String} value        QR Code version
+	* @param  {Number}        defaultValue Fallback value
+	* @return {Number}                     QR Code version number
+	*/
+	exports.from = function from(value, defaultValue) {
+		if (VersionCheck.isValid(value)) return parseInt(value, 10);
+		return defaultValue;
+	};
+	/**
+	* Returns how much data can be stored with the specified QR code version
+	* and error correction level
+	*
+	* @param  {Number} version              QR Code version (1-40)
+	* @param  {Number} errorCorrectionLevel Error correction level
+	* @param  {Mode}   mode                 Data mode
+	* @return {Number}                      Quantity of storable data
+	*/
+	exports.getCapacity = function getCapacity(version, errorCorrectionLevel, mode) {
+		if (!VersionCheck.isValid(version)) throw new Error("Invalid QR Code version");
+		if (typeof mode === "undefined") mode = Mode.BYTE;
+		const dataTotalCodewordsBits = (Utils.getSymbolTotalCodewords(version) - ECCode.getTotalCodewordsCount(version, errorCorrectionLevel)) * 8;
+		if (mode === Mode.MIXED) return dataTotalCodewordsBits;
+		const usableBits = dataTotalCodewordsBits - getReservedBitsCount(mode, version);
+		switch (mode) {
+			case Mode.NUMERIC: return Math.floor(usableBits / 10 * 3);
+			case Mode.ALPHANUMERIC: return Math.floor(usableBits / 11 * 2);
+			case Mode.KANJI: return Math.floor(usableBits / 13);
+			case Mode.BYTE:
+			default: return Math.floor(usableBits / 8);
+		}
+	};
+	/**
+	* Returns the minimum version needed to contain the amount of data
+	*
+	* @param  {Segment} data                    Segment of data
+	* @param  {Number} [errorCorrectionLevel=H] Error correction level
+	* @param  {Mode} mode                       Data mode
+	* @return {Number}                          QR Code version
+	*/
+	exports.getBestVersionForData = function getBestVersionForData(data, errorCorrectionLevel) {
+		let seg;
+		const ecl = ECLevel.from(errorCorrectionLevel, ECLevel.M);
+		if (Array.isArray(data)) {
+			if (data.length > 1) return getBestVersionForMixedData(data, ecl);
+			if (data.length === 0) return 1;
+			seg = data[0];
+		} else seg = data;
+		return getBestVersionForDataLength(seg.mode, seg.getLength(), ecl);
+	};
+	/**
+	* Returns version information with relative error correction bits
+	*
+	* The version information is included in QR Code symbols of version 7 or larger.
+	* It consists of an 18-bit sequence containing 6 data bits,
+	* with 12 error correction bits calculated using the (18, 6) Golay code.
+	*
+	* @param  {Number} version QR Code version
+	* @return {Number}         Encoded version info bits
+	*/
+	exports.getEncodedBits = function getEncodedBits(version) {
+		if (!VersionCheck.isValid(version) || version < 7) throw new Error("Invalid QR Code version");
+		let d = version << 12;
+		while (Utils.getBCHDigit(d) - G18_BCH >= 0) d ^= G18 << Utils.getBCHDigit(d) - G18_BCH;
+		return version << 12 | d;
+	};
+}));
+// node_modules/qrcode/lib/core/format-info.js
+var require_format_info = /* @__PURE__ */ __commonJSMin(((exports) => {
+	var Utils = require_utils$1();
+	var G15 = 1335;
+	var G15_MASK = 21522;
+	var G15_BCH = Utils.getBCHDigit(G15);
+	/**
+	* Returns format information with relative error correction bits
+	*
+	* The format information is a 15-bit sequence containing 5 data bits,
+	* with 10 error correction bits calculated using the (15, 5) BCH code.
+	*
+	* @param  {Number} errorCorrectionLevel Error correction level
+	* @param  {Number} mask                 Mask pattern
+	* @return {Number}                      Encoded format information bits
+	*/
+	exports.getEncodedBits = function getEncodedBits(errorCorrectionLevel, mask) {
+		const data = errorCorrectionLevel.bit << 3 | mask;
+		let d = data << 10;
+		while (Utils.getBCHDigit(d) - G15_BCH >= 0) d ^= G15 << Utils.getBCHDigit(d) - G15_BCH;
+		return (data << 10 | d) ^ G15_MASK;
+	};
+}));
+// node_modules/qrcode/lib/core/numeric-data.js
+var require_numeric_data = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+	var Mode = require_mode();
+	function NumericData(data) {
+		this.mode = Mode.NUMERIC;
+		this.data = data.toString();
+	}
+	NumericData.getBitsLength = function getBitsLength(length) {
+		return 10 * Math.floor(length / 3) + (length % 3 ? length % 3 * 3 + 1 : 0);
+	};
+	NumericData.prototype.getLength = function getLength() {
+		return this.data.length;
+	};
+	NumericData.prototype.getBitsLength = function getBitsLength() {
+		return NumericData.getBitsLength(this.data.length);
+	};
+	NumericData.prototype.write = function write(bitBuffer) {
+		let i, group, value;
+		for (i = 0; i + 3 <= this.data.length; i += 3) {
+			group = this.data.substr(i, 3);
+			value = parseInt(group, 10);
+			bitBuffer.put(value, 10);
+		}
+		const remainingNum = this.data.length - i;
+		if (remainingNum > 0) {
+			group = this.data.substr(i);
+			value = parseInt(group, 10);
+			bitBuffer.put(value, remainingNum * 3 + 1);
+		}
+	};
+	module.exports = NumericData;
+}));
+// node_modules/qrcode/lib/core/alphanumeric-data.js
+var require_alphanumeric_data = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+	var Mode = require_mode();
+	/**
+	* Array of characters available in alphanumeric mode
+	*
+	* As per QR Code specification, to each character
+	* is assigned a value from 0 to 44 which in this case coincides
+	* with the array index
+	*
+	* @type {Array}
+	*/
+	var ALPHA_NUM_CHARS = [
+		"0",
+		"1",
+		"2",
+		"3",
+		"4",
+		"5",
+		"6",
+		"7",
+		"8",
+		"9",
+		"A",
+		"B",
+		"C",
+		"D",
+		"E",
+		"F",
+		"G",
+		"H",
+		"I",
+		"J",
+		"K",
+		"L",
+		"M",
+		"N",
+		"O",
+		"P",
+		"Q",
+		"R",
+		"S",
+		"T",
+		"U",
+		"V",
+		"W",
+		"X",
+		"Y",
+		"Z",
+		" ",
+		"$",
+		"%",
+		"*",
+		"+",
+		"-",
+		".",
+		"/",
+		":"
+	];
+	function AlphanumericData(data) {
+		this.mode = Mode.ALPHANUMERIC;
+		this.data = data;
+	}
+	AlphanumericData.getBitsLength = function getBitsLength(length) {
+		return 11 * Math.floor(length / 2) + 6 * (length % 2);
+	};
+	AlphanumericData.prototype.getLength = function getLength() {
+		return this.data.length;
+	};
+	AlphanumericData.prototype.getBitsLength = function getBitsLength() {
+		return AlphanumericData.getBitsLength(this.data.length);
+	};
+	AlphanumericData.prototype.write = function write(bitBuffer) {
+		let i = 0;
+		for (; i + 2 <= this.data.length; i += 2) {
+			let value = ALPHA_NUM_CHARS.indexOf(this.data[i]) * 45;
+			value += ALPHA_NUM_CHARS.indexOf(this.data[i + 1]);
+			bitBuffer.put(value, 11);
+		}
+		if (this.data.length % 2) bitBuffer.put(ALPHA_NUM_CHARS.indexOf(this.data[i]), 6);
+	};
+	module.exports = AlphanumericData;
+}));
+// node_modules/qrcode/lib/core/byte-data.js
+var require_byte_data = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+	var Mode = require_mode();
+	function ByteData(data) {
+		this.mode = Mode.BYTE;
+		if (typeof data === "string") this.data = new TextEncoder().encode(data);
+		else this.data = new Uint8Array(data);
+	}
+	ByteData.getBitsLength = function getBitsLength(length) {
+		return length * 8;
+	};
+	ByteData.prototype.getLength = function getLength() {
+		return this.data.length;
+	};
+	ByteData.prototype.getBitsLength = function getBitsLength() {
+		return ByteData.getBitsLength(this.data.length);
+	};
+	ByteData.prototype.write = function(bitBuffer) {
+		for (let i = 0, l = this.data.length; i < l; i++) bitBuffer.put(this.data[i], 8);
+	};
+	module.exports = ByteData;
+}));
+// node_modules/qrcode/lib/core/kanji-data.js
+var require_kanji_data = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+	var Mode = require_mode();
+	var Utils = require_utils$1();
+	function KanjiData(data) {
+		this.mode = Mode.KANJI;
+		this.data = data;
+	}
+	KanjiData.getBitsLength = function getBitsLength(length) {
+		return length * 13;
+	};
+	KanjiData.prototype.getLength = function getLength() {
+		return this.data.length;
+	};
+	KanjiData.prototype.getBitsLength = function getBitsLength() {
+		return KanjiData.getBitsLength(this.data.length);
+	};
+	KanjiData.prototype.write = function(bitBuffer) {
+		let i = 0;
+		for (; i < this.data.length; i++) {
+			let value = Utils.toSJIS(this.data[i]);
+			if (value >= 33088 && value <= 40956) value -= 33088;
+			else if (value >= 57408 && value <= 60351) value -= 49472;
+			else throw new Error("Invalid SJIS character: " + this.data[i] + "\nMake sure your charset is UTF-8");
+			value = (value >>> 8 & 255) * 192 + (value & 255);
+			bitBuffer.put(value, 13);
+		}
+	};
+	module.exports = KanjiData;
+}));
+// node_modules/dijkstrajs/dijkstra.js
+var require_dijkstra = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+	/******************************************************************************
+	* Created 2008-08-19.
+	*
+	* Dijkstra path-finding functions. Adapted from the Dijkstar Python project.
+	*
+	* Copyright (C) 2008
+	*   Wyatt Baldwin <self@wyattbaldwin.com>
+	*   All rights reserved
+	*
+	* Licensed under the MIT license.
+	*
+	*   http://www.opensource.org/licenses/mit-license.php
+	*
+	* THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+	* IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+	* FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+	* AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+	* LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+	* OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+	* THE SOFTWARE.
+	*****************************************************************************/
+	var dijkstra = {
+		single_source_shortest_paths: function(graph, s, d) {
+			var predecessors = {};
+			var costs = {};
+			costs[s] = 0;
+			var open = dijkstra.PriorityQueue.make();
+			open.push(s, 0);
+			var closest, u, v, cost_of_s_to_u, adjacent_nodes, cost_of_e, cost_of_s_to_u_plus_cost_of_e, cost_of_s_to_v, first_visit;
+			while (!open.empty()) {
+				closest = open.pop();
+				u = closest.value;
+				cost_of_s_to_u = closest.cost;
+				adjacent_nodes = graph[u] || {};
+				for (v in adjacent_nodes) if (adjacent_nodes.hasOwnProperty(v)) {
+					cost_of_e = adjacent_nodes[v];
+					cost_of_s_to_u_plus_cost_of_e = cost_of_s_to_u + cost_of_e;
+					cost_of_s_to_v = costs[v];
+					first_visit = typeof costs[v] === "undefined";
+					if (first_visit || cost_of_s_to_v > cost_of_s_to_u_plus_cost_of_e) {
+						costs[v] = cost_of_s_to_u_plus_cost_of_e;
+						open.push(v, cost_of_s_to_u_plus_cost_of_e);
+						predecessors[v] = u;
+					}
+				}
+			}
+			if (typeof d !== "undefined" && typeof costs[d] === "undefined") {
+				var msg = [
+					"Could not find a path from ",
+					s,
+					" to ",
+					d,
+					"."
+				].join("");
+				throw new Error(msg);
+			}
+			return predecessors;
+		},
+		extract_shortest_path_from_predecessor_list: function(predecessors, d) {
+			var nodes = [];
+			var u = d;
+			while (u) {
+				nodes.push(u);
+				predecessors[u];
+				u = predecessors[u];
+			}
+			nodes.reverse();
+			return nodes;
+		},
+		find_path: function(graph, s, d) {
+			var predecessors = dijkstra.single_source_shortest_paths(graph, s, d);
+			return dijkstra.extract_shortest_path_from_predecessor_list(predecessors, d);
+		},
+		/**
+		* A very naive priority queue implementation.
+		*/
+		PriorityQueue: {
+			make: function(opts) {
+				var T = dijkstra.PriorityQueue, t = {}, key;
+				opts = opts || {};
+				for (key in T) if (T.hasOwnProperty(key)) t[key] = T[key];
+				t.queue = [];
+				t.sorter = opts.sorter || T.default_sorter;
+				return t;
+			},
+			default_sorter: function(a, b) {
+				return a.cost - b.cost;
+			},
+			/**
+			* Add a new item to the queue and ensure the highest priority element
+			* is at the front of the queue.
+			*/
+			push: function(value, cost) {
+				var item = {
+					value,
+					cost
+				};
+				this.queue.push(item);
+				this.queue.sort(this.sorter);
+			},
+			/**
+			* Return the highest priority element in the queue.
+			*/
+			pop: function() {
+				return this.queue.shift();
+			},
+			empty: function() {
+				return this.queue.length === 0;
+			}
+		}
+	};
+	if (typeof module !== "undefined") module.exports = dijkstra;
+}));
+// node_modules/qrcode/lib/core/segments.js
+var require_segments = /* @__PURE__ */ __commonJSMin(((exports) => {
+	var Mode = require_mode();
+	var NumericData = require_numeric_data();
+	var AlphanumericData = require_alphanumeric_data();
+	var ByteData = require_byte_data();
+	var KanjiData = require_kanji_data();
+	var Regex = require_regex();
+	var Utils = require_utils$1();
+	var dijkstra = require_dijkstra();
+	/**
+	* Returns UTF8 byte length
+	*
+	* @param  {String} str Input string
+	* @return {Number}     Number of byte
+	*/
+	function getStringByteLength(str) {
+		return unescape(encodeURIComponent(str)).length;
+	}
+	/**
+	* Get a list of segments of the specified mode
+	* from a string
+	*
+	* @param  {Mode}   mode Segment mode
+	* @param  {String} str  String to process
+	* @return {Array}       Array of object with segments data
+	*/
+	function getSegments(regex, mode, str) {
+		const segments = [];
+		let result;
+		while ((result = regex.exec(str)) !== null) segments.push({
+			data: result[0],
+			index: result.index,
+			mode,
+			length: result[0].length
+		});
+		return segments;
+	}
+	/**
+	* Extracts a series of segments with the appropriate
+	* modes from a string
+	*
+	* @param  {String} dataStr Input string
+	* @return {Array}          Array of object with segments data
+	*/
+	function getSegmentsFromString(dataStr) {
+		const numSegs = getSegments(Regex.NUMERIC, Mode.NUMERIC, dataStr);
+		const alphaNumSegs = getSegments(Regex.ALPHANUMERIC, Mode.ALPHANUMERIC, dataStr);
+		let byteSegs;
+		let kanjiSegs;
+		if (Utils.isKanjiModeEnabled()) {
+			byteSegs = getSegments(Regex.BYTE, Mode.BYTE, dataStr);
+			kanjiSegs = getSegments(Regex.KANJI, Mode.KANJI, dataStr);
+		} else {
+			byteSegs = getSegments(Regex.BYTE_KANJI, Mode.BYTE, dataStr);
+			kanjiSegs = [];
+		}
+		return numSegs.concat(alphaNumSegs, byteSegs, kanjiSegs).sort(function(s1, s2) {
+			return s1.index - s2.index;
+		}).map(function(obj) {
+			return {
+				data: obj.data,
+				mode: obj.mode,
+				length: obj.length
+			};
+		});
+	}
+	/**
+	* Returns how many bits are needed to encode a string of
+	* specified length with the specified mode
+	*
+	* @param  {Number} length String length
+	* @param  {Mode} mode     Segment mode
+	* @return {Number}        Bit length
+	*/
+	function getSegmentBitsLength(length, mode) {
+		switch (mode) {
+			case Mode.NUMERIC: return NumericData.getBitsLength(length);
+			case Mode.ALPHANUMERIC: return AlphanumericData.getBitsLength(length);
+			case Mode.KANJI: return KanjiData.getBitsLength(length);
+			case Mode.BYTE: return ByteData.getBitsLength(length);
+		}
+	}
+	/**
+	* Merges adjacent segments which have the same mode
+	*
+	* @param  {Array} segs Array of object with segments data
+	* @return {Array}      Array of object with segments data
+	*/
+	function mergeSegments(segs) {
+		return segs.reduce(function(acc, curr) {
+			const prevSeg = acc.length - 1 >= 0 ? acc[acc.length - 1] : null;
+			if (prevSeg && prevSeg.mode === curr.mode) {
+				acc[acc.length - 1].data += curr.data;
+				return acc;
+			}
+			acc.push(curr);
+			return acc;
+		}, []);
+	}
+	/**
+	* Generates a list of all possible nodes combination which
+	* will be used to build a segments graph.
+	*
+	* Nodes are divided by groups. Each group will contain a list of all the modes
+	* in which is possible to encode the given text.
+	*
+	* For example the text '12345' can be encoded as Numeric, Alphanumeric or Byte.
+	* The group for '12345' will contain then 3 objects, one for each
+	* possible encoding mode.
+	*
+	* Each node represents a possible segment.
+	*
+	* @param  {Array} segs Array of object with segments data
+	* @return {Array}      Array of object with segments data
+	*/
+	function buildNodes(segs) {
+		const nodes = [];
+		for (let i = 0; i < segs.length; i++) {
+			const seg = segs[i];
+			switch (seg.mode) {
+				case Mode.NUMERIC:
+					nodes.push([
+						seg,
+						{
+							data: seg.data,
+							mode: Mode.ALPHANUMERIC,
+							length: seg.length
+						},
+						{
+							data: seg.data,
+							mode: Mode.BYTE,
+							length: seg.length
+						}
+					]);
+					break;
+				case Mode.ALPHANUMERIC:
+					nodes.push([seg, {
+						data: seg.data,
+						mode: Mode.BYTE,
+						length: seg.length
+					}]);
+					break;
+				case Mode.KANJI:
+					nodes.push([seg, {
+						data: seg.data,
+						mode: Mode.BYTE,
+						length: getStringByteLength(seg.data)
+					}]);
+					break;
+				case Mode.BYTE: nodes.push([{
+					data: seg.data,
+					mode: Mode.BYTE,
+					length: getStringByteLength(seg.data)
+				}]);
+			}
+		}
+		return nodes;
+	}
+	/**
+	* Builds a graph from a list of nodes.
+	* All segments in each node group will be connected with all the segments of
+	* the next group and so on.
+	*
+	* At each connection will be assigned a weight depending on the
+	* segment's byte length.
+	*
+	* @param  {Array} nodes    Array of object with segments data
+	* @param  {Number} version QR Code version
+	* @return {Object}         Graph of all possible segments
+	*/
+	function buildGraph(nodes, version) {
+		const table = {};
+		const graph = { start: {} };
+		let prevNodeIds = ["start"];
+		for (let i = 0; i < nodes.length; i++) {
+			const nodeGroup = nodes[i];
+			const currentNodeIds = [];
+			for (let j = 0; j < nodeGroup.length; j++) {
+				const node = nodeGroup[j];
+				const key = "" + i + j;
+				currentNodeIds.push(key);
+				table[key] = {
+					node,
+					lastCount: 0
+				};
+				graph[key] = {};
+				for (let n = 0; n < prevNodeIds.length; n++) {
+					const prevNodeId = prevNodeIds[n];
+					if (table[prevNodeId] && table[prevNodeId].node.mode === node.mode) {
+						graph[prevNodeId][key] = getSegmentBitsLength(table[prevNodeId].lastCount + node.length, node.mode) - getSegmentBitsLength(table[prevNodeId].lastCount, node.mode);
+						table[prevNodeId].lastCount += node.length;
+					} else {
+						if (table[prevNodeId]) table[prevNodeId].lastCount = node.length;
+						graph[prevNodeId][key] = getSegmentBitsLength(node.length, node.mode) + 4 + Mode.getCharCountIndicator(node.mode, version);
+					}
+				}
+			}
+			prevNodeIds = currentNodeIds;
+		}
+		for (let n = 0; n < prevNodeIds.length; n++) graph[prevNodeIds[n]].end = 0;
+		return {
+			map: graph,
+			table
+		};
+	}
+	/**
+	* Builds a segment from a specified data and mode.
+	* If a mode is not specified, the more suitable will be used.
+	*
+	* @param  {String} data             Input data
+	* @param  {Mode | String} modesHint Data mode
+	* @return {Segment}                 Segment
+	*/
+	function buildSingleSegment(data, modesHint) {
+		let mode;
+		const bestMode = Mode.getBestModeForData(data);
+		mode = Mode.from(modesHint, bestMode);
+		if (mode !== Mode.BYTE && mode.bit < bestMode.bit) throw new Error("\"" + data + "\" cannot be encoded with mode " + Mode.toString(mode) + ".\n Suggested mode is: " + Mode.toString(bestMode));
+		if (mode === Mode.KANJI && !Utils.isKanjiModeEnabled()) mode = Mode.BYTE;
+		switch (mode) {
+			case Mode.NUMERIC: return new NumericData(data);
+			case Mode.ALPHANUMERIC: return new AlphanumericData(data);
+			case Mode.KANJI: return new KanjiData(data);
+			case Mode.BYTE: return new ByteData(data);
+		}
+	}
+	/**
+	* Builds a list of segments from an array.
+	* Array can contain Strings or Objects with segment's info.
+	*
+	* For each item which is a string, will be generated a segment with the given
+	* string and the more appropriate encoding mode.
+	*
+	* For each item which is an object, will be generated a segment with the given
+	* data and mode.
+	* Objects must contain at least the property "data".
+	* If property "mode" is not present, the more suitable mode will be used.
+	*
+	* @param  {Array} array Array of objects with segments data
+	* @return {Array}       Array of Segments
+	*/
+	exports.fromArray = function fromArray(array) {
+		return array.reduce(function(acc, seg) {
+			if (typeof seg === "string") acc.push(buildSingleSegment(seg, null));
+			else if (seg.data) acc.push(buildSingleSegment(seg.data, seg.mode));
+			return acc;
+		}, []);
+	};
+	/**
+	* Builds an optimized sequence of segments from a string,
+	* which will produce the shortest possible bitstream.
+	*
+	* @param  {String} data    Input string
+	* @param  {Number} version QR Code version
+	* @return {Array}          Array of segments
+	*/
+	exports.fromString = function fromString(data, version) {
+		const graph = buildGraph(buildNodes(getSegmentsFromString(data, Utils.isKanjiModeEnabled())), version);
+		const path = dijkstra.find_path(graph.map, "start", "end");
+		const optimizedSegs = [];
+		for (let i = 1; i < path.length - 1; i++) optimizedSegs.push(graph.table[path[i]].node);
+		return exports.fromArray(mergeSegments(optimizedSegs));
+	};
+	/**
+	* Splits a string in various segments with the modes which
+	* best represent their content.
+	* The produced segments are far from being optimized.
+	* The output of this function is only used to estimate a QR Code version
+	* which may contain the data.
+	*
+	* @param  {string} data Input string
+	* @return {Array}       Array of segments
+	*/
+	exports.rawSplit = function rawSplit(data) {
+		return exports.fromArray(getSegmentsFromString(data, Utils.isKanjiModeEnabled()));
+	};
+}));
+// node_modules/qrcode/lib/core/qrcode.js
+var require_qrcode = /* @__PURE__ */ __commonJSMin(((exports) => {
+	var Utils = require_utils$1();
+	var ECLevel = require_error_correction_level();
+	var BitBuffer = require_bit_buffer();
+	var BitMatrix = require_bit_matrix();
+	var AlignmentPattern = require_alignment_pattern();
+	var FinderPattern = require_finder_pattern();
+	var MaskPattern = require_mask_pattern();
+	var ECCode = require_error_correction_code();
+	var ReedSolomonEncoder = require_reed_solomon_encoder();
+	var Version = require_version();
+	var FormatInfo = require_format_info();
+	var Mode = require_mode();
+	var Segments = require_segments();
+	/**
+	* QRCode for JavaScript
+	*
+	* modified by Ryan Day for nodejs support
+	* Copyright (c) 2011 Ryan Day
+	*
+	* Licensed under the MIT license:
+	*   http://www.opensource.org/licenses/mit-license.php
+	*
+	//---------------------------------------------------------------------
+	// QRCode for JavaScript
+	//
+	// Copyright (c) 2009 Kazuhiko Arase
+	//
+	// URL: http://www.d-project.com/
+	//
+	// Licensed under the MIT license:
+	//   http://www.opensource.org/licenses/mit-license.php
+	//
+	// The word "QR Code" is registered trademark of
+	// DENSO WAVE INCORPORATED
+	//   http://www.denso-wave.com/qrcode/faqpatent-e.html
+	//
+	//---------------------------------------------------------------------
+	*/
+	/**
+	* Add finder patterns bits to matrix
+	*
+	* @param  {BitMatrix} matrix  Modules matrix
+	* @param  {Number}    version QR Code version
+	*/
+	function setupFinderPattern(matrix, version) {
+		const size = matrix.size;
+		const pos = FinderPattern.getPositions(version);
+		for (let i = 0; i < pos.length; i++) {
+			const row = pos[i][0];
+			const col = pos[i][1];
+			for (let r = -1; r <= 7; r++) {
+				if (row + r <= -1 || size <= row + r) continue;
+				for (let c = -1; c <= 7; c++) {
+					if (col + c <= -1 || size <= col + c) continue;
+					if (r >= 0 && r <= 6 && (c === 0 || c === 6) || c >= 0 && c <= 6 && (r === 0 || r === 6) || r >= 2 && r <= 4 && c >= 2 && c <= 4) matrix.set(row + r, col + c, true, true);
+					else matrix.set(row + r, col + c, false, true);
+				}
+			}
+		}
+	}
+	/**
+	* Add timing pattern bits to matrix
+	*
+	* Note: this function must be called before {@link setupAlignmentPattern}
+	*
+	* @param  {BitMatrix} matrix Modules matrix
+	*/
+	function setupTimingPattern(matrix) {
+		const size = matrix.size;
+		for (let r = 8; r < size - 8; r++) {
+			const value = r % 2 === 0;
+			matrix.set(r, 6, value, true);
+			matrix.set(6, r, value, true);
+		}
+	}
+	/**
+	* Add alignment patterns bits to matrix
+	*
+	* Note: this function must be called after {@link setupTimingPattern}
+	*
+	* @param  {BitMatrix} matrix  Modules matrix
+	* @param  {Number}    version QR Code version
+	*/
+	function setupAlignmentPattern(matrix, version) {
+		const pos = AlignmentPattern.getPositions(version);
+		for (let i = 0; i < pos.length; i++) {
+			const row = pos[i][0];
+			const col = pos[i][1];
+			for (let r = -2; r <= 2; r++) for (let c = -2; c <= 2; c++) if (r === -2 || r === 2 || c === -2 || c === 2 || r === 0 && c === 0) matrix.set(row + r, col + c, true, true);
+			else matrix.set(row + r, col + c, false, true);
+		}
+	}
+	/**
+	* Add version info bits to matrix
+	*
+	* @param  {BitMatrix} matrix  Modules matrix
+	* @param  {Number}    version QR Code version
+	*/
+	function setupVersionInfo(matrix, version) {
+		const size = matrix.size;
+		const bits = Version.getEncodedBits(version);
+		let row, col, mod;
+		for (let i = 0; i < 18; i++) {
+			row = Math.floor(i / 3);
+			col = i % 3 + size - 8 - 3;
+			mod = (bits >> i & 1) === 1;
+			matrix.set(row, col, mod, true);
+			matrix.set(col, row, mod, true);
+		}
+	}
+	/**
+	* Add format info bits to matrix
+	*
+	* @param  {BitMatrix} matrix               Modules matrix
+	* @param  {ErrorCorrectionLevel}    errorCorrectionLevel Error correction level
+	* @param  {Number}    maskPattern          Mask pattern reference value
+	*/
+	function setupFormatInfo(matrix, errorCorrectionLevel, maskPattern) {
+		const size = matrix.size;
+		const bits = FormatInfo.getEncodedBits(errorCorrectionLevel, maskPattern);
+		let i, mod;
+		for (i = 0; i < 15; i++) {
+			mod = (bits >> i & 1) === 1;
+			if (i < 6) matrix.set(i, 8, mod, true);
+			else if (i < 8) matrix.set(i + 1, 8, mod, true);
+			else matrix.set(size - 15 + i, 8, mod, true);
+			if (i < 8) matrix.set(8, size - i - 1, mod, true);
+			else if (i < 9) matrix.set(8, 15 - i - 1 + 1, mod, true);
+			else matrix.set(8, 15 - i - 1, mod, true);
+		}
+		matrix.set(size - 8, 8, 1, true);
+	}
+	/**
+	* Add encoded data bits to matrix
+	*
+	* @param  {BitMatrix}  matrix Modules matrix
+	* @param  {Uint8Array} data   Data codewords
+	*/
+	function setupData(matrix, data) {
+		const size = matrix.size;
+		let inc = -1;
+		let row = size - 1;
+		let bitIndex = 7;
+		let byteIndex = 0;
+		for (let col = size - 1; col > 0; col -= 2) {
+			if (col === 6) col--;
+			while (true) {
+				for (let c = 0; c < 2; c++) if (!matrix.isReserved(row, col - c)) {
+					let dark = false;
+					if (byteIndex < data.length) dark = (data[byteIndex] >>> bitIndex & 1) === 1;
+					matrix.set(row, col - c, dark);
+					bitIndex--;
+					if (bitIndex === -1) {
+						byteIndex++;
+						bitIndex = 7;
+					}
+				}
+				row += inc;
+				if (row < 0 || size <= row) {
+					row -= inc;
+					inc = -inc;
+					break;
+				}
+			}
+		}
+	}
+	/**
+	* Create encoded codewords from data input
+	*
+	* @param  {Number}   version              QR Code version
+	* @param  {ErrorCorrectionLevel}   errorCorrectionLevel Error correction level
+	* @param  {ByteData} data                 Data input
+	* @return {Uint8Array}                    Buffer containing encoded codewords
+	*/
+	function createData(version, errorCorrectionLevel, segments) {
+		const buffer = new BitBuffer();
+		segments.forEach(function(data) {
+			buffer.put(data.mode.bit, 4);
+			buffer.put(data.getLength(), Mode.getCharCountIndicator(data.mode, version));
+			data.write(buffer);
+		});
+		const dataTotalCodewordsBits = (Utils.getSymbolTotalCodewords(version) - ECCode.getTotalCodewordsCount(version, errorCorrectionLevel)) * 8;
+		if (buffer.getLengthInBits() + 4 <= dataTotalCodewordsBits) buffer.put(0, 4);
+		while (buffer.getLengthInBits() % 8 !== 0) buffer.putBit(0);
+		const remainingByte = (dataTotalCodewordsBits - buffer.getLengthInBits()) / 8;
+		for (let i = 0; i < remainingByte; i++) buffer.put(i % 2 ? 17 : 236, 8);
+		return createCodewords(buffer, version, errorCorrectionLevel);
+	}
+	/**
+	* Encode input data with Reed-Solomon and return codewords with
+	* relative error correction bits
+	*
+	* @param  {BitBuffer} bitBuffer            Data to encode
+	* @param  {Number}    version              QR Code version
+	* @param  {ErrorCorrectionLevel} errorCorrectionLevel Error correction level
+	* @return {Uint8Array}                     Buffer containing encoded codewords
+	*/
+	function createCodewords(bitBuffer, version, errorCorrectionLevel) {
+		const totalCodewords = Utils.getSymbolTotalCodewords(version);
+		const dataTotalCodewords = totalCodewords - ECCode.getTotalCodewordsCount(version, errorCorrectionLevel);
+		const ecTotalBlocks = ECCode.getBlocksCount(version, errorCorrectionLevel);
+		const blocksInGroup1 = ecTotalBlocks - totalCodewords % ecTotalBlocks;
+		const totalCodewordsInGroup1 = Math.floor(totalCodewords / ecTotalBlocks);
+		const dataCodewordsInGroup1 = Math.floor(dataTotalCodewords / ecTotalBlocks);
+		const dataCodewordsInGroup2 = dataCodewordsInGroup1 + 1;
+		const ecCount = totalCodewordsInGroup1 - dataCodewordsInGroup1;
+		const rs = new ReedSolomonEncoder(ecCount);
+		let offset = 0;
+		const dcData = new Array(ecTotalBlocks);
+		const ecData = new Array(ecTotalBlocks);
+		let maxDataSize = 0;
+		const buffer = new Uint8Array(bitBuffer.buffer);
+		for (let b = 0; b < ecTotalBlocks; b++) {
+			const dataSize = b < blocksInGroup1 ? dataCodewordsInGroup1 : dataCodewordsInGroup2;
+			dcData[b] = buffer.slice(offset, offset + dataSize);
+			ecData[b] = rs.encode(dcData[b]);
+			offset += dataSize;
+			maxDataSize = Math.max(maxDataSize, dataSize);
+		}
+		const data = new Uint8Array(totalCodewords);
+		let index = 0;
+		let i, r;
+		for (i = 0; i < maxDataSize; i++) for (r = 0; r < ecTotalBlocks; r++) if (i < dcData[r].length) data[index++] = dcData[r][i];
+		for (i = 0; i < ecCount; i++) for (r = 0; r < ecTotalBlocks; r++) data[index++] = ecData[r][i];
+		return data;
+	}
+	/**
+	* Build QR Code symbol
+	*
+	* @param  {String} data                 Input string
+	* @param  {Number} version              QR Code version
+	* @param  {ErrorCorretionLevel} errorCorrectionLevel Error level
+	* @param  {MaskPattern} maskPattern     Mask pattern
+	* @return {Object}                      Object containing symbol data
+	*/
+	function createSymbol(data, version, errorCorrectionLevel, maskPattern) {
+		let segments;
+		if (Array.isArray(data)) segments = Segments.fromArray(data);
+		else if (typeof data === "string") {
+			let estimatedVersion = version;
+			if (!estimatedVersion) {
+				const rawSegments = Segments.rawSplit(data);
+				estimatedVersion = Version.getBestVersionForData(rawSegments, errorCorrectionLevel);
+			}
+			segments = Segments.fromString(data, estimatedVersion || 40);
+		} else throw new Error("Invalid data");
+		const bestVersion = Version.getBestVersionForData(segments, errorCorrectionLevel);
+		if (!bestVersion) throw new Error("The amount of data is too big to be stored in a QR Code");
+		if (!version) version = bestVersion;
+		else if (version < bestVersion) throw new Error("\nThe chosen QR Code version cannot contain this amount of data.\nMinimum version required to store current data is: " + bestVersion + ".\n");
+		const dataBits = createData(version, errorCorrectionLevel, segments);
+		const modules = new BitMatrix(Utils.getSymbolSize(version));
+		setupFinderPattern(modules, version);
+		setupTimingPattern(modules);
+		setupAlignmentPattern(modules, version);
+		setupFormatInfo(modules, errorCorrectionLevel, 0);
+		if (version >= 7) setupVersionInfo(modules, version);
+		setupData(modules, dataBits);
+		if (isNaN(maskPattern)) maskPattern = MaskPattern.getBestMask(modules, setupFormatInfo.bind(null, modules, errorCorrectionLevel));
+		MaskPattern.applyMask(maskPattern, modules);
+		setupFormatInfo(modules, errorCorrectionLevel, maskPattern);
+		return {
+			modules,
+			version,
+			errorCorrectionLevel,
+			maskPattern,
+			segments
+		};
+	}
+	/**
+	* QR Code
+	*
+	* @param {String | Array} data                 Input data
+	* @param {Object} options                      Optional configurations
+	* @param {Number} options.version              QR Code version
+	* @param {String} options.errorCorrectionLevel Error correction level
+	* @param {Function} options.toSJISFunc         Helper func to convert utf8 to sjis
+	*/
+	exports.create = function create(data, options) {
+		if (typeof data === "undefined" || data === "") throw new Error("No input text");
+		let errorCorrectionLevel = ECLevel.M;
+		let version;
+		let mask;
+		if (typeof options !== "undefined") {
+			errorCorrectionLevel = ECLevel.from(options.errorCorrectionLevel, ECLevel.M);
+			version = Version.from(options.version);
+			mask = MaskPattern.from(options.maskPattern);
+			if (options.toSJISFunc) Utils.setToSJISFunction(options.toSJISFunc);
+		}
+		return createSymbol(data, version, errorCorrectionLevel, mask);
+	};
+}));
+// node_modules/qrcode/lib/renderer/utils.js
+var require_utils = /* @__PURE__ */ __commonJSMin(((exports) => {
+	function hex2rgba(hex) {
+		if (typeof hex === "number") hex = hex.toString();
+		if (typeof hex !== "string") throw new Error("Color should be defined as hex string");
+		let hexCode = hex.slice().replace("#", "").split("");
+		if (hexCode.length < 3 || hexCode.length === 5 || hexCode.length > 8) throw new Error("Invalid hex color: " + hex);
+		if (hexCode.length === 3 || hexCode.length === 4) hexCode = Array.prototype.concat.apply([], hexCode.map(function(c) {
+			return [c, c];
+		}));
+		if (hexCode.length === 6) hexCode.push("F", "F");
+		const hexValue = parseInt(hexCode.join(""), 16);
+		return {
+			r: hexValue >> 24 & 255,
+			g: hexValue >> 16 & 255,
+			b: hexValue >> 8 & 255,
+			a: hexValue & 255,
+			hex: "#" + hexCode.slice(0, 6).join("")
+		};
+	}
+	exports.getOptions = function getOptions(options) {
+		if (!options) options = {};
+		if (!options.color) options.color = {};
+		const margin = typeof options.margin === "undefined" || options.margin === null || options.margin < 0 ? 4 : options.margin;
+		const width = options.width && options.width >= 21 ? options.width : void 0;
+		const scale = options.scale || 4;
+		return {
+			width,
+			scale: width ? 4 : scale,
+			margin,
+			color: {
+				dark: hex2rgba(options.color.dark || "#000000ff"),
+				light: hex2rgba(options.color.light || "#ffffffff")
+			},
+			type: options.type,
+			rendererOpts: options.rendererOpts || {}
+		};
+	};
+	exports.getScale = function getScale(qrSize, opts) {
+		return opts.width && opts.width >= qrSize + opts.margin * 2 ? opts.width / (qrSize + opts.margin * 2) : opts.scale;
+	};
+	exports.getImageWidth = function getImageWidth(qrSize, opts) {
+		const scale = exports.getScale(qrSize, opts);
+		return Math.floor((qrSize + opts.margin * 2) * scale);
+	};
+	exports.qrToImageData = function qrToImageData(imgData, qr, opts) {
+		const size = qr.modules.size;
+		const data = qr.modules.data;
+		const scale = exports.getScale(size, opts);
+		const symbolSize = Math.floor((size + opts.margin * 2) * scale);
+		const scaledMargin = opts.margin * scale;
+		const palette = [opts.color.light, opts.color.dark];
+		for (let i = 0; i < symbolSize; i++) for (let j = 0; j < symbolSize; j++) {
+			let posDst = (i * symbolSize + j) * 4;
+			let pxColor = opts.color.light;
+			if (i >= scaledMargin && j >= scaledMargin && i < symbolSize - scaledMargin && j < symbolSize - scaledMargin) {
+				const iSrc = Math.floor((i - scaledMargin) / scale);
+				const jSrc = Math.floor((j - scaledMargin) / scale);
+				pxColor = palette[data[iSrc * size + jSrc] ? 1 : 0];
+			}
+			imgData[posDst++] = pxColor.r;
+			imgData[posDst++] = pxColor.g;
+			imgData[posDst++] = pxColor.b;
+			imgData[posDst] = pxColor.a;
+		}
+	};
+}));
+// node_modules/qrcode/lib/renderer/canvas.js
+var require_canvas = /* @__PURE__ */ __commonJSMin(((exports) => {
+	var Utils = require_utils();
+	function clearCanvas(ctx, canvas, size) {
+		ctx.clearRect(0, 0, canvas.width, canvas.height);
+		if (!canvas.style) canvas.style = {};
+		canvas.height = size;
+		canvas.width = size;
+		canvas.style.height = size + "px";
+		canvas.style.width = size + "px";
+	}
+	function getCanvasElement() {
+		try {
+			return document.createElement("canvas");
+		} catch (e) {
+			throw new Error("You need to specify a canvas element");
+		}
+	}
+	exports.render = function render(qrData, canvas, options) {
+		let opts = options;
+		let canvasEl = canvas;
+		if (typeof opts === "undefined" && (!canvas || !canvas.getContext)) {
+			opts = canvas;
+			canvas = void 0;
+		}
+		if (!canvas) canvasEl = getCanvasElement();
+		opts = Utils.getOptions(opts);
+		const size = Utils.getImageWidth(qrData.modules.size, opts);
+		const ctx = canvasEl.getContext("2d");
+		const image = ctx.createImageData(size, size);
+		Utils.qrToImageData(image.data, qrData, opts);
+		clearCanvas(ctx, canvasEl, size);
+		ctx.putImageData(image, 0, 0);
+		return canvasEl;
+	};
+	exports.renderToDataURL = function renderToDataURL(qrData, canvas, options) {
+		let opts = options;
+		if (typeof opts === "undefined" && (!canvas || !canvas.getContext)) {
+			opts = canvas;
+			canvas = void 0;
+		}
+		if (!opts) opts = {};
+		const canvasEl = exports.render(qrData, canvas, opts);
+		const type = opts.type || "image/png";
+		const rendererOpts = opts.rendererOpts || {};
+		return canvasEl.toDataURL(type, rendererOpts.quality);
+	};
+}));
+// node_modules/qrcode/lib/renderer/svg-tag.js
+var require_svg_tag = /* @__PURE__ */ __commonJSMin(((exports) => {
+	var Utils = require_utils();
+	function getColorAttrib(color, attrib) {
+		const alpha = color.a / 255;
+		const str = attrib + "=\"" + color.hex + "\"";
+		return alpha < 1 ? str + " " + attrib + "-opacity=\"" + alpha.toFixed(2).slice(1) + "\"" : str;
+	}
+	function svgCmd(cmd, x, y) {
+		let str = cmd + x;
+		if (typeof y !== "undefined") str += " " + y;
+		return str;
+	}
+	function qrToPath(data, size, margin) {
+		let path = "";
+		let moveBy = 0;
+		let newRow = false;
+		let lineLength = 0;
+		for (let i = 0; i < data.length; i++) {
+			const col = Math.floor(i % size);
+			const row = Math.floor(i / size);
+			if (!col && !newRow) newRow = true;
+			if (data[i]) {
+				lineLength++;
+				if (!(i > 0 && col > 0 && data[i - 1])) {
+					path += newRow ? svgCmd("M", col + margin, .5 + row + margin) : svgCmd("m", moveBy, 0);
+					moveBy = 0;
+					newRow = false;
+				}
+				if (!(col + 1 < size && data[i + 1])) {
+					path += svgCmd("h", lineLength);
+					lineLength = 0;
+				}
+			} else moveBy++;
+		}
+		return path;
+	}
+	exports.render = function render(qrData, options, cb) {
+		const opts = Utils.getOptions(options);
+		const size = qrData.modules.size;
+		const data = qrData.modules.data;
+		const qrcodesize = size + opts.margin * 2;
+		const bg = !opts.color.light.a ? "" : "<path " + getColorAttrib(opts.color.light, "fill") + " d=\"M0 0h" + qrcodesize + "v" + qrcodesize + "H0z\"/>";
+		const path = "<path " + getColorAttrib(opts.color.dark, "stroke") + " d=\"" + qrToPath(data, size, opts.margin) + "\"/>";
+		const viewBox = "viewBox=\"0 0 " + qrcodesize + " " + qrcodesize + "\"";
+		const svgTag = "<svg xmlns=\"http://www.w3.org/2000/svg\" " + (!opts.width ? "" : "width=\"" + opts.width + "\" height=\"" + opts.width + "\" ") + viewBox + " shape-rendering=\"crispEdges\">" + bg + path + "</svg>\n";
+		if (typeof cb === "function") cb(null, svgTag);
+		return svgTag;
+	};
+}));
+// src/components/QrShareModal.tsx
+var import_browser = /* @__PURE__ */ __toESM((/* @__PURE__ */ __commonJSMin(((exports) => {
+	var canPromise = require_can_promise();
+	var QRCode = require_qrcode();
+	var CanvasRenderer = require_canvas();
+	var SvgRenderer = require_svg_tag();
+	function renderCanvas(renderFunc, canvas, text, opts, cb) {
+		const args = [].slice.call(arguments, 1);
+		const argsNum = args.length;
+		const isLastArgCb = typeof args[argsNum - 1] === "function";
+		if (!isLastArgCb && !canPromise()) throw new Error("Callback required as last argument");
+		if (isLastArgCb) {
+			if (argsNum < 2) throw new Error("Too few arguments provided");
+			if (argsNum === 2) {
+				cb = text;
+				text = canvas;
+				canvas = opts = void 0;
+			} else if (argsNum === 3) {
+				if (canvas.getContext && typeof cb === "undefined") {
+					cb = opts;
+					opts = void 0;
+				} else {
+					cb = opts;
+					opts = text;
+					text = canvas;
+					canvas = void 0;
+				}
+			}
+		} else {
+			if (argsNum < 1) throw new Error("Too few arguments provided");
+			if (argsNum === 1) {
+				text = canvas;
+				canvas = opts = void 0;
+			} else if (argsNum === 2 && !canvas.getContext) {
+				opts = text;
+				text = canvas;
+				canvas = void 0;
+			}
+			return new Promise(function(resolve, reject) {
+				try {
+					resolve(renderFunc(QRCode.create(text, opts), canvas, opts));
+				} catch (e) {
+					reject(e);
+				}
+			});
+		}
+		try {
+			const data = QRCode.create(text, opts);
+			cb(null, renderFunc(data, canvas, opts));
+		} catch (e) {
+			cb(e);
+		}
+	}
+	exports.create = QRCode.create;
+	exports.toCanvas = renderCanvas.bind(null, CanvasRenderer.render);
+	exports.toDataURL = renderCanvas.bind(null, CanvasRenderer.renderToDataURL);
+	exports.toString = renderCanvas.bind(null, function(data, _, opts) {
+		return SvgRenderer.render(data, opts);
+	});
+})))(), 1);
+var QrShareModal = ({ open, title, shareUrl, subtitle, onClose }) => {
+	const [qrDataUrl, setQrDataUrl] = import_react.useState(null);
+	const [copied, setCopied] = import_react.useState(false);
+	import_react.useEffect(() => {
+		if (!open || !shareUrl) return;
+		let active = true;
+		import_browser.toDataURL(shareUrl, {
+			width: 240,
+			margin: 2,
+			color: {
+				dark: "#0f172a",
+				light: "#ffffff"
+			}
+		}).then((url) => {
+			if (active) setQrDataUrl(url);
+		}).catch(() => {
+			if (active) setQrDataUrl(null);
+		});
+		return () => {
+			active = false;
+		};
+	}, [open, shareUrl]);
+	if (!open) return null;
+	const handleCopy = async () => {
+		try {
+			await navigator.clipboard.writeText(shareUrl);
+			setCopied(true);
+			window.setTimeout(() => setCopied(false), 2e3);
+		} catch {}
+	};
+	const handleNativeShare = async () => {
+		if (typeof navigator.share !== "function") {
+			handleCopy();
+			return;
+		}
+		try {
+			await navigator.share({
+				title: `PassengerLens — ${title}`,
+				text: subtitle,
+				url: shareUrl
+			});
+		} catch {}
+	};
+	return /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+		className: "fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4",
+		role: "dialog",
+		"aria-modal": "true",
+		"aria-label": "Share hub or route link",
+		onClick: onClose,
+		children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+			className: "w-full max-w-md rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-2xl overflow-hidden",
+			onClick: (e) => e.stopPropagation(),
+			children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "flex items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 px-5 py-4",
+				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "flex items-center gap-2 min-w-0",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx(QrCode, { className: "w-5 h-5 text-pink-600 dark:text-pink-400 shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsx("h2", {
+						className: "text-base font-bold text-slate-900 dark:text-slate-100 truncate",
+						children: "Share Live Snapshot"
+					})]
+				}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+					type: "button",
+					onClick: onClose,
+					"aria-label": "Close share dialog",
+					className: "p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800",
+					children: /* @__PURE__ */ import_jsx_runtime.jsx(X$1, { className: "w-4 h-4" })
+				})]
+			}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "p-5 space-y-4 text-center",
+				children: [
+					/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+						className: "text-sm font-bold text-slate-900 dark:text-slate-100",
+						children: title
+					}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+						className: "text-xs text-slate-500 dark:text-slate-400 mt-0.5",
+						children: subtitle
+					})] }),
+					/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+						className: "mx-auto w-fit rounded-xl border border-slate-200 bg-white p-2 shadow-sm",
+						children: qrDataUrl ? /* @__PURE__ */ import_jsx_runtime.jsx("img", {
+							src: qrDataUrl,
+							alt: `QR code for ${title}`,
+							className: "w-48 h-48 block"
+						}) : /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+							className: "w-48 h-48 flex items-center justify-center text-xs text-slate-400",
+							children: "Generating QR…"
+						})
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "flex items-center gap-2",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx("input", {
+							type: "text",
+							readOnly: true,
+							value: shareUrl,
+							"aria-label": "Shareable URL",
+							className: "flex-1 min-w-0 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-[11px] font-mono text-slate-700 dark:text-slate-300"
+						}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+							type: "button",
+							onClick: handleCopy,
+							className: "px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:border-pink-400 text-xs font-semibold text-slate-700 dark:text-slate-200 inline-flex items-center gap-1 shrink-0",
+							children: [copied ? /* @__PURE__ */ import_jsx_runtime.jsx(Check, { className: "w-3.5 h-3.5 text-emerald-500" }) : /* @__PURE__ */ import_jsx_runtime.jsx(Copy, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: copied ? "Copied" : "Copy" })]
+						})]
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+						type: "button",
+						onClick: handleNativeShare,
+						className: "w-full py-2.5 rounded-xl bg-pink-600 hover:bg-pink-700 text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx(Share2, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Share Link" })]
+					})
+				]
+			})]
+		})
+	});
+};
+// src/components/CarbonImpactPanel.tsx
+var CarbonImpactPanel = ({ profile, onProfileUpdated }) => {
+	const impact = import_react.useMemo(() => computeImpactSummary(profile), [profile]);
+	const handleLogTrip = () => {
+		onProfileUpdated(incrementLoggedCommutes(1));
+	};
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+		className: "space-y-4",
+		children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+			className: "flex flex-wrap items-center justify-between gap-2",
+			children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("h4", {
+				className: "text-sm font-bold text-slate-900 dark:text-slate-100 flex items-center gap-1.5",
+				children: [/* @__PURE__ */ import_jsx_runtime.jsx(Leaf, { className: "w-4 h-4 text-emerald-600 dark:text-emerald-400" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Carbon, Money & Time Saved" })]
+			}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+				className: "text-xs text-slate-500 dark:text-slate-400",
+				children: "Estimated from logged trips, saved routes, and quiet check-ins vs. solo driving"
+			})] }), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+				type: "button",
+				onClick: handleLogTrip,
+				className: "px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold inline-flex items-center gap-1.5 shrink-0",
+				children: [/* @__PURE__ */ import_jsx_runtime.jsx(Plus, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Log Transit Trip" })]
+			})]
+		}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+			className: "grid grid-cols-2 lg:grid-cols-4 gap-3",
+			children: [
+				/* @__PURE__ */ import_jsx_runtime.jsxs("article", {
+					className: "rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/60 p-3.5",
+					children: [
+						/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+							className: "text-[11px] text-slate-500 dark:text-slate-400 font-medium",
+							children: "CO₂ Saved"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+							className: "text-xl font-extrabold font-mono tabular-nums text-emerald-600 dark:text-emerald-400 mt-1",
+							children: [impact.co2SavedKg, " kg"]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+							className: "text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 font-mono tabular-nums",
+							children: [
+								"~",
+								impact.treesEquivalent,
+								" trees/yr eq."
+							]
+						})
+					]
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsxs("article", {
+					className: "rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/60 p-3.5",
+					children: [
+						/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+							className: "text-[11px] text-slate-500 dark:text-slate-400 font-medium",
+							children: "Est. Money Saved"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+							className: "text-xl font-extrabold font-mono tabular-nums text-slate-900 dark:text-white mt-1 inline-flex items-center gap-0.5",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(IndianRupee, { className: "w-4 h-4 text-slate-400" }), impact.moneySavedInr]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+							className: "text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 font-mono tabular-nums",
+							children: [impact.estimatedKm, " km by transit"]
+						})
+					]
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsxs("article", {
+					className: "rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/60 p-3.5",
+					children: [
+						/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+							className: "text-[11px] text-slate-500 dark:text-slate-400 font-medium",
+							children: "Peak Time Avoided"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+							className: "text-xl font-extrabold font-mono tabular-nums text-pink-600 dark:text-pink-400 mt-1 inline-flex items-center gap-1",
+							children: [
+								/* @__PURE__ */ import_jsx_runtime.jsx(Clock, { className: "w-4 h-4" }),
+								impact.peakMinutesAvoided,
+								"m"
+							]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+							className: "text-[11px] text-slate-500 dark:text-slate-400 mt-0.5",
+							children: "Less queue & platform rush"
+						})
+					]
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsxs("article", {
+					className: "rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/60 p-3.5",
+					children: [
+						/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+							className: "text-[11px] text-slate-500 dark:text-slate-400 font-medium",
+							children: "Tracked Trips"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+							className: "text-xl font-extrabold font-mono tabular-nums text-slate-900 dark:text-white mt-1",
+							children: impact.totalTrips
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+							className: "text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 font-mono tabular-nums",
+							children: [
+								profile.commuteTripsLogged,
+								" manual · ",
+								profile.checkInHistory.length,
+								" check-ins"
+							]
+						})
+					]
+				})
+			]
+		})]
+	});
+};
+// src/components/DisruptionBanner.tsx
+var DisruptionBanner = ({ events, extraDelayMin, cityName, onInspectEvents, onDismiss }) => {
+	if (events.length === 0 && extraDelayMin <= 0) return null;
+	const lead = events[0];
+	const highSeverity = events.some((e) => e.severity === "high") || extraDelayMin >= 10;
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+		role: "status",
+		"aria-live": "polite",
+		className: `rounded-2xl border px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 text-xs ${highSeverity ? "border-rose-200 dark:border-rose-500/30 bg-rose-50 dark:bg-rose-500/10 text-rose-800 dark:text-rose-200" : "border-amber-200 dark:border-amber-500/30 bg-amber-50 dark:bg-amber-500/10 text-amber-800 dark:text-amber-200"}`,
+		children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+			className: "flex items-start sm:items-center gap-2 min-w-0 flex-1",
+			children: [/* @__PURE__ */ import_jsx_runtime.jsx(TriangleAlert, { className: "w-4 h-4 shrink-0 mt-0.5 sm:mt-0" }), /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+				className: "min-w-0 truncate sm:whitespace-normal",
+				children: [
+					/* @__PURE__ */ import_jsx_runtime.jsxs("strong", { children: [cityName, " advisory:"] }),
+					" ",
+					lead ? lead.title : `Elevated delays (+${extraDelayMin} min)`,
+					extraDelayMin > 0 && /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+						className: "font-mono tabular-nums font-semibold",
+						children: [
+							" · +",
+							extraDelayMin,
+							" min"
+						]
+					}),
+					events.length > 1 && /* @__PURE__ */ import_jsx_runtime.jsxs("span", { children: [
+						" · +",
+						events.length - 1,
+						" more today"
+					] })
+				]
+			})]
+		}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+			className: "flex items-center gap-2 shrink-0",
+			children: [/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+				type: "button",
+				onClick: onInspectEvents,
+				className: "px-2.5 py-1 rounded-lg bg-white/80 dark:bg-slate-900/70 border border-current/20 text-[11px] font-semibold hover:opacity-90",
+				children: "View Details"
+			}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+				type: "button",
+				onClick: onDismiss,
+				"aria-label": "Dismiss disruption advisory",
+				className: "p-1 rounded-lg hover:bg-black/5 dark:hover:bg-white/10",
+				children: /* @__PURE__ */ import_jsx_runtime.jsx(X$1, { className: "w-3.5 h-3.5" })
+			})]
+		})]
+	});
+};
 // src/App.tsx
 function cloneHubs() {
 	return JSON.parse(JSON.stringify(BASE_HUBS));
@@ -82583,6 +87309,9 @@ function App() {
 	const [selectedLineId, setSelectedLineId] = import_react.useState(INDIA_METRO_LINES[0].id);
 	const [lineFocusTick, setLineFocusTick] = import_react.useState(0);
 	const [profileOpen, setProfileOpen] = import_react.useState(false);
+	const [shareOpen, setShareOpen] = import_react.useState(false);
+	const [bannerDismissed, setBannerDismissed] = import_react.useState(false);
+	const [reminderNotice, setReminderNotice] = import_react.useState(null);
 	const [profile, setProfile] = import_react.useState(() => loadCommuterProfile());
 	const [commuterTab, setCommuterTab] = import_react.useState("planner");
 	const currentHour = (/* @__PURE__ */ new Date()).getHours();
@@ -82620,6 +87349,67 @@ function App() {
 		const syncProfile = () => setProfile(loadCommuterProfile());
 		window.addEventListener(PROFILE_CHANGE_EVENT, syncProfile);
 		return () => window.removeEventListener(PROFILE_CHANGE_EVENT, syncProfile);
+	}, []);
+	import_react.useEffect(() => {
+		try {
+			const params = new URLSearchParams(window.location.search);
+			const qCity = params.get("city");
+			const qHub = params.get("hub");
+			const qIata = params.get("iata");
+			const qTab = params.get("tab");
+			if (qCity && CITIES.some((c) => c.id === qCity)) {
+				setCityId(qCity);
+				setHubs(buildCityHubs(qCity));
+				setIndiaMode(false);
+			}
+			if (qHub && [
+				"metro",
+				"train",
+				"airport",
+				"gtfs"
+			].includes(qHub)) setCurrentHub(qHub);
+			if (qIata && ALL_AIRPORTS.some((a) => a.iata.toUpperCase() === qIata.toUpperCase())) {
+				const code = qIata.toUpperCase();
+				setSelectedAirportIata(code);
+				setCurrentHub("airport");
+				setHubs((prev) => ({
+					...prev,
+					airport: buildAirportHubFromIata(BASE_HUBS.airport, code)
+				}));
+				setIndiaMode(false);
+			}
+			if (qTab && [
+				"planner",
+				"nearby",
+				"compare",
+				"fares",
+				"guidance",
+				"lastmile",
+				"floorplan",
+				"comfort",
+				"reminders",
+				"events",
+				"impact"
+			].includes(qTab)) setCommuterTab(qTab);
+		} catch {}
+	}, []);
+	import_react.useEffect(() => {
+		const checkReminders = () => {
+			const now = /* @__PURE__ */ new Date();
+			const hhmm = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+			const todayIso = getTodayIso();
+			const due = loadCommuterProfile().reminders.find((r) => r.enabled && r.timeHHMM === hhmm && r.lastTriggeredDate !== todayIso);
+			if (!due) return;
+			const updated = updateDepartureReminder(due.id, { lastTriggeredDate: todayIso });
+			setProfile(updated);
+			const msg = `Reminder: Check ${CITIES.find((c) => c.id === due.cityId)?.name || due.cityId} ${due.mode.toUpperCase()} (${due.label}).`;
+			setReminderNotice(msg);
+			if (typeof Notification !== "undefined" && Notification.permission === "granted") try {
+				new Notification("PassengerLens Departure Reminder", { body: msg });
+			} catch {}
+		};
+		const timer = window.setInterval(checkReminders, 3e4);
+		return () => window.clearInterval(timer);
 	}, []);
 	import_react.useEffect(() => {
 		let active = true;
@@ -83087,7 +87877,28 @@ function App() {
 							}
 							return activeHeadcount.pct;
 						},
-						onOpenProfile: () => setProfileOpen(true)
+						onOpenProfile: () => setProfileOpen(true),
+						onShare: () => setShareOpen(true)
+					}),
+					reminderNotice && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "rounded-2xl border border-pink-200 dark:border-pink-500/30 bg-pink-50 dark:bg-pink-500/10 px-4 py-2.5 flex items-center justify-between gap-3 text-xs font-medium text-pink-800 dark:text-pink-200",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+							className: "flex items-center gap-2",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(BellRing, { className: "w-4 h-4 shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: reminderNotice })]
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+							type: "button",
+							onClick: () => setReminderNotice(null),
+							"aria-label": "Dismiss reminder notice",
+							className: "p-1 rounded-lg hover:bg-black/5 dark:hover:bg-white/10",
+							children: /* @__PURE__ */ import_jsx_runtime.jsx(X$1, { className: "w-3.5 h-3.5" })
+						})]
+					}),
+					screen === "india" && !bannerDismissed && /* @__PURE__ */ import_jsx_runtime.jsx(DisruptionBanner, {
+						events: eventImpact.matching,
+						extraDelayMin: effectiveDelayMinutes,
+						cityName: activeCityName,
+						onInspectEvents: () => setCommuterTab("events"),
+						onDismiss: () => setBannerDismissed(true)
 					}),
 					sensorPanelOpen && /* @__PURE__ */ import_jsx_runtime.jsxs("section", {
 						className: "rounded-2xl border border-pink-300 dark:border-pink-500/40 bg-white dark:bg-slate-900 p-4 sm:p-5",
@@ -83386,48 +88197,75 @@ function App() {
 										className: "rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-5 space-y-4",
 										children: [
 											/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-												className: "flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-3",
-												children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-													className: "flex flex-wrap gap-1.5",
-													role: "tablist",
-													"aria-label": "Commuter toolkit tabs",
-													children: [
-														[
-															"planner",
-															"Trip Planner",
-															Route
-														],
-														[
-															"nearby",
-															"Near Me",
-															LocateFixed
-														],
-														[
-															"guidance",
-															"Coaches & Gates",
-															Users
-														],
-														[
-															"comfort",
-															"Accessibility",
-															Accessibility
-														],
-														[
-															"events",
-															eventImpact.matching.length > 0 ? `Events (${eventImpact.matching.length})` : "Events",
-															CalendarDays
-														]
-													].map(([id, label, Icon]) => {
-														const active = commuterTab === id;
-														return /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-															type: "button",
-															role: "tab",
-															"aria-selected": active,
-															onClick: () => setCommuterTab(id),
-															className: `px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 border transition-colors whitespace-nowrap shrink-0 ${active ? "bg-pink-600 text-white border-pink-600" : "bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-pink-400"}`,
-															children: [/* @__PURE__ */ import_jsx_runtime.jsx(Icon, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: label })]
-														}, id);
-													})
+												className: "flex items-center gap-1.5 overflow-x-auto no-scrollbar border-b border-slate-200 dark:border-slate-800 pb-3",
+												role: "tablist",
+												"aria-label": "Commuter toolkit tabs",
+												children: [
+													[
+														"planner",
+														"Trip Planner",
+														Route
+													],
+													[
+														"nearby",
+														"Near Me",
+														LocateFixed
+													],
+													[
+														"compare",
+														"Compare",
+														Columns3
+													],
+													[
+														"fares",
+														"Fares & Pass",
+														Calculator
+													],
+													[
+														"guidance",
+														"Coaches & Gates",
+														Users
+													],
+													[
+														"lastmile",
+														"Last Mile",
+														Car
+													],
+													[
+														"floorplan",
+														"Floorplan",
+														Layers
+													],
+													[
+														"comfort",
+														"Accessibility",
+														Accessibility
+													],
+													[
+														"reminders",
+														"Reminders",
+														BellRing
+													],
+													[
+														"events",
+														eventImpact.matching.length > 0 ? `Events (${eventImpact.matching.length})` : "Events",
+														CalendarDays
+													],
+													[
+														"impact",
+														"Eco Impact",
+														Leaf
+													]
+												].map(([id, label, Icon]) => {
+													const active = commuterTab === id;
+													return /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+														type: "button",
+														role: "tab",
+														"aria-selected": active,
+														onClick: () => setCommuterTab(id),
+														className: `px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 border transition-colors whitespace-nowrap shrink-0 ${active ? "bg-pink-600 text-white border-pink-600" : "bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-pink-400"}`,
+														children: [/* @__PURE__ */ import_jsx_runtime.jsx(Icon, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: label })]
+													}, id);
 												})
 											}),
 											commuterTab === "planner" && /* @__PURE__ */ import_jsx_runtime.jsx(SmartTripPlanner, {
@@ -83459,17 +88297,49 @@ function App() {
 													}
 												}
 											}),
+											commuterTab === "compare" && /* @__PURE__ */ import_jsx_runtime.jsx(HubComparisonPanel, {
+												cityId,
+												crowdMultiplier: effectiveCrowdMultiplier,
+												delayMinutes: effectiveDelayMinutes,
+												onJumpToOption: (opt) => {
+													setScreen("india");
+													if (opt.mode === "airport" && opt.iata) handleSelectAirport(opt.iata);
+													else {
+														handleCityChange(opt.cityId);
+														handleSwitchHub(opt.mode);
+													}
+												}
+											}),
+											commuterTab === "fares" && /* @__PURE__ */ import_jsx_runtime.jsx(FarePassCalculatorPanel, {}),
 											commuterTab === "guidance" && /* @__PURE__ */ import_jsx_runtime.jsx(CoachGateGuidancePanel, {
 												hubKey: currentHub,
 												hub: activeHub,
 												crowdMultiplier: effectiveCrowdMultiplier,
 												eventBoostPct: 0
 											}),
+											commuterTab === "lastmile" && /* @__PURE__ */ import_jsx_runtime.jsx(LastMilePanel, {
+												hubKey: currentHub,
+												hub: activeHub,
+												crowdMultiplier: effectiveCrowdMultiplier
+											}),
+											commuterTab === "floorplan" && /* @__PURE__ */ import_jsx_runtime.jsx(MultiCityFloorplanPanel, {
+												cityId,
+												isDark
+											}),
 											commuterTab === "comfort" && /* @__PURE__ */ import_jsx_runtime.jsx(AccessibilityComfortPanel, {
 												hubKey: currentHub,
 												hub: activeHub,
 												crowdMultiplier: effectiveCrowdMultiplier,
 												eventBoostPct: 0
+											}),
+											commuterTab === "reminders" && /* @__PURE__ */ import_jsx_runtime.jsx(DepartureRemindersPanel, {
+												profile,
+												cityId,
+												currentHub,
+												currentCrowdPct: activeHeadcount.pct,
+												activeDelayMin: effectiveDelayMinutes,
+												activeEventCount: eventImpact.matching.length,
+												onProfileUpdated: setProfile
 											}),
 											commuterTab === "events" && /* @__PURE__ */ import_jsx_runtime.jsx(EventDisruptionCalendar, {
 												events: calendarEvents,
@@ -83482,6 +88352,10 @@ function App() {
 												activeDelayMin: eventImpact.extraDelayMin,
 												onSelectDate: setEventDateIso,
 												onToggleApplyBoost: () => setApplyEventBoost((v) => !v)
+											}),
+											commuterTab === "impact" && /* @__PURE__ */ import_jsx_runtime.jsx(CarbonImpactPanel, {
+												profile,
+												onProfileUpdated: setProfile
 											})
 										]
 									}),
@@ -83713,6 +88587,21 @@ function App() {
 					setCommuterTab("planner");
 					setPendingRouteLoad(route);
 				}
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(QrShareModal, {
+				open: shareOpen,
+				title: screen === "international" ? "International Transit Hub" : activeHub.name,
+				subtitle: `${activeHeadcount.pct}% full · ${activeCrowdStyle.word}${effectiveDelayMinutes > 0 ? ` · +${effectiveDelayMinutes} min delay` : ""}`,
+				shareUrl: (() => {
+					const url = new URL(window.location.href);
+					url.search = "";
+					url.searchParams.set("city", cityId);
+					url.searchParams.set("hub", currentHub);
+					if (currentHub === "airport") url.searchParams.set("iata", selectedAirportIata);
+					url.searchParams.set("tab", commuterTab);
+					return url.toString();
+				})(),
+				onClose: () => setShareOpen(false)
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsx(OfflineIndicator, {}),
 			/* @__PURE__ */ import_jsx_runtime.jsx(LensChat, {

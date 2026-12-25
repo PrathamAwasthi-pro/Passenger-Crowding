@@ -751,6 +751,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     --color-amber-500: oklch(76.9% .188 70.08);
     --color-amber-600: oklch(66.6% .179 58.318);
     --color-amber-700: oklch(55.5% .163 48.998);
+    --color-amber-800: oklch(47.3% .137 46.201);
     --color-amber-900: oklch(41.4% .112 45.904);
     --color-yellow-400: oklch(85.2% .199 91.936);
     --color-emerald-50: oklch(97.9% .021 166.113);
@@ -789,6 +790,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     --color-pink-500: oklch(65.6% .241 354.308);
     --color-pink-600: oklch(59.2% .249 .584);
     --color-pink-700: oklch(52.5% .223 3.958);
+    --color-pink-800: oklch(45.9% .187 3.815);
     --color-rose-50: oklch(96.9% .015 12.422);
     --color-rose-100: oklch(94.1% .03 12.58);
     --color-rose-200: oklch(89.2% .058 10.001);
@@ -814,6 +816,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     --color-white: #fff;
     --spacing: .25rem;
     --container-sm: 24rem;
+    --container-md: 28rem;
     --container-lg: 32rem;
     --container-2xl: 42rem;
     --container-3xl: 48rem;
@@ -1341,6 +1344,10 @@ svg.leaflet-image-layer.leaflet-interactive path {
     margin-right: calc(var(--spacing) * 1.5);
   }
 
+  .mr-2 {
+    margin-right: calc(var(--spacing) * 2);
+  }
+
   .mb-0\.5 {
     margin-bottom: calc(var(--spacing) * .5);
   }
@@ -1485,6 +1492,10 @@ svg.leaflet-image-layer.leaflet-interactive path {
     height: calc(var(--spacing) * 44);
   }
 
+  .h-48 {
+    height: calc(var(--spacing) * 48);
+  }
+
   .h-72 {
     height: calc(var(--spacing) * 72);
   }
@@ -1543,6 +1554,10 @@ svg.leaflet-image-layer.leaflet-interactive path {
 
   .min-h-screen {
     min-height: 100vh;
+  }
+
+  .w-1\/2 {
+    width: 50%;
   }
 
   .w-2 {
@@ -1605,8 +1620,20 @@ svg.leaflet-image-layer.leaflet-interactive path {
     width: calc(var(--spacing) * 16);
   }
 
+  .w-40 {
+    width: calc(var(--spacing) * 40);
+  }
+
   .w-44 {
     width: calc(var(--spacing) * 44);
+  }
+
+  .w-48 {
+    width: calc(var(--spacing) * 48);
+  }
+
+  .w-fit {
+    width: fit-content;
   }
 
   .w-full {
@@ -1669,12 +1696,24 @@ svg.leaflet-image-layer.leaflet-interactive path {
     max-width: 100%;
   }
 
+  .max-w-md {
+    max-width: var(--container-md);
+  }
+
   .max-w-sm {
     max-width: var(--container-sm);
   }
 
   .min-w-0 {
     min-width: 0;
+  }
+
+  .min-w-\[540px\] {
+    min-width: 540px;
+  }
+
+  .min-w-\[640px\] {
+    min-width: 640px;
   }
 
   .min-w-\[720px\] {
@@ -2103,6 +2142,16 @@ svg.leaflet-image-layer.leaflet-interactive path {
   @supports (color: color-mix(in lab, red, red)) {
     .border-current\/15 {
       border-color: color-mix(in oklab, currentcolor 15%, transparent);
+    }
+  }
+
+  .border-current\/20 {
+    border-color: currentColor;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .border-current\/20 {
+      border-color: color-mix(in oklab, currentcolor 20%, transparent);
     }
   }
 
@@ -2762,6 +2811,16 @@ svg.leaflet-image-layer.leaflet-interactive path {
     background-color: var(--color-white);
   }
 
+  .bg-white\/80 {
+    background-color: #fffc;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .bg-white\/80 {
+      background-color: color-mix(in oklab, var(--color-white) 80%, transparent);
+    }
+  }
+
   .bg-white\/90 {
     background-color: #ffffffe6;
   }
@@ -3258,6 +3317,10 @@ svg.leaflet-image-layer.leaflet-interactive path {
     color: var(--color-amber-700);
   }
 
+  .text-amber-800 {
+    color: var(--color-amber-800);
+  }
+
   .text-amber-900 {
     color: var(--color-amber-900);
   }
@@ -3312,6 +3375,10 @@ svg.leaflet-image-layer.leaflet-interactive path {
 
   .text-pink-700 {
     color: var(--color-pink-700);
+  }
+
+  .text-pink-800 {
+    color: var(--color-pink-800);
   }
 
   .text-purple-300 {
@@ -3611,8 +3678,22 @@ svg.leaflet-image-layer.leaflet-interactive path {
       background-color: var(--color-amber-100);
     }
 
+    .hover\:bg-black\/5:hover {
+      background-color: #0000000d;
+    }
+
+    @supports (color: color-mix(in lab, red, red)) {
+      .hover\:bg-black\/5:hover {
+        background-color: color-mix(in oklab, var(--color-black) 5%, transparent);
+      }
+    }
+
     .hover\:bg-emerald-100:hover {
       background-color: var(--color-emerald-100);
+    }
+
+    .hover\:bg-emerald-700:hover {
+      background-color: var(--color-emerald-700);
     }
 
     .hover\:bg-pink-50:hover {
@@ -3729,6 +3810,14 @@ svg.leaflet-image-layer.leaflet-interactive path {
   }
 
   @media (min-width: 40rem) {
+    .sm\:col-span-2 {
+      grid-column: span 2 / span 2;
+    }
+
+    .sm\:mt-0 {
+      margin-top: 0;
+    }
+
     .sm\:inline {
       display: inline;
     }
@@ -3850,6 +3939,10 @@ svg.leaflet-image-layer.leaflet-interactive path {
 
     .sm\:text-\[11px\] {
       font-size: 11px;
+    }
+
+    .sm\:whitespace-normal {
+      white-space: normal;
     }
   }
 
@@ -4348,6 +4441,16 @@ svg.leaflet-image-layer.leaflet-interactive path {
     background-color: var(--color-slate-900);
   }
 
+  .dark\:bg-slate-900\/70:where(.dark, .dark *) {
+    background-color: #0f172bb3;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .dark\:bg-slate-900\/70:where(.dark, .dark *) {
+      background-color: color-mix(in oklab, var(--color-slate-900) 70%, transparent);
+    }
+  }
+
   .dark\:bg-slate-900\/90:where(.dark, .dark *) {
     background-color: #0f172be6;
   }
@@ -4422,6 +4525,10 @@ svg.leaflet-image-layer.leaflet-interactive path {
 
   .dark\:text-emerald-400:where(.dark, .dark *) {
     color: var(--color-emerald-400);
+  }
+
+  .dark\:text-pink-200:where(.dark, .dark *) {
+    color: var(--color-pink-200);
   }
 
   .dark\:text-pink-300:where(.dark, .dark *) {
@@ -4564,6 +4671,16 @@ svg.leaflet-image-layer.leaflet-interactive path {
     @supports (color: color-mix(in lab, red, red)) {
       .dark\:hover\:bg-slate-800\/40:where(.dark, .dark *):hover {
         background-color: color-mix(in oklab, var(--color-slate-800) 40%, transparent);
+      }
+    }
+
+    .dark\:hover\:bg-white\/10:where(.dark, .dark *):hover {
+      background-color: #ffffff1a;
+    }
+
+    @supports (color: color-mix(in lab, red, red)) {
+      .dark\:hover\:bg-white\/10:where(.dark, .dark *):hover {
+        background-color: color-mix(in oklab, var(--color-white) 10%, transparent);
       }
     }
 

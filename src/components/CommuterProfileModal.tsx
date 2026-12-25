@@ -10,6 +10,7 @@ import {
   removeSavedRoute,
   saveCommuterProfile
 } from '../utils/profileStorage';
+import { computeImpactSummary } from '../data/commuterInsights';
 
 interface CommuterProfileModalProps {
   open: boolean;
@@ -173,6 +174,32 @@ export const CommuterProfileModal: React.FC<CommuterProfileModalProps> = ({
               {errorMessage || statusMessage}
             </div>
           )}
+
+          {(() => {
+            const impact = computeImpactSummary(profile);
+            return (
+              <div className="grid grid-cols-3 gap-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 p-3 text-center">
+                <div>
+                  <p className="text-[10px] uppercase tracking-wide text-slate-500 dark:text-slate-400">CO₂ Saved</p>
+                  <p className="text-sm font-extrabold font-mono tabular-nums text-emerald-600 dark:text-emerald-400">
+                    {impact.co2SavedKg} kg
+                  </p>
+                </div>
+                <div>
+                  <p className="text-[10px] uppercase tracking-wide text-slate-500 dark:text-slate-400">Money Saved</p>
+                  <p className="text-sm font-extrabold font-mono tabular-nums text-slate-900 dark:text-white">
+                    ₹{impact.moneySavedInr}
+                  </p>
+                </div>
+                <div>
+                  <p className="text-[10px] uppercase tracking-wide text-slate-500 dark:text-slate-400">Peak Avoided</p>
+                  <p className="text-sm font-extrabold font-mono tabular-nums text-pink-600 dark:text-pink-400">
+                    {impact.peakMinutesAvoided} min
+                  </p>
+                </div>
+              </div>
+            );
+          })()}
 
           <form onSubmit={handleSaveSettings} className="space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">

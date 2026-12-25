@@ -112,14 +112,27 @@ async function startServer() {
   // Shared live crowd-sourced rider check-in reports (file-backed JSON)
   const reportsDir = path.resolve(__dirname, 'data');
   const reportsFile = path.resolve(reportsDir, 'crowd-reports.json');
+  const ALLOWED_REPORT_TAGS = new Set([
+    'gate-queue',
+    'ac-issue',
+    'lift-down',
+    'platform-jam',
+    'clear-exit',
+    'security-slow',
+    'delayed'
+  ]);
+
   interface CrowdReportEntry {
     id: string;
     targetKey: string;
     targetLabel: string;
     level: 'quiet' | 'busy' | 'packed';
     note: string;
+    tags?: string[];
+    confirms?: number;
     createdAt: string;
   }
+
   const readReports = (): CrowdReportEntry[] => {
     try {
       if (!fs.existsSync(reportsFile)) return [];
@@ -137,12 +150,37 @@ async function startServer() {
       // ignore disk errors on read-only containers
     }
   };
+  const computeConfidence = (rows: CrowdReportEntry[]) => {
+    if (rows.length === 0) {
+      return { score: 0, label: 'No recent reports', recentCount: 0, totalConfirms: 0 };
+    }
+    const now = Date.now();
+    let score = 20;
+    let recentCount = 0;
+    let totalConfirms = 0;
+    for (const r of rows.slice(0, 12)) {
+      const ageMin = Math.max(0, (now - Date.parse(r.createdAt || '')) / 60000);
+      const confirms = Math.max(0, Number(r.confirms) || 0);
+      totalConfirms += confirms;
+      if (Number.isFinite(ageMin) && ageMin <= 120) {
+        recentCount += 1;
+        score += ageMin <= 30 ? 18 : 10;
+      } else {
+        score += 4;
+      }
+      score += Math.min(12, confirms * 3);
+    }
+    const clamped = Math.max(15, Math.min(98, Math.round(score)));
+    const label = clamped >= 75 ? 'High confidence' : clamped >= 45 ? 'Moderate confidence' : 'Low confidence';
+    return { score: clamped, label, recentCount, totalConfirms };
+  };
 
   app.get('/api/reports', (req: Request, res: Response) => {
     const key = String(req.query.targetKey || '').trim().slice(0, 80);
     const all = readReports();
     const filtered = key ? all.filter(r => r.targetKey === key) : all;
-    res.json({ reports: filtered.slice(0, 50) });
+    const sliced = filtered.slice(0, 50);
+    res.json({ reports: sliced, confidence: computeConfidence(sliced) });
   });
 
   app.post('/api/reports', (req: Request, res: Response) => {
@@ -151,6 +189,14 @@ async function startServer() {
     const targetLabel = String(body.targetLabel || '').trim().slice(0, 120);
     const level = String(body.level || '').trim();
     const note = String(body.note || '').trim().slice(0, 180);
+    const rawTags = Array.isArray(body.tags) ? body.tags : [];
+    const tags = Array.from(
+      new Set(
+        rawTags
+          .map((t: unknown) => String(t || '').trim().toLowerCase())
+          .filter((t: string) => ALLOWED_REPORT_TAGS.has(t))
+      )
+    ).slice(0, 4) as string[];
 
     if (!targetKey || !targetLabel || !['quiet', 'busy', 'packed'].includes(level)) {
       res.status(400).json({ error: 'Valid targetKey, targetLabel, and level (quiet|busy|packed) are required.' });
@@ -163,11 +209,36 @@ async function startServer() {
       targetLabel,
       level: level as 'quiet' | 'busy' | 'packed',
       note,
+      tags,
+      confirms: 0,
       createdAt: new Date().toISOString()
     };
     const next = [entry, ...readReports()].slice(0, 200);
     writeReports(next);
-    res.status(201).json({ report: entry, reports: next.filter(r => r.targetKey === targetKey).slice(0, 20) });
+    const matching = next.filter(r => r.targetKey === targetKey).slice(0, 20);
+    res.status(201).json({ report: entry, reports: matching, confidence: computeConfidence(matching) });
+  });
+
+  app.post('/api/reports/:id/confirm', (req: Request, res: Response) => {
+    const reportId = String(req.params.id || '').trim().slice(0, 80);
+    if (!reportId) {
+      res.status(400).json({ error: 'Report ID is required.' });
+      return;
+    }
+    const all = readReports();
+    const idx = all.findIndex(r => r.id === reportId);
+    if (idx === -1) {
+      res.status(404).json({ error: 'Report not found.' });
+      return;
+    }
+    const updated: CrowdReportEntry = {
+      ...all[idx],
+      confirms: Math.min(999, (Number(all[idx].confirms) || 0) + 1)
+    };
+    all[idx] = updated;
+    writeReports(all);
+    const matching = all.filter(r => r.targetKey === updated.targetKey).slice(0, 20);
+    res.json({ report: updated, reports: matching, confidence: computeConfidence(matching) });
   });
 
   app.get('/favicon.ico', (_req: Request, res: Response) => {
