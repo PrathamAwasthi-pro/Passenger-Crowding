@@ -203,7 +203,7 @@ async function startServer() {
       res
         .status(200)
         .setHeader('Content-Type', 'application/javascript; charset=utf-8')
-        .setHeader('Cache-Control', 'no-store')
+        .setHeader('Cache-Control', CACHE_CONTROL_HEADERS.noStore)
         .send(`
 const sheetsMap = new Map();
 const linkSheetsMap = new Map();

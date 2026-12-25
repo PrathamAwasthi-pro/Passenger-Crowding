@@ -2,6 +2,7 @@ import { createRoot } from 'react-dom/client';
 import { registerSW } from 'virtual:pwa-register';
 import App from './App.tsx';
 import { I18nProvider } from './i18n/I18nContext.tsx';
+import { SW_UPDATE_TIMINGS } from './utils/cacheConfig.ts';
 import { runCacheMaintenance, startCacheMaintenance } from './utils/cacheManager.ts';
 import { initNativeAndroid, isNativeApp } from './utils/nativePlatform.ts';
 import './index.css';
@@ -39,12 +40,12 @@ if (typeof window !== 'undefined' && 'serviceWorker' in navigator && !isNativeAp
       const checkUpdate = (force = false) => {
         if (!navigator.onLine) return;
         const now = Date.now();
-        if (!force && now - lastUpdateCheck < 60 * 1000) return;
+        if (!force && now - lastUpdateCheck < SW_UPDATE_TIMINGS.throttleMs) return;
         lastUpdateCheck = now;
         registration.update().catch(() => {});
       };
       checkUpdate(true);
-      window.setInterval(() => checkUpdate(true), 30 * 60 * 1000);
+      window.setInterval(() => checkUpdate(true), SW_UPDATE_TIMINGS.intervalMs);
       window.addEventListener('online', () => checkUpdate(false));
       document.addEventListener('visibilitychange', () => {
         if (document.visibilityState === 'visible') checkUpdate(false);

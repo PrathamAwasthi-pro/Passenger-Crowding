@@ -181,6 +181,11 @@ export const CACHE_MAINTENANCE_TIMINGS = {
   quotaErrorCooldownMs: 15 * 1000,
 } as const;
 
+export const SW_UPDATE_TIMINGS = {
+  intervalMs: 30 * 60 * 1000,
+  throttleMs: 60 * 1000,
+} as const;
+
 function matchesManagedBase(cacheName: string): boolean {
   return MANAGED_CACHE_BASES.some(
     (base) => cacheName === base || cacheName.startsWith(`${base}-`)
