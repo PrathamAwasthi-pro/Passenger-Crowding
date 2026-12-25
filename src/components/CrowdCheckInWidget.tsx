@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { CheckCircle2, Users } from 'lucide-react';
 import { useI18n } from '../i18n/I18nContext';
+import { appendCheckInHistory } from '../utils/profileStorage';
 
 interface CrowdReport {
   id: string;
@@ -39,22 +40,49 @@ export const CrowdCheckInWidget: React.FC<CrowdCheckInWidgetProps> = ({ targetKe
   }, [targetKey]);
 
   const sendReport = async (level: 'quiet' | 'busy' | 'packed') => {
+    const trimmedNote = note.trim();
+    const fallbackEntry: CrowdReport = {
+      id: `local-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+      targetKey,
+      targetLabel,
+      level,
+      note: trimmedNote,
+      createdAt: new Date().toISOString()
+    };
     setSubmitting(true);
     try {
       const res = await fetch('/api/reports', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ targetKey, targetLabel, level, note: note.trim() })
+        body: JSON.stringify({ targetKey, targetLabel, level, note: trimmedNote })
       });
       if (res.ok) {
         const json = await res.json();
         if (Array.isArray(json.reports)) setReports(json.reports);
+        const serverEntry =
+          Array.isArray(json.reports) && json.reports.length > 0 ? json.reports[0] : fallbackEntry;
+        appendCheckInHistory({
+          id: String(serverEntry.id || fallbackEntry.id),
+          targetKey,
+          targetLabel,
+          level,
+          note: trimmedNote,
+          createdAt: String(serverEntry.createdAt || fallbackEntry.createdAt)
+        });
+        setNote('');
+        setJustSent(level);
+        setTimeout(() => setJustSent(null), 2500);
+      } else {
+        appendCheckInHistory(fallbackEntry);
         setNote('');
         setJustSent(level);
         setTimeout(() => setJustSent(null), 2500);
       }
     } catch {
-      // ignore offline
+      appendCheckInHistory(fallbackEntry);
+      setNote('');
+      setJustSent(level);
+      setTimeout(() => setJustSent(null), 2500);
     } finally {
       setSubmitting(false);
     }

@@ -815,6 +815,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     --spacing: .25rem;
     --container-sm: 24rem;
     --container-lg: 32rem;
+    --container-2xl: 42rem;
     --container-3xl: 48rem;
     --container-7xl: 80rem;
     --text-xs: .75rem;
@@ -836,6 +837,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     --font-weight-extrabold: 800;
     --font-weight-black: 900;
     --tracking-tight: -.025em;
+    --tracking-wide: .025em;
     --tracking-wider: .05em;
     --leading-tight: 1.25;
     --leading-relaxed: 1.625;
@@ -849,6 +851,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     --animate-ping: ping 1s cubic-bezier(0, 0, .2, 1) infinite;
     --animate-pulse: pulse 2s cubic-bezier(.4, 0, .6, 1) infinite;
     --blur-xs: 4px;
+    --blur-sm: 8px;
     --blur-md: 12px;
     --default-transition-duration: .15s;
     --default-transition-timing-function: cubic-bezier(.4, 0, .2, 1);
@@ -1224,6 +1227,10 @@ svg.leaflet-image-layer.leaflet-interactive path {
     z-index: 0;
   }
 
+  .z-10 {
+    z-index: 10;
+  }
+
   .z-40 {
     z-index: 40;
   }
@@ -1326,6 +1333,10 @@ svg.leaflet-image-layer.leaflet-interactive path {
     margin-right: calc(var(--spacing) * .5);
   }
 
+  .mr-1 {
+    margin-right: var(--spacing);
+  }
+
   .mr-1\.5 {
     margin-right: calc(var(--spacing) * 1.5);
   }
@@ -1360,6 +1371,10 @@ svg.leaflet-image-layer.leaflet-interactive path {
 
   .ml-1 {
     margin-left: var(--spacing);
+  }
+
+  .ml-1\.5 {
+    margin-left: calc(var(--spacing) * 1.5);
   }
 
   .ml-2 {
@@ -1498,6 +1513,10 @@ svg.leaflet-image-layer.leaflet-interactive path {
     max-height: calc(var(--spacing) * 40);
   }
 
+  .max-h-44 {
+    max-height: calc(var(--spacing) * 44);
+  }
+
   .max-h-48 {
     max-height: calc(var(--spacing) * 48);
   }
@@ -1592,6 +1611,10 @@ svg.leaflet-image-layer.leaflet-interactive path {
 
   .w-full {
     width: 100%;
+  }
+
+  .max-w-2xl {
+    max-width: var(--container-2xl);
   }
 
   .max-w-3xl {
@@ -1695,12 +1718,24 @@ svg.leaflet-image-layer.leaflet-interactive path {
     animation: var(--animate-spin);
   }
 
+  .cursor-default {
+    cursor: default;
+  }
+
   .cursor-pointer {
     cursor: pointer;
   }
 
   .resize {
     resize: both;
+  }
+
+  .list-inside {
+    list-style-position: inside;
+  }
+
+  .list-decimal {
+    list-style-type: decimal;
   }
 
   .grid-cols-1 {
@@ -1721,6 +1756,10 @@ svg.leaflet-image-layer.leaflet-interactive path {
 
   .grid-cols-5 {
     grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .grid-cols-24 {
+    grid-template-columns: repeat(24, minmax(0, 1fr));
   }
 
   .flex-col {
@@ -1761,6 +1800,10 @@ svg.leaflet-image-layer.leaflet-interactive path {
 
   .justify-start {
     justify-content: flex-start;
+  }
+
+  .gap-0\.5 {
+    gap: calc(var(--spacing) * .5);
   }
 
   .gap-1 {
@@ -1841,6 +1884,12 @@ svg.leaflet-image-layer.leaflet-interactive path {
     --tw-space-y-reverse: 0;
     margin-block-start: calc(calc(var(--spacing) * 5) * var(--tw-space-y-reverse));
     margin-block-end: calc(calc(var(--spacing) * 5) * calc(1 - var(--tw-space-y-reverse)));
+  }
+
+  :where(.space-y-6 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 6) * var(--tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 6) * calc(1 - var(--tw-space-y-reverse)));
   }
 
   .gap-x-2 {
@@ -2065,6 +2114,16 @@ svg.leaflet-image-layer.leaflet-interactive path {
     border-color: var(--color-emerald-300);
   }
 
+  .border-emerald-400\/70 {
+    border-color: #00d294b3;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .border-emerald-400\/70 {
+      border-color: color-mix(in oklab, var(--color-emerald-400) 70%, transparent);
+    }
+  }
+
   .border-emerald-500 {
     border-color: var(--color-emerald-500);
   }
@@ -2123,6 +2182,16 @@ svg.leaflet-image-layer.leaflet-interactive path {
 
   .border-pink-500 {
     border-color: var(--color-pink-500);
+  }
+
+  .border-pink-500\/60 {
+    border-color: #f6339a99;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .border-pink-500\/60 {
+      border-color: color-mix(in oklab, var(--color-pink-500) 60%, transparent);
+    }
   }
 
   .border-pink-600 {
@@ -2189,6 +2258,16 @@ svg.leaflet-image-layer.leaflet-interactive path {
 
   .border-slate-200 {
     border-color: var(--color-slate-200);
+  }
+
+  .border-slate-200\/80 {
+    border-color: #e2e8f0cc;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .border-slate-200\/80 {
+      border-color: color-mix(in oklab, var(--color-slate-200) 80%, transparent);
+    }
   }
 
   .border-slate-300 {
@@ -2291,6 +2370,16 @@ svg.leaflet-image-layer.leaflet-interactive path {
     }
   }
 
+  .bg-amber-400\/85 {
+    background-color: #fcbb00d9;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .bg-amber-400\/85 {
+      background-color: color-mix(in oklab, var(--color-amber-400) 85%, transparent);
+    }
+  }
+
   .bg-amber-500 {
     background-color: var(--color-amber-500);
   }
@@ -2364,6 +2453,20 @@ svg.leaflet-image-layer.leaflet-interactive path {
   @supports (color: color-mix(in lab, red, red)) {
     .bg-emerald-50\/40 {
       background-color: color-mix(in oklab, var(--color-emerald-50) 40%, transparent);
+    }
+  }
+
+  .bg-emerald-400 {
+    background-color: var(--color-emerald-400);
+  }
+
+  .bg-emerald-400\/80 {
+    background-color: #00d294cc;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .bg-emerald-400\/80 {
+      background-color: color-mix(in oklab, var(--color-emerald-400) 80%, transparent);
     }
   }
 
@@ -2479,6 +2582,16 @@ svg.leaflet-image-layer.leaflet-interactive path {
     background-color: var(--color-rose-50);
   }
 
+  .bg-rose-400\/80 {
+    background-color: #ff667fcc;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .bg-rose-400\/80 {
+      background-color: color-mix(in oklab, var(--color-rose-400) 80%, transparent);
+    }
+  }
+
   .bg-rose-500 {
     background-color: var(--color-rose-500);
   }
@@ -2519,6 +2632,26 @@ svg.leaflet-image-layer.leaflet-interactive path {
 
   .bg-slate-50 {
     background-color: var(--color-slate-50);
+  }
+
+  .bg-slate-50\/60 {
+    background-color: #f8fafc99;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .bg-slate-50\/60 {
+      background-color: color-mix(in oklab, var(--color-slate-50) 60%, transparent);
+    }
+  }
+
+  .bg-slate-50\/70 {
+    background-color: #f8fafcb3;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .bg-slate-50\/70 {
+      background-color: color-mix(in oklab, var(--color-slate-50) 70%, transparent);
+    }
   }
 
   .bg-slate-100 {
@@ -2916,6 +3049,10 @@ svg.leaflet-image-layer.leaflet-interactive path {
     padding-top: calc(var(--spacing) * 4);
   }
 
+  .pt-5 {
+    padding-top: calc(var(--spacing) * 5);
+  }
+
   .pr-1 {
     padding-right: var(--spacing);
   }
@@ -3081,6 +3218,11 @@ svg.leaflet-image-layer.leaflet-interactive path {
   .tracking-tight {
     --tw-tracking: var(--tracking-tight);
     letter-spacing: var(--tracking-tight);
+  }
+
+  .tracking-wide {
+    --tw-tracking: var(--tracking-wide);
+    letter-spacing: var(--tracking-wide);
   }
 
   .tracking-wider {
@@ -3364,6 +3506,16 @@ svg.leaflet-image-layer.leaflet-interactive path {
     --tw-ring-color: var(--color-pink-500);
   }
 
+  .ring-pink-500\/40 {
+    --tw-ring-color: #f6339a66;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .ring-pink-500\/40 {
+      --tw-ring-color: color-mix(in oklab, var(--color-pink-500) 40%, transparent);
+    }
+  }
+
   .outline {
     outline-style: var(--tw-outline-style);
     outline-width: 1px;
@@ -3387,6 +3539,12 @@ svg.leaflet-image-layer.leaflet-interactive path {
 
   .backdrop-blur-md {
     --tw-backdrop-blur: blur(var(--blur-md));
+    -webkit-backdrop-filter: var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );
+    backdrop-filter: var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );
+  }
+
+  .backdrop-blur-sm {
+    --tw-backdrop-blur: blur(var(--blur-sm));
     -webkit-backdrop-filter: var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );
     backdrop-filter: var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );
   }
@@ -3426,6 +3584,10 @@ svg.leaflet-image-layer.leaflet-interactive path {
   }
 
   @media (hover: hover) {
+    :is(:where(.group):hover .group-hover\:opacity-100) {
+      opacity: 1;
+    }
+
     .hover\:scale-105:hover {
       --tw-scale-x: 105%;
       --tw-scale-y: 105%;
@@ -3453,12 +3615,20 @@ svg.leaflet-image-layer.leaflet-interactive path {
       background-color: var(--color-emerald-100);
     }
 
+    .hover\:bg-pink-50:hover {
+      background-color: var(--color-pink-50);
+    }
+
     .hover\:bg-pink-700:hover {
       background-color: var(--color-pink-700);
     }
 
     .hover\:bg-purple-500:hover {
       background-color: var(--color-purple-500);
+    }
+
+    .hover\:bg-rose-50:hover {
+      background-color: var(--color-rose-50);
     }
 
     .hover\:bg-rose-100:hover {
@@ -3503,6 +3673,10 @@ svg.leaflet-image-layer.leaflet-interactive path {
       .hover\:bg-slate-900\/80:hover {
         background-color: color-mix(in oklab, var(--color-slate-900) 80%, transparent);
       }
+    }
+
+    .hover\:text-pink-600:hover {
+      color: var(--color-pink-600);
     }
 
     .hover\:text-rose-600:hover {
@@ -3599,6 +3773,10 @@ svg.leaflet-image-layer.leaflet-interactive path {
       align-items: center;
     }
 
+    .sm\:items-start {
+      align-items: flex-start;
+    }
+
     .sm\:gap-4 {
       gap: calc(var(--spacing) * 4);
     }
@@ -3639,6 +3817,10 @@ svg.leaflet-image-layer.leaflet-interactive path {
 
     .sm\:py-2 {
       padding-block: calc(var(--spacing) * 2);
+    }
+
+    .sm\:text-right {
+      text-align: right;
     }
 
     .sm\:text-2xl {
@@ -3738,6 +3920,10 @@ svg.leaflet-image-layer.leaflet-interactive path {
 
     .md\:grid-cols-12 {
       grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+
+    .md\:grid-cols-\[1fr_auto_1fr\] {
+      grid-template-columns: 1fr auto 1fr;
     }
 
     .md\:rounded-2xl {
@@ -3900,6 +4086,16 @@ svg.leaflet-image-layer.leaflet-interactive path {
     }
   }
 
+  .dark\:border-emerald-500\/50:where(.dark, .dark *) {
+    border-color: #00bb7f80;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .dark\:border-emerald-500\/50:where(.dark, .dark *) {
+      border-color: color-mix(in oklab, var(--color-emerald-500) 50%, transparent);
+    }
+  }
+
   .dark\:border-pink-500\/30:where(.dark, .dark *) {
     border-color: #f6339a4d;
   }
@@ -3954,6 +4150,10 @@ svg.leaflet-image-layer.leaflet-interactive path {
     border-color: var(--color-slate-100);
   }
 
+  .dark\:border-slate-600:where(.dark, .dark *) {
+    border-color: var(--color-slate-600);
+  }
+
   .dark\:border-slate-700:where(.dark, .dark *) {
     border-color: var(--color-slate-700);
   }
@@ -3996,6 +4196,16 @@ svg.leaflet-image-layer.leaflet-interactive path {
     }
   }
 
+  .dark\:bg-amber-500\/70:where(.dark, .dark *) {
+    background-color: #f99c00b3;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .dark\:bg-amber-500\/70:where(.dark, .dark *) {
+      background-color: color-mix(in oklab, var(--color-amber-500) 70%, transparent);
+    }
+  }
+
   .dark\:bg-emerald-400:where(.dark, .dark *) {
     background-color: var(--color-emerald-400);
   }
@@ -4031,6 +4241,30 @@ svg.leaflet-image-layer.leaflet-interactive path {
   @supports (color: color-mix(in lab, red, red)) {
     .dark\:bg-emerald-500\/12:where(.dark, .dark *) {
       background-color: color-mix(in oklab, var(--color-emerald-500) 12%, transparent);
+    }
+  }
+
+  .dark\:bg-emerald-500\/65:where(.dark, .dark *) {
+    background-color: #00bb7fa6;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .dark\:bg-emerald-500\/65:where(.dark, .dark *) {
+      background-color: color-mix(in oklab, var(--color-emerald-500) 65%, transparent);
+    }
+  }
+
+  .dark\:bg-pink-500:where(.dark, .dark *) {
+    background-color: var(--color-pink-500);
+  }
+
+  .dark\:bg-pink-500\/5:where(.dark, .dark *) {
+    background-color: #f6339a0d;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .dark\:bg-pink-500\/5:where(.dark, .dark *) {
+      background-color: color-mix(in oklab, var(--color-pink-500) 5%, transparent);
     }
   }
 
@@ -4089,6 +4323,16 @@ svg.leaflet-image-layer.leaflet-interactive path {
   @supports (color: color-mix(in lab, red, red)) {
     .dark\:bg-rose-500\/12:where(.dark, .dark *) {
       background-color: color-mix(in oklab, var(--color-rose-500) 12%, transparent);
+    }
+  }
+
+  .dark\:bg-rose-500\/70:where(.dark, .dark *) {
+    background-color: #ff2357b3;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .dark\:bg-rose-500\/70:where(.dark, .dark *) {
+      background-color: color-mix(in oklab, var(--color-rose-500) 70%, transparent);
     }
   }
 
@@ -4180,6 +4424,10 @@ svg.leaflet-image-layer.leaflet-interactive path {
     color: var(--color-emerald-400);
   }
 
+  .dark\:text-pink-300:where(.dark, .dark *) {
+    color: var(--color-pink-300);
+  }
+
   .dark\:text-pink-400:where(.dark, .dark *) {
     color: var(--color-pink-400);
   }
@@ -4214,6 +4462,10 @@ svg.leaflet-image-layer.leaflet-interactive path {
 
   .dark\:text-slate-400:where(.dark, .dark *) {
     color: var(--color-slate-400);
+  }
+
+  .dark\:text-slate-600:where(.dark, .dark *) {
+    color: var(--color-slate-600);
   }
 
   .dark\:text-slate-800:where(.dark, .dark *) {
@@ -4263,6 +4515,26 @@ svg.leaflet-image-layer.leaflet-interactive path {
       }
     }
 
+    .dark\:hover\:bg-pink-500\/10:where(.dark, .dark *):hover {
+      background-color: #f6339a1a;
+    }
+
+    @supports (color: color-mix(in lab, red, red)) {
+      .dark\:hover\:bg-pink-500\/10:where(.dark, .dark *):hover {
+        background-color: color-mix(in oklab, var(--color-pink-500) 10%, transparent);
+      }
+    }
+
+    .dark\:hover\:bg-rose-500\/10:where(.dark, .dark *):hover {
+      background-color: #ff23571a;
+    }
+
+    @supports (color: color-mix(in lab, red, red)) {
+      .dark\:hover\:bg-rose-500\/10:where(.dark, .dark *):hover {
+        background-color: color-mix(in oklab, var(--color-rose-500) 10%, transparent);
+      }
+    }
+
     .dark\:hover\:bg-rose-500\/20:where(.dark, .dark *):hover {
       background-color: #ff235733;
     }
@@ -4293,6 +4565,10 @@ svg.leaflet-image-layer.leaflet-interactive path {
       .dark\:hover\:bg-slate-800\/40:where(.dark, .dark *):hover {
         background-color: color-mix(in oklab, var(--color-slate-800) 40%, transparent);
       }
+    }
+
+    .dark\:hover\:text-pink-400:where(.dark, .dark *):hover {
+      color: var(--color-pink-400);
     }
 
     .dark\:hover\:text-slate-100:where(.dark, .dark *):hover {

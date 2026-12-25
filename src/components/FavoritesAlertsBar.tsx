@@ -1,16 +1,14 @@
 import React, { useEffect, useState } from 'react';
-import { Bell, BellRing, Bookmark, Trash2 } from 'lucide-react';
+import { Bell, BellRing, Bookmark, Trash2, User } from 'lucide-react';
 import { useI18n } from '../i18n/I18nContext';
+import {
+  PROFILE_CHANGE_EVENT,
+  type StoredFavorite,
+  loadCommuterProfile,
+  saveCommuterProfile
+} from '../utils/profileStorage';
 
-export interface SavedFavorite {
-  key: string;
-  label: string;
-  mode: 'metro' | 'train' | 'airport' | 'gtfs' | 'intl';
-  thresholdPct: number;
-  cityId?: string;
-  iata?: string;
-  lineId?: string;
-}
+export type SavedFavorite = StoredFavorite;
 
 interface FavoritesAlertsBarProps {
   currentKey: string;
@@ -22,9 +20,8 @@ interface FavoritesAlertsBarProps {
   currentLineId?: string;
   onJump: (fav: SavedFavorite) => void;
   getLivePct: (fav: SavedFavorite) => number;
+  onOpenProfile?: () => void;
 }
-
-const STORAGE_KEY = 'tp_favorites_v1';
 
 export const FavoritesAlertsBar: React.FC<FavoritesAlertsBarProps> = ({
   currentKey,
@@ -35,48 +32,57 @@ export const FavoritesAlertsBar: React.FC<FavoritesAlertsBarProps> = ({
   currentIata,
   currentLineId,
   onJump,
-  getLivePct
+  getLivePct,
+  onOpenProfile
 }) => {
   const { t } = useI18n();
-  const [favorites, setFavorites] = useState<SavedFavorite[]>(() => {
-    try {
-      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-      return Array.isArray(saved) ? saved : [];
-    } catch {
-      return [];
-    }
-  });
+  const [favorites, setFavorites] = useState<SavedFavorite[]>(() => loadCommuterProfile().favorites);
   const [notifEnabled, setNotifEnabled] = useState(
     typeof Notification !== 'undefined' && Notification.permission === 'granted'
   );
-  const [alertLimit, setAlertLimit] = useState<number>(80);
+  const [alertLimit, setAlertLimit] = useState<number>(() => loadCommuterProfile().defaultThresholdPct);
 
   useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(favorites));
-    } catch {
-      // ignore storage errors
-    }
-  }, [favorites]);
+    const sync = () => {
+      const profile = loadCommuterProfile();
+      setFavorites(profile.favorites);
+      setAlertLimit(profile.defaultThresholdPct);
+    };
+    window.addEventListener(PROFILE_CHANGE_EVENT, sync);
+    return () => window.removeEventListener(PROFILE_CHANGE_EVENT, sync);
+  }, []);
+
+  const persistFavorites = (nextFavs: SavedFavorite[], nextLimit = alertLimit) => {
+    const profile = loadCommuterProfile();
+    saveCommuterProfile({
+      ...profile,
+      defaultThresholdPct: nextLimit,
+      favorites: nextFavs
+    });
+    setFavorites(nextFavs);
+    setAlertLimit(nextLimit);
+  };
 
   const isPinned = favorites.some(f => f.key === currentKey);
 
   const togglePin = () => {
     if (isPinned) {
-      setFavorites(prev => prev.filter(f => f.key !== currentKey));
+      persistFavorites(favorites.filter(f => f.key !== currentKey));
     } else {
-      setFavorites(prev => [
-        {
-          key: currentKey,
-          label: currentLabel,
-          mode: currentMode,
-          thresholdPct: alertLimit,
-          cityId: currentCityId,
-          iata: currentIata,
-          lineId: currentLineId
-        },
-        ...prev
-      ].slice(0, 10));
+      persistFavorites(
+        [
+          {
+            key: currentKey,
+            label: currentLabel,
+            mode: currentMode,
+            thresholdPct: alertLimit,
+            cityId: currentCityId,
+            iata: currentIata,
+            lineId: currentLineId
+          },
+          ...favorites
+        ].slice(0, 12)
+      );
     }
   };
 
@@ -121,12 +127,12 @@ export const FavoritesAlertsBar: React.FC<FavoritesAlertsBarProps> = ({
           </span>
         </div>
 
-        <div className="flex items-center gap-2 shrink-0 text-[11px]">
+        <div className="flex flex-wrap items-center gap-2 shrink-0 text-[11px]">
           <label className="flex items-center gap-1.5 text-slate-500 dark:text-slate-400">
             <span>{t('alerts')} ≥</span>
             <select
               value={alertLimit}
-              onChange={e => setAlertLimit(Number(e.target.value))}
+              onChange={e => persistFavorites(favorites, Number(e.target.value))}
               className="px-1.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono text-slate-900 dark:text-slate-100"
             >
               {[50, 65, 75, 80, 85, 90].map(v => (
@@ -148,6 +154,16 @@ export const FavoritesAlertsBar: React.FC<FavoritesAlertsBarProps> = ({
             {notifEnabled ? <BellRing className="w-3 h-3" /> : <Bell className="w-3 h-3" />}
             <span className="hidden sm:inline">{notifEnabled ? t('enableNotifications') : 'Notify'}</span>
           </button>
+          {onOpenProfile && (
+            <button
+              type="button"
+              onClick={onOpenProfile}
+              className="px-2.5 py-1 rounded-lg font-semibold flex items-center gap-1 border whitespace-nowrap bg-slate-100 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-pink-400"
+            >
+              <User className="w-3 h-3 text-pink-600 dark:text-pink-400" />
+              <span>Profile & Backup</span>
+            </button>
+          )}
         </div>
       </div>
 
@@ -172,7 +188,7 @@ export const FavoritesAlertsBar: React.FC<FavoritesAlertsBarProps> = ({
                 </button>
                 <button
                   type="button"
-                  onClick={() => setFavorites(prev => prev.filter(x => x.key !== fav.key))}
+                  onClick={() => persistFavorites(favorites.filter(x => x.key !== fav.key))}
                   aria-label={`Remove ${fav.label}`}
                   className="text-slate-400 hover:text-rose-600"
                 >

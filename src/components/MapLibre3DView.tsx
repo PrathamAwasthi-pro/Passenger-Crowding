@@ -9,6 +9,37 @@ interface MapLibre3DViewProps {
   bearing: number;
   isDark: boolean;
   label?: string;
+  crowdMultiplier?: number;
+  heatmapEnabled?: boolean;
+}
+
+function buildHeatmapGeoJson(center: [number, number], crowdMultiplier: number): GeoJSON.FeatureCollection<GeoJSON.Point> {
+  const [lat, lon] = center;
+  const clamped = Math.max(0.12, Math.min(1, crowdMultiplier));
+  const offsets: [number, number, number][] = [
+    [0, 0, 1.0],
+    [0.004, 0.005, 0.78],
+    [-0.0035, 0.0045, 0.68],
+    [0.0045, -0.004, 0.72],
+    [-0.004, -0.0045, 0.64],
+    [0.009, 0.002, 0.56],
+    [-0.0085, -0.0025, 0.52],
+    [0.0015, 0.01, 0.58],
+    [-0.002, -0.0095, 0.5]
+  ];
+  return {
+    type: 'FeatureCollection',
+    features: offsets.map(([dLat, dLon, factor]) => ({
+      type: 'Feature',
+      properties: {
+        weight: Math.max(0.15, Math.min(1, clamped * factor))
+      },
+      geometry: {
+        type: 'Point',
+        coordinates: [lon + dLon, lat + dLat]
+      }
+    }))
+  };
 }
 
 export const MapLibre3DView: React.FC<MapLibre3DViewProps> = ({
@@ -17,11 +48,17 @@ export const MapLibre3DView: React.FC<MapLibre3DViewProps> = ({
   pitch,
   bearing,
   isDark,
-  label
+  label,
+  crowdMultiplier = 0.45,
+  heatmapEnabled = true
 }) => {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<maplibregl.Map | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const crowdRef = useRef(crowdMultiplier);
+  crowdRef.current = crowdMultiplier;
+  const heatmapEnabledRef = useRef(heatmapEnabled);
+  heatmapEnabledRef.current = heatmapEnabled;
 
   useEffect(() => {
     const el = containerRef.current;
@@ -85,6 +122,46 @@ export const MapLibre3DView: React.FC<MapLibre3DViewProps> = ({
           }
         }
 
+        // Add reactive 3D crowd heatmap layer
+        if (!map.getSource('crowd-heatmap-src')) {
+          map.addSource('crowd-heatmap-src', {
+            type: 'geojson',
+            data: buildHeatmapGeoJson(center, crowdRef.current)
+          });
+          map.addLayer(
+            {
+              id: 'crowd-heatmap-layer',
+              type: 'heatmap',
+              source: 'crowd-heatmap-src',
+              layout: {
+                visibility: heatmapEnabledRef.current ? 'visible' : 'none'
+              },
+              paint: {
+                'heatmap-weight': ['get', 'weight'],
+                'heatmap-intensity': ['interpolate', ['linear'], ['zoom'], 10, 0.7, 16, 1.35],
+                'heatmap-radius': ['interpolate', ['linear'], ['zoom'], 10, 26, 15, 62, 17, 84],
+                'heatmap-opacity': isDark ? 0.62 : 0.54,
+                'heatmap-color': [
+                  'interpolate',
+                  ['linear'],
+                  ['heatmap-density'],
+                  0,
+                  'rgba(16,185,129,0)',
+                  0.25,
+                  'rgba(16,185,129,0.55)',
+                  0.5,
+                  'rgba(234,179,8,0.72)',
+                  0.75,
+                  'rgba(249,115,22,0.84)',
+                  1,
+                  'rgba(239,68,68,0.92)'
+                ]
+              }
+            },
+            labelLayerId
+          );
+        }
+
         const markerEl = document.createElement('div');
         markerEl.style.width = '18px';
         markerEl.style.height = '18px';
@@ -130,6 +207,23 @@ export const MapLibre3DView: React.FC<MapLibre3DViewProps> = ({
       // ignore detached map
     }
   }, [center[0], center[1], pitch, bearing]);
+
+  // Update heatmap GeoJSON weights & visibility when time-lapse or toggle changes
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return;
+    try {
+      const src = map.getSource('crowd-heatmap-src') as maplibregl.GeoJSONSource | undefined;
+      if (src) {
+        src.setData(buildHeatmapGeoJson(center, crowdMultiplier));
+      }
+      if (map.getLayer('crowd-heatmap-layer')) {
+        map.setLayoutProperty('crowd-heatmap-layer', 'visibility', heatmapEnabled ? 'visible' : 'none');
+      }
+    } catch {
+      // ignore before style load completes
+    }
+  }, [center[0], center[1], crowdMultiplier, heatmapEnabled]);
 
   if (error) {
     return (

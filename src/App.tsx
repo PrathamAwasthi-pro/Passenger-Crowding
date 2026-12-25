@@ -1,18 +1,23 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
+  Accessibility,
   Bus,
+  CalendarDays,
   Cpu,
   Globe,
+  LocateFixed,
   Monitor,
   Moon,
   Pause,
   PlaneTakeoff,
   Play,
+  Route,
   Search,
   SlidersHorizontal,
   Sun,
   TrainFront,
   TrainTrack,
+  Users,
   X
 } from 'lucide-react';
 import {
@@ -57,6 +62,26 @@ import { BestTimeForecast } from './components/BestTimeForecast';
 import { FavoritesAlertsBar, type SavedFavorite } from './components/FavoritesAlertsBar';
 import { CrowdCheckInWidget } from './components/CrowdCheckInWidget';
 import { GlobalToolsDrawer } from './components/GlobalToolsDrawer';
+import { CommuterProfileModal } from './components/CommuterProfileModal';
+import { HeatmapTimelineBar } from './components/HeatmapTimelineBar';
+import { SmartTripPlanner } from './components/SmartTripPlanner';
+import { NearMeDiscoveryPanel } from './components/NearMeDiscoveryPanel';
+import { CoachGateGuidancePanel } from './components/CoachGateGuidancePanel';
+import { AccessibilityComfortPanel } from './components/AccessibilityComfortPanel';
+import { EventDisruptionCalendar } from './components/EventDisruptionCalendar';
+import {
+  computeHourMultiplier,
+  formatHourLabel,
+  getActiveEventImpact,
+  getTodayIso,
+  getTransitCalendarEvents
+} from './data/commuterFeatures';
+import {
+  PROFILE_CHANGE_EVENT,
+  type CommuterProfile,
+  type SavedRoute,
+  loadCommuterProfile
+} from './utils/profileStorage';
 import { useI18n } from './i18n/I18nContext';
 import {
   ALL_METRO_LINES,
@@ -200,6 +225,19 @@ export default function App() {
   const [selectedLineId, setSelectedLineId] = useState<string | null>(INDIA_METRO_LINES[0].id);
   const [lineFocusTick, setLineFocusTick] = useState<number>(0);
 
+  // Commuter toolkit, local profile, heatmap time-lapse & events state
+  const [profileOpen, setProfileOpen] = useState(false);
+  const [profile, setProfile] = useState<CommuterProfile>(() => loadCommuterProfile());
+  const [commuterTab, setCommuterTab] = useState<'planner' | 'nearby' | 'guidance' | 'comfort' | 'events'>('planner');
+  const currentHour = new Date().getHours();
+  const [selectedHour, setSelectedHour] = useState<number>(() => new Date().getHours());
+  const [timeLapseActive, setTimeLapseActive] = useState(false);
+  const [heatmapOn, setHeatmapOn] = useState(true);
+  const [eventDateIso, setEventDateIso] = useState<string>(() => getTodayIso());
+  const [applyEventBoost, setApplyEventBoost] = useState(true);
+  const [pendingRouteLoad, setPendingRouteLoad] = useState<SavedRoute | null>(null);
+  const calendarEvents = useMemo(() => getTransitCalendarEvents(), []);
+
   const [liveTrain, setLiveTrain] = useState<{
     status: string;
     rows: LiveRailRow[] | null;
@@ -234,6 +272,13 @@ export default function App() {
     document.documentElement.classList.toggle('dark', dark);
     document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
   }, [themeMode]);
+
+  // Keep local commuter profile synced across components
+  useEffect(() => {
+    const syncProfile = () => setProfile(loadCommuterProfile());
+    window.addEventListener(PROFILE_CHANGE_EVENT, syncProfile);
+    return () => window.removeEventListener(PROFILE_CHANGE_EVENT, syncProfile);
+  }, []);
 
   // Check whether server-side RAILRADAR_API_KEY is configured
   useEffect(() => {
@@ -487,18 +532,37 @@ export default function App() {
   );
 
   const activeHub = hubs[currentHub];
-  const activeHeadcount = computeHubHeadcount(activeHub, crowdMultiplier);
+  const eventImpact = useMemo(
+    () =>
+      getActiveEventImpact(
+        calendarEvents,
+        cityId,
+        eventDateIso === 'all' ? getTodayIso() : eventDateIso,
+        currentHub
+      ),
+    [calendarEvents, cityId, eventDateIso, currentHub]
+  );
+  const activeBoostPct = applyEventBoost ? eventImpact.totalBoostPct : 0;
+  const activeEventDelay = applyEventBoost ? eventImpact.extraDelayMin : 0;
+  const effectiveCrowdMultiplier =
+    selectedHour === currentHour && !timeLapseActive
+      ? Math.max(0.12, Math.min(1, crowdMultiplier * (1 + activeBoostPct / 100)))
+      : computeHourMultiplier(crowdMultiplier, selectedHour, currentHour, activeBoostPct);
+  const effectiveDelayMinutes = delayMinutes + activeEventDelay;
+
+  const activeHeadcount = computeHubHeadcount(activeHub, effectiveCrowdMultiplier);
   const activeCrowdStyle = CROWD_STYLES[activeHeadcount.severity];
-  const crossModal = getCrossModalHeadcountSummary(hubs, crowdMultiplier, liveAirport.aircraft);
+  const crossModal = getCrossModalHeadcountSummary(hubs, effectiveCrowdMultiplier, liveAirport.aircraft);
 
   const totalCityPeople = crossModal.metro.people + crossModal.train.people + crossModal.airport.people;
   const totalCityCap = crossModal.metro.capacity + crossModal.train.capacity + crossModal.airport.capacity;
 
-  const computedZones = activeHub.zones.map(z => ({ z, m: computeZoneMetrics(z, crowdMultiplier) }));
+  const computedZones = activeHub.zones.map(z => ({ z, m: computeZoneMetrics(z, effectiveCrowdMultiplier) }));
   const bestZone = [...computedZones].sort((a, b) => a.m.pct - b.m.pct)[0];
   const firstVehicle = activeHub.vehicles[0]
-    ? computeVehiclePeople(activeHub.vehicles[0], crowdMultiplier, delayMinutes)
+    ? computeVehiclePeople(activeHub.vehicles[0], effectiveCrowdMultiplier, effectiveDelayMinutes)
     : null;
+  const activeCityName = CITIES.find(c => c.id === cityId)?.name || 'Delhi';
 
   const cycleTheme = () => {
     const order: ThemeMode[] = ['system', 'light', 'dark'];
@@ -729,10 +793,11 @@ export default function App() {
           getLivePct={(fav: SavedFavorite) => {
             if (fav.iata) {
               const ap = ALL_AIRPORTS.find(a => a.iata === fav.iata);
-              if (ap) return getAirportCrowd(ap, crowdMultiplier).pct;
+              if (ap) return getAirportCrowd(ap, effectiveCrowdMultiplier).pct;
             }
             return activeHeadcount.pct;
           }}
+          onOpenProfile={() => setProfileOpen(true)}
         />
 
         {/* Crowd Settings Panel (shared across both screens) */}
@@ -907,7 +972,7 @@ export default function App() {
         {currentHub === 'airport' && (
           <AirportWorkbench
             selectedIata={selectedAirportIata}
-            crowdMultiplier={crowdMultiplier}
+            crowdMultiplier={effectiveCrowdMultiplier}
             liveAircraftCount={liveAirport.aircraft ? liveAirport.aircraft.length : null}
             onSelectAirport={handleSelectAirport}
             onRequestWorldView={() => {
@@ -920,7 +985,7 @@ export default function App() {
         {/* Live RailRadar Train Status & Coach Crowding */}
         {currentHub === 'train' && (
           <TrainLiveWorkbench
-            crowdMultiplier={crowdMultiplier}
+            crowdMultiplier={effectiveCrowdMultiplier}
             railradarConfigured={railradarConfigured}
           />
         )}
@@ -930,7 +995,7 @@ export default function App() {
           <TransitLinesWorkbench
             mode={lineDirectoryMode}
             selectedLineId={selectedLineId}
-            crowdMultiplier={crowdMultiplier}
+            crowdMultiplier={effectiveCrowdMultiplier}
             tickPhase={tickPhase}
             onSelectLine={handleSelectLine}
             onChangeMode={nextMode => {
@@ -951,8 +1016,8 @@ export default function App() {
           <GtfsWorkbench
             feeds={allGtfsFeeds}
             activeFeedId={activeGtfsFeed.id}
-            crowdMultiplier={crowdMultiplier}
-            delayMinutes={delayMinutes}
+            crowdMultiplier={effectiveCrowdMultiplier}
+            delayMinutes={effectiveDelayMinutes}
             tickPhase={tickPhase}
             onSelectFeed={id => {
               setActiveGtfsId(id);
@@ -976,7 +1041,9 @@ export default function App() {
               cityId={cityId}
               hub={activeHub}
               allHubs={hubs}
-              crowdMultiplier={crowdMultiplier}
+              crowdMultiplier={effectiveCrowdMultiplier}
+              heatmapEnabled={heatmapOn}
+              heatmapHourLabel={selectedHour !== currentHour || timeLapseActive ? formatHourLabel(selectedHour) : undefined}
               tickPhase={tickPhase}
               isDark={isDark}
               aircraft={liveAirport.aircraft}
@@ -999,11 +1066,139 @@ export default function App() {
               }}
             />
 
+            <HeatmapTimelineBar
+              selectedHour={selectedHour}
+              currentHour={currentHour}
+              isPlaying={timeLapseActive}
+              heatmapEnabled={heatmapOn}
+              effectiveCrowdPct={activeHeadcount.pct}
+              eventBoostPct={activeBoostPct}
+              onSelectHour={h => setSelectedHour(h)}
+              onTogglePlay={() => setTimeLapseActive(v => !v)}
+              onResetLive={() => {
+                setTimeLapseActive(false);
+                setSelectedHour(new Date().getHours());
+              }}
+              onToggleHeatmap={() => setHeatmapOn(v => !v)}
+            />
+
+            {/* Tabbed Commuter Toolkit (Features #3–#7) */}
+            <section
+              aria-label="Commuter toolkit"
+              className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-5 space-y-4"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
+                <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Commuter toolkit tabs">
+                  {(
+                    [
+                      ['planner', 'Trip Planner', Route],
+                      ['nearby', 'Near Me', LocateFixed],
+                      ['guidance', 'Coaches & Gates', Users],
+                      ['comfort', 'Accessibility', Accessibility],
+                      [
+                        'events',
+                        eventImpact.matching.length > 0 ? `Events (${eventImpact.matching.length})` : 'Events',
+                        CalendarDays
+                      ]
+                    ] as const
+                  ).map(([id, label, Icon]) => {
+                    const active = commuterTab === id;
+                    return (
+                      <button
+                        key={id}
+                        type="button"
+                        role="tab"
+                        aria-selected={active}
+                        onClick={() => setCommuterTab(id)}
+                        className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 border transition-colors whitespace-nowrap shrink-0 ${
+                          active
+                            ? 'bg-pink-600 text-white border-pink-600'
+                            : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-pink-400'
+                        }`}
+                      >
+                        <Icon className="w-3.5 h-3.5" />
+                        <span>{label}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {commuterTab === 'planner' && (
+                <SmartTripPlanner
+                  cityId={cityId}
+                  crowdMultiplier={effectiveCrowdMultiplier}
+                  delayMinutes={effectiveDelayMinutes}
+                  eventBoostPct={0}
+                  selectedHour={selectedHour}
+                  savedRoutes={profile.savedRoutes}
+                  pendingRouteLoad={pendingRouteLoad}
+                  onPendingRouteHandled={() => setPendingRouteLoad(null)}
+                  onProfileUpdated={() => setProfile(loadCommuterProfile())}
+                />
+              )}
+
+              {commuterTab === 'nearby' && (
+                <NearMeDiscoveryPanel
+                  cityId={cityId}
+                  gtfsFeeds={allGtfsFeeds}
+                  crowdMultiplier={effectiveCrowdMultiplier}
+                  profile={profile}
+                  onProfileUpdated={setProfile}
+                  onJumpToHub={hub => {
+                    setScreen('india');
+                    if (hub.mode === 'airport' && hub.iata) {
+                      handleSelectAirport(hub.iata);
+                    } else if (hub.mode === 'gtfs' && hub.feedId) {
+                      setActiveGtfsId(hub.feedId);
+                      handleSwitchHub('gtfs');
+                    } else {
+                      if (hub.cityId) handleCityChange(hub.cityId);
+                      handleSwitchHub(hub.mode);
+                    }
+                  }}
+                />
+              )}
+
+              {commuterTab === 'guidance' && (
+                <CoachGateGuidancePanel
+                  hubKey={currentHub}
+                  hub={activeHub}
+                  crowdMultiplier={effectiveCrowdMultiplier}
+                  eventBoostPct={0}
+                />
+              )}
+
+              {commuterTab === 'comfort' && (
+                <AccessibilityComfortPanel
+                  hubKey={currentHub}
+                  hub={activeHub}
+                  crowdMultiplier={effectiveCrowdMultiplier}
+                  eventBoostPct={0}
+                />
+              )}
+
+              {commuterTab === 'events' && (
+                <EventDisruptionCalendar
+                  events={calendarEvents}
+                  cityId={cityId}
+                  cityName={activeCityName}
+                  hubKey={currentHub}
+                  selectedDateIso={eventDateIso}
+                  applyEventBoost={applyEventBoost}
+                  activeBoostPct={eventImpact.totalBoostPct}
+                  activeDelayMin={eventImpact.extraDelayMin}
+                  onSelectDate={setEventDateIso}
+                  onToggleApplyBoost={() => setApplyEventBoost(v => !v)}
+                />
+              )}
+            </section>
+
             <ZoneCrowdingPanel
               currentHub={currentHub}
               hub={activeHub}
               allHubs={hubs}
-              crowdMultiplier={crowdMultiplier}
+              crowdMultiplier={effectiveCrowdMultiplier}
               aircraft={liveAirport.aircraft}
               activeGtfsFeed={activeGtfsFeed}
               onSwitchHub={handleSwitchHub}
@@ -1012,8 +1207,8 @@ export default function App() {
             <ScheduleTable
               currentHub={currentHub}
               hub={activeHub}
-              crowdMultiplier={crowdMultiplier}
-              delayMinutes={delayMinutes}
+              crowdMultiplier={effectiveCrowdMultiplier}
+              delayMinutes={effectiveDelayMinutes}
               liveTrain={liveTrain}
               liveAirport={liveAirport}
               activeGtfsFeed={activeGtfsFeed}
@@ -1180,13 +1375,25 @@ export default function App() {
         }}
       />
 
+      <CommuterProfileModal
+        open={profileOpen}
+        profile={profile}
+        onClose={() => setProfileOpen(false)}
+        onSaveProfile={next => setProfile(next)}
+        onLoadRoute={route => {
+          setScreen('india');
+          setCommuterTab('planner');
+          setPendingRouteLoad(route);
+        }}
+      />
+
       <OfflineIndicator />
 
       <LensChat
         currentHub={currentHub}
         allHubs={hubs}
-        crowdMultiplier={crowdMultiplier}
-        delayMinutes={delayMinutes}
+        crowdMultiplier={effectiveCrowdMultiplier}
+        delayMinutes={effectiveDelayMinutes}
         aircraft={liveAirport.aircraft}
         gtfsFeeds={allGtfsFeeds}
         activeGtfsFeed={activeGtfsFeed}

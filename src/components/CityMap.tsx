@@ -48,6 +48,8 @@ interface CityMapProps {
   hub: HubConfig;
   allHubs: Record<HubKey, HubConfig>;
   crowdMultiplier: number;
+  heatmapEnabled?: boolean;
+  heatmapHourLabel?: string;
   tickPhase?: number;
   isDark: boolean;
   aircraft: LiveAircraft[] | null;
@@ -196,6 +198,8 @@ export const CityMap: React.FC<CityMapProps> = ({
   cityId,
   hub,
   crowdMultiplier,
+  heatmapEnabled = true,
+  heatmapHourLabel,
   tickPhase = 0,
   isDark,
   aircraft,
@@ -221,6 +225,7 @@ export const CityMap: React.FC<CityMapProps> = ({
   const popupOpenRef = useRef(false);
 
   const netLayersRef = useRef<{
+    heatmap: L.LayerGroup;
     railLines: L.LayerGroup;
     metroLines: L.LayerGroup;
     railStn: L.LayerGroup;
@@ -286,7 +291,8 @@ export const CityMap: React.FC<CityMapProps> = ({
     rail: true,
     stations: true,
     gtfs: true,
-    crowd: true
+    crowd: true,
+    heatmap: true
   });
   const [netStatus, setNetStatus] = useState<string>('');
   const [rckNote, setRckNote] = useState<string>('');
@@ -318,6 +324,8 @@ export const CityMap: React.FC<CityMapProps> = ({
   selectedLineIdRef.current = selectedLine?.id || '';
   const tickPhaseRef = useRef(tickPhase);
   tickPhaseRef.current = tickPhase;
+  const heatmapEnabledPropRef = useRef(heatmapEnabled);
+  heatmapEnabledPropRef.current = heatmapEnabled;
   const onSelectAirportRef = useRef(onSelectAirport);
   onSelectAirportRef.current = onSelectAirport;
   const onSelectLineRef = useRef(onSelectLine);
@@ -388,6 +396,64 @@ export const CityMap: React.FC<CityMapProps> = ({
         `<br>${seatLbl}: ${formatCount(c.seatsOcc)}/${formatCount(c.seats)} occupied (${c.sp}%)`
       );
     };
+
+    // Crowd Heatmap Halos (rendered under markers and lines)
+    if (on.heatmap && heatmapEnabledPropRef.current) {
+      const heatColor = (pct: number) =>
+        pct >= 80 ? '#ef4444' : pct >= 60 ? '#f97316' : pct >= 40 ? '#eab308' : '#10b981';
+      const baseRadiusM = z <= 5 ? 95000 : z <= 7 ? 42000 : z <= 10 ? 12000 : z <= 13 ? 3500 : 850;
+      const drawn = new Set<string>();
+      const addHalo = (lat: number, lon: number, pct: number, weight = 1) => {
+        const key = `${lat.toFixed(2)},${lon.toFixed(2)}`;
+        if (drawn.has(key) || !inView({ lat, lon })) return;
+        drawn.add(key);
+        const col = heatColor(pct);
+        const intensity = Math.max(0.28, Math.min(1, pct / 100));
+        L.circle([lat, lon], {
+          renderer: cv,
+          radius: baseRadiusM * weight * (0.75 + intensity * 0.6),
+          stroke: false,
+          fillColor: col,
+          fillOpacity: dark ? 0.14 + intensity * 0.16 : 0.12 + intensity * 0.14,
+          interactive: false
+        }).addTo(layers.heatmap);
+        L.circle([lat, lon], {
+          renderer: cv,
+          radius: baseRadiusM * weight * 0.45 * (0.75 + intensity * 0.5),
+          stroke: false,
+          fillColor: col,
+          fillOpacity: dark ? 0.18 + intensity * 0.2 : 0.15 + intensity * 0.18,
+          interactive: false
+        }).addTo(layers.heatmap);
+      };
+
+      CITIES.forEach(c => {
+        if (c.metro) {
+          const avg = Math.round(
+            c.metro.vehicles.reduce((s, v) => s + scaleDensity(v[5], mult), 0) / Math.max(1, c.metro.vehicles.length)
+          );
+          addHalo(c.metro.coords[0], c.metro.coords[1], avg, 1.2);
+        }
+        if (c.rail) {
+          const avg = Math.round(
+            c.rail.vehicles.reduce((s, v) => s + scaleDensity(v[5], mult), 0) / Math.max(1, c.rail.vehicles.length)
+          );
+          addHalo(c.rail.coords[0], c.rail.coords[1], avg, 1.05);
+        }
+      });
+
+      ALL_AIRPORTS.forEach(ap => {
+        const cr = getAirportCrowd(ap, mult);
+        addHalo(ap.lat, ap.lon, cr.pct, 0.95);
+      });
+
+      gtfsFeedsRef.current.forEach(f => {
+        if (f.center?.length === 2) {
+          const cr = getGtfsFeedCrowd(f, mult, tickPhaseRef.current);
+          addHalo(f.center[0], f.center[1], cr.pct, 0.9);
+        }
+      });
+    }
 
     // Airports
     if (on.airports) {
@@ -1129,6 +1195,7 @@ export const CityMap: React.FC<CityMapProps> = ({
     canvasRef.current = L.canvas({ padding: 0.5 }).addTo(map);
     outlineLayerRef.current = L.layerGroup().addTo(map);
     netLayersRef.current = {
+      heatmap: L.layerGroup().addTo(map),
       railLines: L.layerGroup().addTo(map),
       metroLines: L.layerGroup().addTo(map),
       railStn: L.layerGroup().addTo(map),
@@ -1551,12 +1618,12 @@ export const CityMap: React.FC<CityMapProps> = ({
     activeSub
   ]);
 
-  // Re-color network dots/routes when the user adjusts crowd multiplier, 10s live tick fires, or selected line changes
+  // Re-color network dots/routes & heatmap when the user adjusts crowd multiplier, time-lapse hour, heatmap toggle, 10s tick, or selected line changes
   useEffect(() => {
     if (!popupOpenRef.current) {
       renderNetworkLayers();
     }
-  }, [crowdMultiplier, tickPhase, selectedLine?.id]);
+  }, [crowdMultiplier, tickPhase, selectedLine?.id, heatmapEnabled]);
 
   const toggleNetLayer = (key: keyof typeof netOn) => {
     setNetOn(prev => {
@@ -1599,6 +1666,7 @@ export const CityMap: React.FC<CityMapProps> = ({
           </p>
         </div>
         <span className="shrink-0 text-xs font-mono font-semibold text-slate-600 dark:text-slate-300 tabular-nums">
+          {heatmapHourLabel ? `${heatmapHourLabel} · ` : ''}
           {worldMode ? 'World View' : indiaMode ? 'All India' : isDelhiMetro ? 'Station Map' : currentHub === 'airport' ? 'Live Radar' : 'Map'}
         </span>
       </div>
@@ -1763,6 +1831,17 @@ export const CityMap: React.FC<CityMapProps> = ({
             >
               Crowd Colors
             </button>
+            <button
+              type="button"
+              onClick={() => toggleNetLayer('heatmap')}
+              className={`px-2.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 border ${
+                netOn.heatmap && heatmapEnabled
+                  ? 'bg-pink-600 text-white border-pink-600'
+                  : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-700'
+              }`}
+            >
+              Heatmap
+            </button>
           </div>
 
           <MapViewSwitcher
@@ -1864,6 +1943,8 @@ export const CityMap: React.FC<CityMapProps> = ({
                 bearing={perspective.bearing}
                 isDark={isDark}
                 label={hub.name}
+                crowdMultiplier={crowdMultiplier}
+                heatmapEnabled={netOn.heatmap && heatmapEnabled}
               />
             </div>
           )}

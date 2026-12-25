@@ -11707,6 +11707,36 @@ var createLucideIcon = (iconName, iconNode) => {
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var Accessibility = createLucideIcon("accessibility", [
+	["circle", {
+		cx: "16",
+		cy: "4",
+		r: "1",
+		key: "1grugj"
+	}],
+	["path", {
+		d: "m18 19 1-7-6 1",
+		key: "r0i19z"
+	}],
+	["path", {
+		d: "m5 8 3-3 5.5 3-2.36 3.5",
+		key: "9ptxx2"
+	}],
+	["path", {
+		d: "M4.24 14.5a5 5 0 0 0 6.88 6",
+		key: "10kmtu"
+	}],
+	["path", {
+		d: "M13.76 17.5a5 5 0 0 0-6.88-6",
+		key: "2qq6rc"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var Activity = createLucideIcon("activity", [["path", {
 	d: "M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2",
 	key: "169zse"
@@ -11900,6 +11930,58 @@ var Bus = createLucideIcon("bus", [
 		cy: "18",
 		r: "2",
 		key: "1v4tcr"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var CalendarDays = createLucideIcon("calendar-days", [
+	["path", {
+		d: "M8 2v4",
+		key: "1cmpym"
+	}],
+	["path", {
+		d: "M16 2v4",
+		key: "4m81vk"
+	}],
+	["rect", {
+		width: "18",
+		height: "18",
+		x: "3",
+		y: "4",
+		rx: "2",
+		key: "1hopcy"
+	}],
+	["path", {
+		d: "M3 10h18",
+		key: "8toen8"
+	}],
+	["path", {
+		d: "M8 14h.01",
+		key: "6423bh"
+	}],
+	["path", {
+		d: "M12 14h.01",
+		key: "1etili"
+	}],
+	["path", {
+		d: "M16 14h.01",
+		key: "1gbofw"
+	}],
+	["path", {
+		d: "M8 18h.01",
+		key: "lrp35t"
+	}],
+	["path", {
+		d: "M12 18h.01",
+		key: "mhygvu"
+	}],
+	["path", {
+		d: "M16 18h.01",
+		key: "kzsmim"
 	}]
 ]);
 /**
@@ -12173,6 +12255,16 @@ var ExternalLink = createLucideIcon("external-link", [
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var Flame = createLucideIcon("flame", [["path", {
+	d: "M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4",
+	key: "1slcih"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var Gauge = createLucideIcon("gauge", [["path", {
 	d: "m12 14 4-4",
 	key: "9kzdfg"
@@ -12200,6 +12292,56 @@ var Globe = createLucideIcon("globe", [
 	["path", {
 		d: "M2 12h20",
 		key: "9i4pu4"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var IndianRupee = createLucideIcon("indian-rupee", [
+	["path", {
+		d: "M6 3h12",
+		key: "ggurg9"
+	}],
+	["path", {
+		d: "M6 8h12",
+		key: "6g4wlu"
+	}],
+	["path", {
+		d: "m6 13 8.5 8",
+		key: "u1kupk"
+	}],
+	["path", {
+		d: "M6 13h3",
+		key: "wdp6ag"
+	}],
+	["path", {
+		d: "M9 13c6.667 0 6.667-10 0-10",
+		key: "1nkvk2"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Info = createLucideIcon("info", [
+	["circle", {
+		cx: "12",
+		cy: "12",
+		r: "10",
+		key: "1mglay"
+	}],
+	["path", {
+		d: "M12 16v-4",
+		key: "1dtifu"
+	}],
+	["path", {
+		d: "M12 8h.01",
+		key: "e9boi3"
 	}]
 ]);
 /**
@@ -12252,6 +12394,54 @@ var Layers = createLucideIcon("layers", [
 	["path", {
 		d: "M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17",
 		key: "kqbvx6"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var LocateFixed = createLucideIcon("locate-fixed", [
+	["line", {
+		x1: "2",
+		x2: "5",
+		y1: "12",
+		y2: "12",
+		key: "bvdh0s"
+	}],
+	["line", {
+		x1: "19",
+		x2: "22",
+		y1: "12",
+		y2: "12",
+		key: "1tbv5k"
+	}],
+	["line", {
+		x1: "12",
+		x2: "12",
+		y1: "2",
+		y2: "5",
+		key: "11lu5j"
+	}],
+	["line", {
+		x1: "12",
+		x2: "12",
+		y1: "19",
+		y2: "22",
+		key: "x3vr5v"
+	}],
+	["circle", {
+		cx: "12",
+		cy: "12",
+		r: "7",
+		key: "fim9np"
+	}],
+	["circle", {
+		cx: "12",
+		cy: "12",
+		r: "3",
+		key: "1v7zrd"
 	}]
 ]);
 /**
@@ -12462,6 +12652,30 @@ var RotateCcw = createLucideIcon("rotate-ccw", [["path", {
 	d: "M3 3v5h5",
 	key: "1xhq8a"
 }]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Route = createLucideIcon("route", [
+	["circle", {
+		cx: "6",
+		cy: "19",
+		r: "3",
+		key: "1kj8tv"
+	}],
+	["path", {
+		d: "M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15",
+		key: "1d8sl"
+	}],
+	["circle", {
+		cx: "18",
+		cy: "5",
+		r: "3",
+		key: "gq8acd"
+	}]
+]);
 /**
 * @license lucide-react v0.546.0 - ISC
 *
@@ -12777,6 +12991,21 @@ var Upload = createLucideIcon("upload", [
 		key: "ih7n3h"
 	}]
 ]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var User = createLucideIcon("user", [["path", {
+	d: "M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2",
+	key: "975kel"
+}], ["circle", {
+	cx: "12",
+	cy: "7",
+	r: "4",
+	key: "17ys0d"
+}]]);
 /**
 * @license lucide-react v0.546.0 - ISC
 *
@@ -67368,10 +67597,75 @@ function HE(e) {
 	zn.WORKER_URL = e;
 }
 // src/components/MapLibre3DView.tsx
-var MapLibre3DView = ({ center, zoom, pitch, bearing, isDark, label }) => {
+function buildHeatmapGeoJson(center, crowdMultiplier) {
+	const [lat, lon] = center;
+	const clamped = Math.max(.12, Math.min(1, crowdMultiplier));
+	return {
+		type: "FeatureCollection",
+		features: [
+			[
+				0,
+				0,
+				1
+			],
+			[
+				.004,
+				.005,
+				.78
+			],
+			[
+				-.0035,
+				.0045,
+				.68
+			],
+			[
+				.0045,
+				-.004,
+				.72
+			],
+			[
+				-.004,
+				-.0045,
+				.64
+			],
+			[
+				.009,
+				.002,
+				.56
+			],
+			[
+				-.0085,
+				-.0025,
+				.52
+			],
+			[
+				.0015,
+				.01,
+				.58
+			],
+			[
+				-.002,
+				-.0095,
+				.5
+			]
+		].map(([dLat, dLon, factor]) => ({
+			type: "Feature",
+			properties: { weight: Math.max(.15, Math.min(1, clamped * factor)) },
+			geometry: {
+				type: "Point",
+				coordinates: [lon + dLon, lat + dLat]
+			}
+		}))
+	};
+}
+var MapLibre3DView = ({ center, zoom, pitch, bearing, isDark, label, crowdMultiplier = .45, heatmapEnabled = true }) => {
 	const containerRef = import_react.useRef(null);
 	const mapRef = import_react.useRef(null);
 	const [error, setError] = import_react.useState(null);
+	const crowdRef = import_react.useRef(crowdMultiplier);
+	crowdRef.current = crowdMultiplier;
+	const heatmapEnabledRef = import_react.useRef(heatmapEnabled);
+	heatmapEnabledRef.current = heatmapEnabled;
 	import_react.useEffect(() => {
 		const el = containerRef.current;
 		if (!el || mapRef.current) return;
@@ -67420,6 +67714,57 @@ var MapLibre3DView = ({ center, zoom, pitch, bearing, isDark, label }) => {
 						}
 					}, labelLayerId);
 				} catch {}
+				if (!map.getSource("crowd-heatmap-src")) {
+					map.addSource("crowd-heatmap-src", {
+						type: "geojson",
+						data: buildHeatmapGeoJson(center, crowdRef.current)
+					});
+					map.addLayer({
+						id: "crowd-heatmap-layer",
+						type: "heatmap",
+						source: "crowd-heatmap-src",
+						layout: { visibility: heatmapEnabledRef.current ? "visible" : "none" },
+						paint: {
+							"heatmap-weight": ["get", "weight"],
+							"heatmap-intensity": [
+								"interpolate",
+								["linear"],
+								["zoom"],
+								10,
+								.7,
+								16,
+								1.35
+							],
+							"heatmap-radius": [
+								"interpolate",
+								["linear"],
+								["zoom"],
+								10,
+								26,
+								15,
+								62,
+								17,
+								84
+							],
+							"heatmap-opacity": isDark ? .62 : .54,
+							"heatmap-color": [
+								"interpolate",
+								["linear"],
+								["heatmap-density"],
+								0,
+								"rgba(16,185,129,0)",
+								.25,
+								"rgba(16,185,129,0.55)",
+								.5,
+								"rgba(234,179,8,0.72)",
+								.75,
+								"rgba(249,115,22,0.84)",
+								1,
+								"rgba(239,68,68,0.92)"
+							]
+						}
+					}, labelLayerId);
+				}
 				const markerEl = document.createElement("div");
 				markerEl.style.width = "18px";
 				markerEl.style.height = "18px";
@@ -67457,6 +67802,20 @@ var MapLibre3DView = ({ center, zoom, pitch, bearing, isDark, label }) => {
 		center[1],
 		pitch,
 		bearing
+	]);
+	import_react.useEffect(() => {
+		const map = mapRef.current;
+		if (!map) return;
+		try {
+			const src = map.getSource("crowd-heatmap-src");
+			if (src) src.setData(buildHeatmapGeoJson(center, crowdMultiplier));
+			if (map.getLayer("crowd-heatmap-layer")) map.setLayoutProperty("crowd-heatmap-layer", "visibility", heatmapEnabled ? "visible" : "none");
+		} catch {}
+	}, [
+		center[0],
+		center[1],
+		crowdMultiplier,
+		heatmapEnabled
 	]);
 	if (error) return /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 		className: "w-full h-full flex items-center justify-center p-4 text-xs text-slate-500 dark:text-slate-400",
@@ -67614,7 +67973,7 @@ async function queryOverpass(query, signal) {
 	}
 	throw lastErr;
 }
-var CityMap = ({ currentHub, cityId, hub, crowdMultiplier, tickPhase = 0, isDark, aircraft, gtfsFeeds, activeGtfsFeed, indiaMode, worldMode = false, selectedAirportIata, selectedLine = null, lineFocusTick = 0, onSelectAirport, onSelectLine, onSetIndiaMode, onSetWorldMode }) => {
+var CityMap = ({ currentHub, cityId, hub, crowdMultiplier, heatmapEnabled = true, heatmapHourLabel, tickPhase = 0, isDark, aircraft, gtfsFeeds, activeGtfsFeed, indiaMode, worldMode = false, selectedAirportIata, selectedLine = null, lineFocusTick = 0, onSelectAirport, onSelectLine, onSetIndiaMode, onSetWorldMode }) => {
 	const mapElRef = import_react.useRef(null);
 	const mapRef = import_react.useRef(null);
 	const tileRef = import_react.useRef(null);
@@ -67669,7 +68028,8 @@ var CityMap = ({ currentHub, cityId, hub, crowdMultiplier, tickPhase = 0, isDark
 		rail: true,
 		stations: true,
 		gtfs: true,
-		crowd: true
+		crowd: true,
+		heatmap: true
 	});
 	const [netStatus, setNetStatus] = import_react.useState("");
 	const [rckNote, setRckNote] = import_react.useState("");
@@ -67700,6 +68060,8 @@ var CityMap = ({ currentHub, cityId, hub, crowdMultiplier, tickPhase = 0, isDark
 	selectedLineIdRef.current = selectedLine?.id || "";
 	const tickPhaseRef = import_react.useRef(tickPhase);
 	tickPhaseRef.current = tickPhase;
+	const heatmapEnabledPropRef = import_react.useRef(heatmapEnabled);
+	heatmapEnabledPropRef.current = heatmapEnabled;
 	const onSelectAirportRef = import_react.useRef(onSelectAirport);
 	onSelectAirportRef.current = onSelectAirport;
 	const onSelectLineRef = import_react.useRef(onSelectLine);
@@ -67759,6 +68121,57 @@ var CityMap = ({ currentHub, cityId, hub, crowdMultiplier, tickPhase = 0, isDark
 			const seatLbl = kind === "airport" ? "Next flight seats" : kind === "metro" ? "Next train seats" : "Next train berths/seats";
 			return `<br><b style="color:${c.col}">${c.level} · ${c.pct}% crowded</b><br><b>${formatCount(c.people)} of ${formatCount(c.cap)} people</b><br>${seatLbl}: ${formatCount(c.seatsOcc)}/${formatCount(c.seats)} occupied (${c.sp}%)`;
 		};
+		if (on.heatmap && heatmapEnabledPropRef.current) {
+			const heatColor = (pct) => pct >= 80 ? "#ef4444" : pct >= 60 ? "#f97316" : pct >= 40 ? "#eab308" : "#10b981";
+			const baseRadiusM = z <= 5 ? 95e3 : z <= 7 ? 42e3 : z <= 10 ? 12e3 : z <= 13 ? 3500 : 850;
+			const drawn = /* @__PURE__ */ new Set();
+			const addHalo = (lat, lon, pct, weight = 1) => {
+				const key = `${lat.toFixed(2)},${lon.toFixed(2)}`;
+				if (drawn.has(key) || !inView({
+					lat,
+					lon
+				})) return;
+				drawn.add(key);
+				const col = heatColor(pct);
+				const intensity = Math.max(.28, Math.min(1, pct / 100));
+				import_leaflet_src.default.circle([lat, lon], {
+					renderer: cv,
+					radius: baseRadiusM * weight * (.75 + intensity * .6),
+					stroke: false,
+					fillColor: col,
+					fillOpacity: dark ? .14 + intensity * .16 : .12 + intensity * .14,
+					interactive: false
+				}).addTo(layers.heatmap);
+				import_leaflet_src.default.circle([lat, lon], {
+					renderer: cv,
+					radius: baseRadiusM * weight * .45 * (.75 + intensity * .5),
+					stroke: false,
+					fillColor: col,
+					fillOpacity: dark ? .18 + intensity * .2 : .15 + intensity * .18,
+					interactive: false
+				}).addTo(layers.heatmap);
+			};
+			CITIES.forEach((c) => {
+				if (c.metro) {
+					const avg = Math.round(c.metro.vehicles.reduce((s, v) => s + scaleDensity(v[5], mult), 0) / Math.max(1, c.metro.vehicles.length));
+					addHalo(c.metro.coords[0], c.metro.coords[1], avg, 1.2);
+				}
+				if (c.rail) {
+					const avg = Math.round(c.rail.vehicles.reduce((s, v) => s + scaleDensity(v[5], mult), 0) / Math.max(1, c.rail.vehicles.length));
+					addHalo(c.rail.coords[0], c.rail.coords[1], avg, 1.05);
+				}
+			});
+			ALL_AIRPORTS.forEach((ap) => {
+				const cr = getAirportCrowd(ap, mult);
+				addHalo(ap.lat, ap.lon, cr.pct, .95);
+			});
+			gtfsFeedsRef.current.forEach((f) => {
+				if (f.center?.length === 2) {
+					const cr = getGtfsFeedCrowd(f, mult, tickPhaseRef.current);
+					addHalo(f.center[0], f.center[1], cr.pct, .9);
+				}
+			});
+		}
 		if (on.airports) {
 			const have = /* @__PURE__ */ new Set();
 			store.airports.forEach((e) => {
@@ -68438,6 +68851,7 @@ var CityMap = ({ currentHub, cityId, hub, crowdMultiplier, tickPhase = 0, isDark
 		canvasRef.current = import_leaflet_src.default.canvas({ padding: .5 }).addTo(map);
 		outlineLayerRef.current = import_leaflet_src.default.layerGroup().addTo(map);
 		netLayersRef.current = {
+			heatmap: import_leaflet_src.default.layerGroup().addTo(map),
 			railLines: import_leaflet_src.default.layerGroup().addTo(map),
 			metroLines: import_leaflet_src.default.layerGroup().addTo(map),
 			railStn: import_leaflet_src.default.layerGroup().addTo(map),
@@ -68844,7 +69258,8 @@ var CityMap = ({ currentHub, cityId, hub, crowdMultiplier, tickPhase = 0, isDark
 	}, [
 		crowdMultiplier,
 		tickPhase,
-		selectedLine?.id
+		selectedLine?.id,
+		heatmapEnabled
 	]);
 	const toggleNetLayer = (key) => {
 		setNetOn((prev) => {
@@ -68883,9 +69298,9 @@ var CityMap = ({ currentHub, cityId, hub, crowdMultiplier, tickPhase = 0, isDark
 						className: "text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5",
 						children: worldMode || indiaMode ? "Click any colored line, dot, or plane on the map to see exact people counts" : `${hub.area} · ${formatCount(headSummary.people)} of ${formatCount(headSummary.capacity)} people (${headSummary.pct}% full)`
 					})]
-				}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+				}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
 					className: "shrink-0 text-xs font-mono font-semibold text-slate-600 dark:text-slate-300 tabular-nums",
-					children: worldMode ? "World View" : indiaMode ? "All India" : isDelhiMetro ? "Station Map" : currentHub === "airport" ? "Live Radar" : "Map"
+					children: [heatmapHourLabel ? `${heatmapHourLabel} · ` : "", worldMode ? "World View" : indiaMode ? "All India" : isDelhiMetro ? "Station Map" : currentHub === "airport" ? "Live Radar" : "Map"]
 				})]
 			}),
 			!isDelhiMetro && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
@@ -68994,6 +69409,12 @@ var CityMap = ({ currentHub, cityId, hub, crowdMultiplier, tickPhase = 0, isDark
 										onClick: () => toggleNetLayer("crowd"),
 										className: `px-2.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 border ${netOn.crowd ? "bg-slate-900 text-white border-slate-900 dark:bg-slate-100 dark:text-slate-900 dark:border-slate-100" : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-700"}`,
 										children: "Crowd Colors"
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+										type: "button",
+										onClick: () => toggleNetLayer("heatmap"),
+										className: `px-2.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 border ${netOn.heatmap && heatmapEnabled ? "bg-pink-600 text-white border-pink-600" : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-700"}`,
+										children: "Heatmap"
 									})
 								]
 							}),
@@ -69085,7 +69506,9 @@ var CityMap = ({ currentHub, cityId, hub, crowdMultiplier, tickPhase = 0, isDark
 									pitch: perspective.pitch,
 									bearing: perspective.bearing,
 									isDark,
-									label: hub.name
+									label: hub.name,
+									crowdMultiplier,
+									heatmapEnabled: netOn.heatmap && heatmapEnabled
 								})
 							}),
 							mapView === "perspective" && /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [
@@ -76674,6 +77097,185 @@ var WeatherImpactCard = ({ lat, lon, placeLabel }) => {
 		})]
 	});
 };
+// src/utils/profileStorage.ts
+var PROFILE_STORAGE_KEY = "tp_commuter_profile_v1";
+var LEGACY_FAVORITES_KEY = "tp_favorites_v1";
+var PROFILE_CHANGE_EVENT = "passengerlens:profile-changed";
+function createDefaultProfile() {
+	let legacyFavs = [];
+	try {
+		const raw = JSON.parse(localStorage.getItem(LEGACY_FAVORITES_KEY) || "[]");
+		if (Array.isArray(raw)) legacyFavs = raw.slice(0, 20);
+	} catch {}
+	return {
+		displayName: "Commuter Profile",
+		homeCityId: "delhi",
+		defaultThresholdPct: 80,
+		geofenceRadiusKm: 3,
+		geofenceAlertsEnabled: false,
+		favorites: legacyFavs,
+		savedRoutes: [],
+		checkInHistory: [],
+		updatedAt: (/* @__PURE__ */ new Date()).toISOString()
+	};
+}
+function sanitizeFavorite(item) {
+	if (!item || typeof item !== "object") return null;
+	const obj = item;
+	const key = typeof obj.key === "string" ? obj.key.trim().slice(0, 80) : "";
+	const label = typeof obj.label === "string" ? obj.label.trim().slice(0, 80) : "";
+	const mode = obj.mode;
+	if (!key || !label || ![
+		"metro",
+		"train",
+		"airport",
+		"gtfs",
+		"intl"
+	].includes(String(mode))) return null;
+	const threshold = Number(obj.thresholdPct);
+	return {
+		key,
+		label,
+		mode,
+		thresholdPct: Number.isFinite(threshold) ? Math.max(30, Math.min(95, Math.round(threshold))) : 80,
+		cityId: typeof obj.cityId === "string" ? obj.cityId.slice(0, 40) : void 0,
+		iata: typeof obj.iata === "string" ? obj.iata.slice(0, 8) : void 0,
+		lineId: typeof obj.lineId === "string" ? obj.lineId.slice(0, 60) : void 0
+	};
+}
+function sanitizeRoute(item) {
+	if (!item || typeof item !== "object") return null;
+	const obj = item;
+	const id = typeof obj.id === "string" ? obj.id.slice(0, 60) : "";
+	const originId = typeof obj.originId === "string" ? obj.originId.slice(0, 60) : "";
+	const originLabel = typeof obj.originLabel === "string" ? obj.originLabel.slice(0, 80) : "";
+	const destId = typeof obj.destId === "string" ? obj.destId.slice(0, 60) : "";
+	const destLabel = typeof obj.destLabel === "string" ? obj.destLabel.slice(0, 80) : "";
+	const pref = obj.preference;
+	if (!id || !originId || !destId || !originLabel || !destLabel) return null;
+	return {
+		id,
+		originId,
+		originLabel,
+		destId,
+		destLabel,
+		preference: pref === "fastest" || pref === "quietest" ? pref : "balanced",
+		savedAt: typeof obj.savedAt === "string" ? obj.savedAt.slice(0, 40) : (/* @__PURE__ */ new Date()).toISOString()
+	};
+}
+function sanitizeCheckIn(item) {
+	if (!item || typeof item !== "object") return null;
+	const obj = item;
+	const id = typeof obj.id === "string" ? obj.id.slice(0, 60) : "";
+	const targetKey = typeof obj.targetKey === "string" ? obj.targetKey.slice(0, 80) : "";
+	const targetLabel = typeof obj.targetLabel === "string" ? obj.targetLabel.slice(0, 80) : "";
+	const level = obj.level;
+	if (!id || !targetKey || !targetLabel || ![
+		"quiet",
+		"busy",
+		"packed"
+	].includes(String(level))) return null;
+	return {
+		id,
+		targetKey,
+		targetLabel,
+		level,
+		note: typeof obj.note === "string" ? obj.note.slice(0, 180) : "",
+		createdAt: typeof obj.createdAt === "string" ? obj.createdAt.slice(0, 40) : (/* @__PURE__ */ new Date()).toISOString()
+	};
+}
+function sanitizeProfile(raw) {
+	const base = createDefaultProfile();
+	if (!raw || typeof raw !== "object") return base;
+	const obj = raw;
+	const threshold = Number(obj.defaultThresholdPct);
+	const radius = Number(obj.geofenceRadiusKm);
+	const favorites = Array.isArray(obj.favorites) ? obj.favorites.map(sanitizeFavorite).filter((x) => Boolean(x)).slice(0, 25) : base.favorites;
+	const savedRoutes = Array.isArray(obj.savedRoutes) ? obj.savedRoutes.map(sanitizeRoute).filter((x) => Boolean(x)).slice(0, 25) : [];
+	const checkInHistory = Array.isArray(obj.checkInHistory) ? obj.checkInHistory.map(sanitizeCheckIn).filter((x) => Boolean(x)).slice(0, 60) : [];
+	return {
+		displayName: typeof obj.displayName === "string" && obj.displayName.trim() ? obj.displayName.trim().slice(0, 40) : base.displayName,
+		homeCityId: typeof obj.homeCityId === "string" && obj.homeCityId.trim() ? obj.homeCityId.slice(0, 32) : "delhi",
+		defaultThresholdPct: Number.isFinite(threshold) ? Math.max(30, Math.min(95, Math.round(threshold))) : 80,
+		geofenceRadiusKm: Number.isFinite(radius) ? Math.max(.5, Math.min(25, Number(radius.toFixed(1)))) : 3,
+		geofenceAlertsEnabled: Boolean(obj.geofenceAlertsEnabled),
+		favorites,
+		savedRoutes,
+		checkInHistory,
+		updatedAt: typeof obj.updatedAt === "string" ? obj.updatedAt.slice(0, 40) : (/* @__PURE__ */ new Date()).toISOString()
+	};
+}
+function loadCommuterProfile() {
+	try {
+		const raw = localStorage.getItem(PROFILE_STORAGE_KEY);
+		if (!raw) {
+			const def = createDefaultProfile();
+			saveCommuterProfile(def);
+			return def;
+		}
+		return sanitizeProfile(JSON.parse(raw));
+	} catch {
+		return createDefaultProfile();
+	}
+}
+function saveCommuterProfile(next) {
+	const clean = {
+		...sanitizeProfile(next),
+		updatedAt: (/* @__PURE__ */ new Date()).toISOString()
+	};
+	try {
+		localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(clean));
+		localStorage.setItem(LEGACY_FAVORITES_KEY, JSON.stringify(clean.favorites));
+		window.dispatchEvent(new CustomEvent(PROFILE_CHANGE_EVENT, { detail: clean }));
+	} catch {}
+	return clean;
+}
+function appendCheckInHistory(entry) {
+	const current = loadCommuterProfile();
+	const deduped = current.checkInHistory.filter((item) => item.id !== entry.id);
+	return saveCommuterProfile({
+		...current,
+		checkInHistory: [entry, ...deduped].slice(0, 60)
+	});
+}
+function addSavedRoute(route) {
+	const current = loadCommuterProfile();
+	if (current.savedRoutes.find((r) => r.originId === route.originId && r.destId === route.destId && r.preference === route.preference)) return current;
+	const entry = {
+		...route,
+		id: `rt-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+		savedAt: (/* @__PURE__ */ new Date()).toISOString()
+	};
+	return saveCommuterProfile({
+		...current,
+		savedRoutes: [entry, ...current.savedRoutes].slice(0, 25)
+	});
+}
+function removeSavedRoute(routeId) {
+	const current = loadCommuterProfile();
+	return saveCommuterProfile({
+		...current,
+		savedRoutes: current.savedRoutes.filter((r) => r.id !== routeId)
+	});
+}
+function exportProfileBackup(profile) {
+	return JSON.stringify({
+		app: "PassengerLens India",
+		schemaVersion: 1,
+		exportedAt: (/* @__PURE__ */ new Date()).toISOString(),
+		profile: sanitizeProfile(profile)
+	}, null, 2);
+}
+function parseProfileBackup(jsonText) {
+	try {
+		const parsed = JSON.parse(jsonText);
+		const candidate = parsed && typeof parsed === "object" && "profile" in parsed ? parsed.profile : parsed;
+		if (!candidate || typeof candidate !== "object") return null;
+		return sanitizeProfile(candidate);
+	} catch {
+		return null;
+	}
+}
 // src/components/CrowdCheckInWidget.tsx
 var CrowdCheckInWidget = ({ targetKey, targetLabel }) => {
 	const { t } = useI18n();
@@ -76691,6 +77293,15 @@ var CrowdCheckInWidget = ({ targetKey, targetLabel }) => {
 		};
 	}, [targetKey]);
 	const sendReport = async (level) => {
+		const trimmedNote = note.trim();
+		const fallbackEntry = {
+			id: `local-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+			targetKey,
+			targetLabel,
+			level,
+			note: trimmedNote,
+			createdAt: (/* @__PURE__ */ new Date()).toISOString()
+		};
 		setSubmitting(true);
 		try {
 			const res = await fetch("/api/reports", {
@@ -76700,17 +77311,36 @@ var CrowdCheckInWidget = ({ targetKey, targetLabel }) => {
 					targetKey,
 					targetLabel,
 					level,
-					note: note.trim()
+					note: trimmedNote
 				})
 			});
 			if (res.ok) {
 				const json = await res.json();
 				if (Array.isArray(json.reports)) setReports(json.reports);
+				const serverEntry = Array.isArray(json.reports) && json.reports.length > 0 ? json.reports[0] : fallbackEntry;
+				appendCheckInHistory({
+					id: String(serverEntry.id || fallbackEntry.id),
+					targetKey,
+					targetLabel,
+					level,
+					note: trimmedNote,
+					createdAt: String(serverEntry.createdAt || fallbackEntry.createdAt)
+				});
+				setNote("");
+				setJustSent(level);
+				setTimeout(() => setJustSent(null), 2500);
+			} else {
+				appendCheckInHistory(fallbackEntry);
 				setNote("");
 				setJustSent(level);
 				setTimeout(() => setJustSent(null), 2500);
 			}
-		} catch {} finally {
+		} catch {
+			appendCheckInHistory(fallbackEntry);
+			setNote("");
+			setJustSent(level);
+			setTimeout(() => setJustSent(null), 2500);
+		} finally {
 			setSubmitting(false);
 		}
 	};
@@ -79142,28 +79772,33 @@ var OfflineIndicator = () => {
 	});
 };
 // src/components/FavoritesAlertsBar.tsx
-var STORAGE_KEY = "tp_favorites_v1";
-var FavoritesAlertsBar = ({ currentKey, currentLabel, currentMode, currentPct, currentCityId, currentIata, currentLineId, onJump, getLivePct }) => {
+var FavoritesAlertsBar = ({ currentKey, currentLabel, currentMode, currentPct, currentCityId, currentIata, currentLineId, onJump, getLivePct, onOpenProfile }) => {
 	const { t } = useI18n();
-	const [favorites, setFavorites] = import_react.useState(() => {
-		try {
-			const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-			return Array.isArray(saved) ? saved : [];
-		} catch {
-			return [];
-		}
-	});
+	const [favorites, setFavorites] = import_react.useState(() => loadCommuterProfile().favorites);
 	const [notifEnabled, setNotifEnabled] = import_react.useState(typeof Notification !== "undefined" && Notification.permission === "granted");
-	const [alertLimit, setAlertLimit] = import_react.useState(80);
+	const [alertLimit, setAlertLimit] = import_react.useState(() => loadCommuterProfile().defaultThresholdPct);
 	import_react.useEffect(() => {
-		try {
-			localStorage.setItem(STORAGE_KEY, JSON.stringify(favorites));
-		} catch {}
-	}, [favorites]);
+		const sync = () => {
+			const profile = loadCommuterProfile();
+			setFavorites(profile.favorites);
+			setAlertLimit(profile.defaultThresholdPct);
+		};
+		window.addEventListener(PROFILE_CHANGE_EVENT, sync);
+		return () => window.removeEventListener(PROFILE_CHANGE_EVENT, sync);
+	}, []);
+	const persistFavorites = (nextFavs, nextLimit = alertLimit) => {
+		saveCommuterProfile({
+			...loadCommuterProfile(),
+			defaultThresholdPct: nextLimit,
+			favorites: nextFavs
+		});
+		setFavorites(nextFavs);
+		setAlertLimit(nextLimit);
+	};
 	const isPinned = favorites.some((f) => f.key === currentKey);
 	const togglePin = () => {
-		if (isPinned) setFavorites((prev) => prev.filter((f) => f.key !== currentKey));
-		else setFavorites((prev) => [{
+		if (isPinned) persistFavorites(favorites.filter((f) => f.key !== currentKey));
+		else persistFavorites([{
 			key: currentKey,
 			label: currentLabel,
 			mode: currentMode,
@@ -79171,7 +79806,7 @@ var FavoritesAlertsBar = ({ currentKey, currentLabel, currentMode, currentPct, c
 			cityId: currentCityId,
 			iata: currentIata,
 			lineId: currentLineId
-		}, ...prev].slice(0, 10));
+		}, ...favorites].slice(0, 12));
 	};
 	const triggeredAlerts = favorites.map((fav) => ({
 		fav,
@@ -79209,34 +79844,43 @@ var FavoritesAlertsBar = ({ currentKey, currentLabel, currentMode, currentPct, c
 						]
 					})]
 				}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					className: "flex items-center gap-2 shrink-0 text-[11px]",
-					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
-						className: "flex items-center gap-1.5 text-slate-500 dark:text-slate-400",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", { children: [t("alerts"), " ≥"] }), /* @__PURE__ */ import_jsx_runtime.jsx("select", {
-							value: alertLimit,
-							onChange: (e) => setAlertLimit(Number(e.target.value)),
-							className: "px-1.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono text-slate-900 dark:text-slate-100",
-							children: [
-								50,
-								65,
-								75,
-								80,
-								85,
-								90
-							].map((v) => /* @__PURE__ */ import_jsx_runtime.jsxs("option", {
-								value: v,
-								children: [v, "%"]
-							}, v))
-						})]
-					}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-						type: "button",
-						onClick: requestNotif,
-						className: `px-2 py-1 rounded-lg font-semibold flex items-center gap-1 border whitespace-nowrap ${notifEnabled ? "bg-emerald-50 dark:bg-emerald-500/10 border-emerald-200 dark:border-emerald-500/30 text-emerald-700 dark:text-emerald-300" : "bg-slate-100 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300"}`,
-						children: [notifEnabled ? /* @__PURE__ */ import_jsx_runtime.jsx(BellRing, { className: "w-3 h-3" }) : /* @__PURE__ */ import_jsx_runtime.jsx(Bell, { className: "w-3 h-3" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-							className: "hidden sm:inline",
-							children: notifEnabled ? t("enableNotifications") : "Notify"
-						})]
-					})]
+					className: "flex flex-wrap items-center gap-2 shrink-0 text-[11px]",
+					children: [
+						/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
+							className: "flex items-center gap-1.5 text-slate-500 dark:text-slate-400",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", { children: [t("alerts"), " ≥"] }), /* @__PURE__ */ import_jsx_runtime.jsx("select", {
+								value: alertLimit,
+								onChange: (e) => persistFavorites(favorites, Number(e.target.value)),
+								className: "px-1.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono text-slate-900 dark:text-slate-100",
+								children: [
+									50,
+									65,
+									75,
+									80,
+									85,
+									90
+								].map((v) => /* @__PURE__ */ import_jsx_runtime.jsxs("option", {
+									value: v,
+									children: [v, "%"]
+								}, v))
+							})]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+							type: "button",
+							onClick: requestNotif,
+							className: `px-2 py-1 rounded-lg font-semibold flex items-center gap-1 border whitespace-nowrap ${notifEnabled ? "bg-emerald-50 dark:bg-emerald-500/10 border-emerald-200 dark:border-emerald-500/30 text-emerald-700 dark:text-emerald-300" : "bg-slate-100 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300"}`,
+							children: [notifEnabled ? /* @__PURE__ */ import_jsx_runtime.jsx(BellRing, { className: "w-3 h-3" }) : /* @__PURE__ */ import_jsx_runtime.jsx(Bell, { className: "w-3 h-3" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+								className: "hidden sm:inline",
+								children: notifEnabled ? t("enableNotifications") : "Notify"
+							})]
+						}),
+						onOpenProfile && /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+							type: "button",
+							onClick: onOpenProfile,
+							className: "px-2.5 py-1 rounded-lg font-semibold flex items-center gap-1 border whitespace-nowrap bg-slate-100 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-pink-400",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(User, { className: "w-3 h-3 text-pink-600 dark:text-pink-400" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Profile & Backup" })]
+						})
+					]
 				})]
 			}),
 			favorites.length > 0 && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
@@ -79263,7 +79907,7 @@ var FavoritesAlertsBar = ({ currentKey, currentLabel, currentMode, currentPct, c
 							]
 						}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 							type: "button",
-							onClick: () => setFavorites((prev) => prev.filter((x) => x.key !== fav.key)),
+							onClick: () => persistFavorites(favorites.filter((x) => x.key !== fav.key)),
 							"aria-label": `Remove ${fav.label}`,
 							className: "text-slate-400 hover:text-rose-600",
 							children: /* @__PURE__ */ import_jsx_runtime.jsx(Trash2, { className: "w-3 h-3" })
@@ -79279,7 +79923,7 @@ var FavoritesAlertsBar = ({ currentKey, currentLabel, currentMode, currentPct, c
 	});
 };
 // src/components/GlobalToolsDrawer.tsx
-function haversineKm(lat1, lon1, lat2, lon2) {
+function haversineKm$1(lat1, lon1, lat2, lon2) {
 	const toRad = (d) => d * Math.PI / 180;
 	const R = 6371;
 	const dLat = toRad(lat2 - lat1);
@@ -79378,7 +80022,7 @@ var GlobalToolsDrawer = ({ open, initialTab = "search", crowdMultiplier, tickPha
 	const routeOptions = import_react.useMemo(() => {
 		const fromCity = CITIES.find((c) => c.id === routeFrom) || CITIES[0];
 		const toCity = CITIES.find((c) => c.id === routeTo) || CITIES[1] || CITIES[0];
-		const distKm = Math.max(8, Math.round(haversineKm(fromCity.ll[0], fromCity.ll[1], toCity.ll[0], toCity.ll[1])));
+		const distKm = Math.max(8, Math.round(haversineKm$1(fromCity.ll[0], fromCity.ll[1], toCity.ll[0], toCity.ll[1])));
 		const basePct = Math.round(Math.min(96, Math.max(18, crowdMultiplier * 100)));
 		const isShort = distKm <= 60;
 		return {
@@ -79778,6 +80422,2048 @@ var GlobalToolsDrawer = ({ open, initialTab = "search", crowdMultiplier, tickPha
 		})
 	});
 };
+// src/components/CommuterProfileModal.tsx
+var CommuterProfileModal = ({ open, profile, onClose, onSaveProfile, onLoadRoute }) => {
+	const [displayName, setDisplayName] = import_react.useState(profile.displayName);
+	const [homeCityId, setHomeCityId] = import_react.useState(profile.homeCityId);
+	const [defaultThresholdPct, setDefaultThresholdPct] = import_react.useState(profile.defaultThresholdPct);
+	const [geofenceRadiusKm, setGeofenceRadiusKm] = import_react.useState(profile.geofenceRadiusKm);
+	const [geofenceAlertsEnabled, setGeofenceAlertsEnabled] = import_react.useState(profile.geofenceAlertsEnabled);
+	const [statusMessage, setStatusMessage] = import_react.useState(null);
+	const [errorMessage, setErrorMessage] = import_react.useState(null);
+	const [confirmClear, setConfirmClear] = import_react.useState(false);
+	const fileInputRef = import_react.useRef(null);
+	if (!open) return null;
+	const flash = (msg, isError = false) => {
+		if (isError) {
+			setErrorMessage(msg);
+			setStatusMessage(null);
+		} else {
+			setStatusMessage(msg);
+			setErrorMessage(null);
+		}
+		window.setTimeout(() => {
+			setStatusMessage(null);
+			setErrorMessage(null);
+		}, 3200);
+	};
+	const handleSaveSettings = (e) => {
+		e.preventDefault();
+		onSaveProfile(saveCommuterProfile({
+			...profile,
+			displayName: displayName.trim() || "Commuter Profile",
+			homeCityId,
+			defaultThresholdPct,
+			geofenceRadiusKm,
+			geofenceAlertsEnabled
+		}));
+		flash("Profile preferences saved locally on this device.");
+	};
+	const handleExportBackup = () => {
+		const json = exportProfileBackup(profile);
+		const blob = new Blob([json], { type: "application/json" });
+		const url = URL.createObjectURL(blob);
+		const a = document.createElement("a");
+		a.href = url;
+		a.download = `passengerlens-profile-${(/* @__PURE__ */ new Date()).toISOString().slice(0, 10)}.json`;
+		document.body.appendChild(a);
+		a.click();
+		a.remove();
+		URL.revokeObjectURL(url);
+		flash("JSON backup downloaded.");
+	};
+	const handleImportFile = async (e) => {
+		const file = e.target.files?.[0];
+		if (!file) return;
+		try {
+			const parsed = parseProfileBackup(await file.text());
+			if (!parsed) {
+				flash("Invalid backup file format. Choose a PassengerLens JSON export.", true);
+				return;
+			}
+			const saved = saveCommuterProfile(parsed);
+			onSaveProfile(saved);
+			setDisplayName(saved.displayName);
+			setHomeCityId(saved.homeCityId);
+			setDefaultThresholdPct(saved.defaultThresholdPct);
+			setGeofenceRadiusKm(saved.geofenceRadiusKm);
+			setGeofenceAlertsEnabled(saved.geofenceAlertsEnabled);
+			flash("Backup restored successfully.");
+		} catch {
+			flash("Could not read the selected file.", true);
+		} finally {
+			if (fileInputRef.current) fileInputRef.current.value = "";
+		}
+	};
+	const handleDeleteRoute = (routeId) => {
+		onSaveProfile(removeSavedRoute(routeId));
+	};
+	const handleClearProfile = () => {
+		const fresh = saveCommuterProfile({
+			...createDefaultProfile(),
+			favorites: [],
+			savedRoutes: [],
+			checkInHistory: []
+		});
+		onSaveProfile(fresh);
+		setDisplayName(fresh.displayName);
+		setHomeCityId(fresh.homeCityId);
+		setDefaultThresholdPct(fresh.defaultThresholdPct);
+		setGeofenceRadiusKm(fresh.geofenceRadiusKm);
+		setGeofenceAlertsEnabled(fresh.geofenceAlertsEnabled);
+		setConfirmClear(false);
+		flash("Local profile cleared.");
+	};
+	return /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+		className: "fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4",
+		role: "dialog",
+		"aria-modal": "true",
+		"aria-label": "Commuter profile and backup",
+		onClick: onClose,
+		children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+			className: "w-full max-w-2xl max-h-[88vh] overflow-y-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-2xl",
+			onClick: (e) => e.stopPropagation(),
+			children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur px-5 py-4",
+				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "flex items-center gap-2.5 min-w-0",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx(User, { className: "w-5 h-5 text-pink-600 dark:text-pink-400 shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "min-w-0",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
+							className: "text-base font-bold text-slate-900 dark:text-slate-100 truncate",
+							children: "Commuter Profile & Backup"
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+							className: "text-[11px] text-slate-500 dark:text-slate-400",
+							children: "Saved locally on this device · Live check-ins sync via /api/reports"
+						})]
+					})]
+				}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+					type: "button",
+					onClick: onClose,
+					"aria-label": "Close profile dialog",
+					className: "p-1.5 rounded-lg text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800",
+					children: /* @__PURE__ */ import_jsx_runtime.jsx(X$1, { className: "w-4 h-4" })
+				})]
+			}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "p-5 space-y-6",
+				children: [
+					(statusMessage || errorMessage) && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+						className: `rounded-xl border px-3 py-2 text-xs font-medium ${errorMessage ? "border-rose-200 dark:border-rose-500/30 bg-rose-50 dark:bg-rose-500/10 text-rose-700 dark:text-rose-300" : "border-emerald-200 dark:border-emerald-500/30 bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"}`,
+						children: errorMessage || statusMessage
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsxs("form", {
+						onSubmit: handleSaveSettings,
+						className: "space-y-4",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "grid grid-cols-1 sm:grid-cols-2 gap-3",
+							children: [
+								/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
+									className: "block space-y-1",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+										className: "text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400",
+										children: "Display Name"
+									}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
+										type: "text",
+										value: displayName,
+										maxLength: 40,
+										onChange: (e) => setDisplayName(e.target.value),
+										className: "w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-slate-100"
+									})]
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
+									className: "block space-y-1",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+										className: "text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400",
+										children: "Home City"
+									}), /* @__PURE__ */ import_jsx_runtime.jsx("select", {
+										value: homeCityId,
+										onChange: (e) => setHomeCityId(e.target.value),
+										className: "w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-slate-100",
+										children: CITIES.map((city) => /* @__PURE__ */ import_jsx_runtime.jsx("option", {
+											value: city.id,
+											children: city.name
+										}, city.id))
+									})]
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
+									className: "block space-y-1",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+										className: "text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400",
+										children: [
+											"Default Crowd Alert (",
+											defaultThresholdPct,
+											"%)"
+										]
+									}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
+										type: "range",
+										min: 40,
+										max: 95,
+										step: 5,
+										value: defaultThresholdPct,
+										onChange: (e) => setDefaultThresholdPct(Number(e.target.value)),
+										className: "w-full accent-pink-600"
+									})]
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
+									className: "block space-y-1",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+										className: "text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400",
+										children: [
+											"Geofence Radius (",
+											geofenceRadiusKm,
+											" km)"
+										]
+									}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
+										type: "range",
+										min: 1,
+										max: 20,
+										step: .5,
+										value: geofenceRadiusKm,
+										onChange: (e) => setGeofenceRadiusKm(Number(e.target.value)),
+										className: "w-full accent-pink-600"
+									})]
+								})
+							]
+						}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "flex flex-wrap items-center justify-between gap-3 pt-1",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
+								className: "inline-flex items-center gap-2 text-xs text-slate-700 dark:text-slate-300 cursor-pointer",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx("input", {
+									type: "checkbox",
+									checked: geofenceAlertsEnabled,
+									onChange: (e) => setGeofenceAlertsEnabled(e.target.checked),
+									className: "rounded border-slate-300 dark:border-slate-600 accent-pink-600"
+								}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Enable geofence crowd alerts for nearby hubs" })]
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+								type: "submit",
+								className: "px-4 py-2 rounded-xl bg-pink-600 hover:bg-pink-700 text-white text-xs font-semibold transition-colors",
+								children: "Save Preferences"
+							})]
+						})]
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "border-t border-slate-200 dark:border-slate-800 pt-5 space-y-3",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "flex items-center justify-between gap-2",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("h3", {
+								className: "text-sm font-bold text-slate-900 dark:text-slate-100 flex items-center gap-1.5",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx(Route, { className: "w-4 h-4 text-pink-600 dark:text-pink-400" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Saved Commutes" })]
+							}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+								className: "text-[11px] font-mono tabular-nums text-slate-500 dark:text-slate-400",
+								children: [
+									profile.savedRoutes.length,
+									" routes · ",
+									profile.favorites.length,
+									" pinned"
+								]
+							})]
+						}), profile.savedRoutes.length === 0 ? /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+							className: "text-xs text-slate-500 dark:text-slate-400",
+							children: "No saved routes yet. Save a comparison from the Trip Planner tab to revisit it here."
+						}) : /* @__PURE__ */ import_jsx_runtime.jsx("ul", {
+							className: "divide-y divide-slate-200 dark:divide-slate-800 border-y border-slate-200 dark:border-slate-800",
+							children: profile.savedRoutes.map((rt) => /* @__PURE__ */ import_jsx_runtime.jsxs("li", {
+								className: "py-2.5 flex items-center justify-between gap-3",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "min-w-0",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+										className: "text-xs font-semibold text-slate-900 dark:text-slate-100 truncate",
+										children: [
+											rt.originLabel,
+											" → ",
+											rt.destLabel
+										]
+									}), /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+										className: "text-[11px] text-slate-500 dark:text-slate-400",
+										children: [
+											rt.preference.charAt(0).toUpperCase() + rt.preference.slice(1),
+											" ·",
+											" ",
+											new Date(rt.savedAt).toLocaleDateString()
+										]
+									})]
+								}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "flex items-center gap-1.5 shrink-0",
+									children: [onLoadRoute && /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+										type: "button",
+										onClick: () => {
+											onLoadRoute(rt);
+											onClose();
+										},
+										className: "px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-pink-50 dark:hover:bg-pink-500/10 text-[11px] font-semibold text-slate-700 dark:text-slate-200",
+										children: "Open"
+									}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+										type: "button",
+										onClick: () => handleDeleteRoute(rt.id),
+										"aria-label": `Delete saved route ${rt.originLabel} to ${rt.destLabel}`,
+										className: "p-1.5 rounded-lg text-slate-400 hover:text-rose-600",
+										children: /* @__PURE__ */ import_jsx_runtime.jsx(Trash2, { className: "w-3.5 h-3.5" })
+									})]
+								})]
+							}, rt.id))
+						})]
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "border-t border-slate-200 dark:border-slate-800 pt-5 space-y-3",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "flex items-center justify-between gap-2",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("h3", {
+								className: "text-sm font-bold text-slate-900 dark:text-slate-100",
+								children: "Recent Check-In History"
+							}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+								className: "text-[11px] font-mono tabular-nums text-slate-500 dark:text-slate-400",
+								children: [profile.checkInHistory.length, " logged"]
+							})]
+						}), profile.checkInHistory.length === 0 ? /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+							className: "text-xs text-slate-500 dark:text-slate-400",
+							children: "Your crowd check-ins will appear here automatically after you submit one."
+						}) : /* @__PURE__ */ import_jsx_runtime.jsx("ul", {
+							className: "divide-y divide-slate-200 dark:divide-slate-800 max-h-44 overflow-y-auto border-y border-slate-200 dark:border-slate-800",
+							children: profile.checkInHistory.slice(0, 12).map((item) => /* @__PURE__ */ import_jsx_runtime.jsxs("li", {
+								className: "py-2 flex items-start justify-between gap-3 text-xs",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "min-w-0",
+									children: [
+										/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+											className: "font-semibold text-slate-900 dark:text-slate-100",
+											children: item.targetLabel
+										}),
+										/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+											className: `ml-2 font-mono text-[11px] uppercase ${item.level === "quiet" ? "text-emerald-600 dark:text-emerald-400" : item.level === "packed" ? "text-rose-600 dark:text-rose-400" : "text-amber-600 dark:text-amber-400"}`,
+											children: item.level
+										}),
+										item.note && /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+											className: "text-[11px] text-slate-500 dark:text-slate-400 truncate",
+											children: item.note
+										})
+									]
+								}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+									className: "text-[11px] font-mono tabular-nums text-slate-400 shrink-0",
+									children: new Date(item.createdAt).toLocaleString([], {
+										month: "short",
+										day: "numeric",
+										hour: "2-digit",
+										minute: "2-digit"
+									})
+								})]
+							}, item.id))
+						})]
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "border-t border-slate-200 dark:border-slate-800 pt-5 flex flex-wrap items-center justify-between gap-3",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "flex flex-wrap items-center gap-2",
+							children: [
+								/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+									type: "button",
+									onClick: handleExportBackup,
+									className: "px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:border-pink-400 text-xs font-semibold text-slate-700 dark:text-slate-200 flex items-center gap-1.5",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx(Download, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Export JSON Backup" })]
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+									type: "button",
+									onClick: () => fileInputRef.current?.click(),
+									className: "px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:border-pink-400 text-xs font-semibold text-slate-700 dark:text-slate-200 flex items-center gap-1.5",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx(Upload, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Import JSON Backup" })]
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx("input", {
+									ref: fileInputRef,
+									type: "file",
+									accept: "application/json,.json",
+									onChange: handleImportFile,
+									className: "hidden"
+								})
+							]
+						}), !confirmClear ? /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+							type: "button",
+							onClick: () => setConfirmClear(true),
+							className: "px-3 py-2 rounded-xl text-xs font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-500/10 flex items-center gap-1.5",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(RotateCcw, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Clear Local Data" })]
+						}) : /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "flex items-center gap-2",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+								type: "button",
+								onClick: handleClearProfile,
+								className: "px-3 py-1.5 rounded-lg bg-rose-600 text-white text-xs font-semibold",
+								children: "Confirm Reset"
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+								type: "button",
+								onClick: () => setConfirmClear(false),
+								className: "px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-semibold text-slate-600 dark:text-slate-300",
+								children: "Cancel"
+							})]
+						})]
+					})
+				]
+			})]
+		})
+	});
+};
+// src/data/commuterFeatures.ts
+var HOURLY_DEMAND_PROFILE = [
+	.14,
+	.09,
+	.07,
+	.08,
+	.12,
+	.24,
+	.44,
+	.68,
+	.9,
+	.94,
+	.72,
+	.56,
+	.54,
+	.52,
+	.5,
+	.58,
+	.74,
+	.92,
+	.96,
+	.84,
+	.62,
+	.44,
+	.3,
+	.2
+];
+function computeHourMultiplier(baseMultiplier, selectedHour, currentHour, eventBoostPct = 0) {
+	const safeBase = HOURLY_DEMAND_PROFILE[currentHour] || .55;
+	const ratio = (HOURLY_DEMAND_PROFILE[Math.max(0, Math.min(23, selectedHour))] || safeBase) / safeBase;
+	const eventFactor = 1 + eventBoostPct / 100;
+	return Math.max(.12, Math.min(1, baseMultiplier * ratio * eventFactor));
+}
+function formatHourLabel(hour) {
+	const h = (hour % 24 + 24) % 24;
+	return `${String(h).padStart(2, "0")}:00`;
+}
+function getTodayIso() {
+	const d = /* @__PURE__ */ new Date();
+	return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+function addDaysIso(baseIso, days) {
+	const d = /* @__PURE__ */ new Date(`${baseIso}T12:00:00`);
+	d.setDate(d.getDate() + days);
+	return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+function getTransitCalendarEvents() {
+	const today = getTodayIso();
+	return [
+		{
+			id: "evt-today-match",
+			title: "Evening T20 Cricket Match & Stadium Dispersal",
+			dateIso: today,
+			windowLabel: "17:30 – 23:15",
+			category: "sports",
+			cities: [
+				"delhi",
+				"mumbai",
+				"bengaluru",
+				"chennai",
+				"kolkata",
+				"hyderabad",
+				"ahmedabad",
+				"jaipur"
+			],
+			modes: ["metro", "gtfs"],
+			crowdBoostPct: 22,
+			delayImpactMin: 6,
+			severity: "high",
+			advisory: "Expect extra queuing on interchange metro lines and stadium feeder buses after the match ends."
+		},
+		{
+			id: "evt-signal-maintenance",
+			title: "Planned Track Signaling Check (Off-Peak Headway)",
+			dateIso: today,
+			windowLabel: "11:00 – 14:30",
+			category: "disruption",
+			cities: ["all"],
+			modes: ["metro", "train"],
+			crowdBoostPct: 8,
+			delayImpactMin: 5,
+			severity: "elevated",
+			advisory: "Trains may hold 2–4 minutes longer at major interchange junctions; prefer middle or rear coaches."
+		},
+		{
+			id: "evt-weekend-concert",
+			title: "Arena Concert & Cultural Festival Night",
+			dateIso: addDaysIso(today, 2),
+			windowLabel: "18:00 – 23:30",
+			category: "concert",
+			cities: [
+				"mumbai",
+				"delhi",
+				"bengaluru",
+				"hyderabad",
+				"pune"
+			],
+			modes: [
+				"metro",
+				"gtfs",
+				"airport"
+			],
+			crowdBoostPct: 18,
+			delayImpactMin: 4,
+			severity: "elevated",
+			advisory: "Inbound metro traffic peaks around 18:30; return trains fill fastest from 22:15 onward."
+		},
+		{
+			id: "evt-republic-day",
+			title: "Republic Day Rehearsal & Security Screening",
+			dateIso: addDaysIso(today, 5),
+			windowLabel: "06:00 – 12:30",
+			category: "festival",
+			cities: [
+				"delhi",
+				"mumbai",
+				"kolkata",
+				"chennai"
+			],
+			modes: [
+				"metro",
+				"airport",
+				"train"
+			],
+			crowdBoostPct: 24,
+			delayImpactMin: 12,
+			severity: "high",
+			advisory: "Enhanced baggage and ID checks at major terminals and central metro stations. Arrive 20 minutes early."
+		},
+		{
+			id: "evt-monsoon-advisory",
+			title: "Heavy Rain & Waterlogging Advisory",
+			dateIso: addDaysIso(today, 7),
+			windowLabel: "All Day",
+			category: "monsoon",
+			cities: [
+				"mumbai",
+				"chennai",
+				"kolkata",
+				"bengaluru",
+				"kochi"
+			],
+			modes: [
+				"train",
+				"gtfs",
+				"airport"
+			],
+			crowdBoostPct: 16,
+			delayImpactMin: 15,
+			severity: "high",
+			advisory: "Road feeder buses slow down significantly; suburban rail and metro carry diverted commuter volume."
+		},
+		{
+			id: "evt-holiday-surge",
+			title: "Long-Weekend Holiday Travel Surge",
+			dateIso: addDaysIso(today, 10),
+			windowLabel: "07:00 – 22:00",
+			category: "festival",
+			cities: ["all"],
+			modes: [
+				"train",
+				"airport",
+				"gtfs"
+			],
+			crowdBoostPct: 28,
+			delayImpactMin: 10,
+			severity: "high",
+			advisory: "Peak outbound rush across railway terminals and airports. Use DigiYatra / web check-in where available."
+		},
+		{
+			id: "evt-cricket-derby",
+			title: "IPL League Double-Header",
+			dateIso: addDaysIso(today, 14),
+			windowLabel: "14:00 – 23:30",
+			category: "sports",
+			cities: [
+				"mumbai",
+				"bengaluru",
+				"chennai",
+				"kolkata",
+				"delhi",
+				"ahmedabad"
+			],
+			modes: [
+				"metro",
+				"train",
+				"gtfs"
+			],
+			crowdBoostPct: 25,
+			delayImpactMin: 8,
+			severity: "high",
+			advisory: "Both afternoon and evening interchange waves overlap with regular commuter hours."
+		}
+	];
+}
+function getActiveEventImpact(events, cityId, dateIso, hub) {
+	const matching = events.filter((ev) => ev.dateIso === dateIso && (ev.cities.includes("all") || ev.cities.includes(cityId)) && ev.modes.includes(hub));
+	const rawBoost = matching.reduce((acc, ev) => acc + ev.crowdBoostPct, 0);
+	const extraDelayMin = matching.reduce((acc, ev) => acc + ev.delayImpactMin, 0);
+	return {
+		matching,
+		totalBoostPct: Math.min(45, rawBoost),
+		extraDelayMin: Math.min(30, extraDelayMin)
+	};
+}
+function haversineKm(a, b) {
+	const toRad = (deg) => deg * Math.PI / 180;
+	const R = 6371;
+	const dLat = toRad(b[0] - a[0]);
+	const dLon = toRad(b[1] - a[1]);
+	const lat1 = toRad(a[0]);
+	const lat2 = toRad(b[0]);
+	const h = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(lat1) * Math.cos(lat2) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+	return 2 * R * Math.asin(Math.min(1, Math.sqrt(h)));
+}
+function buildTripNodes() {
+	const nodes = [];
+	CITIES.forEach((c) => {
+		if (c.metro) nodes.push({
+			id: `${c.id}:metro`,
+			label: `${c.name} — ${c.metro.short}`,
+			cityId: c.id,
+			cityName: c.name,
+			mode: "metro",
+			coords: c.metro.coords
+		});
+		if (c.rail) nodes.push({
+			id: `${c.id}:train`,
+			label: `${c.name} — ${c.rail.name} (${c.rail.code})`,
+			cityId: c.id,
+			cityName: c.name,
+			mode: "train",
+			coords: c.rail.coords
+		});
+		if (c.air) {
+			const ap = ALL_AIRPORTS.find((a) => a.iata === c.air?.iata);
+			if (ap) nodes.push({
+				id: `${c.id}:airport:${ap.iata}`,
+				label: `${c.name} — ${ap.iata} Airport`,
+				cityId: c.id,
+				cityName: c.name,
+				mode: "airport",
+				coords: [ap.lat, ap.lon]
+			});
+		}
+	});
+	return nodes;
+}
+function buildRouteOptions(origin, dest, crowdMultiplier, delayMinutes, eventBoostPct, selectedHour) {
+	const distKm = Math.max(4, haversineKm(origin.coords, dest.coords));
+	const interCity = origin.cityId !== dest.cityId && distKm > 65;
+	const effLoad = Math.min(1, crowdMultiplier * (1 + eventBoostPct / 100));
+	const clampPct = (v) => Math.max(12, Math.min(97, Math.round(v)));
+	const offPeakHour = selectedHour >= 16 && selectedHour <= 20 ? 21 : selectedHour >= 7 && selectedHour <= 10 ? 11 : selectedHour;
+	const windowStr = `${formatHourLabel(offPeakHour)} – ${formatHourLabel(offPeakHour + 1)}`;
+	if (interCity) {
+		const flightMin = Math.round(85 + distKm / 12 + delayMinutes);
+		const railMin = Math.round(45 + distKm / 1.15 + delayMinutes * 1.4);
+		const hybridMin = Math.round(flightMin + 28);
+		return [
+			{
+				id: "rt-fastest",
+				label: "Fastest",
+				modes: [
+					"Airport Express",
+					"Flight",
+					"Metro"
+				],
+				totalMin: flightMin,
+				waitMin: Math.round(14 + effLoad * 18),
+				crowdPct: clampPct(58 + effLoad * 26),
+				transfers: 2,
+				fareEstimateInr: Math.round(2800 + distKm * 2.4),
+				bestWindow: windowStr,
+				steps: [
+					`Reach ${origin.cityName} Airport via express connector`,
+					`Security screening (~${Math.round(10 + effLoad * 16)} min, faster via DigiYatra)`,
+					`Direct flight to ${dest.cityName} (${Math.round(distKm)} km)`
+				]
+			},
+			{
+				id: "rt-quietest",
+				label: "Least Crowded",
+				modes: ["AC Chair Car Rail", "Feeder Bus"],
+				totalMin: railMin,
+				waitMin: Math.round(8 + effLoad * 10),
+				crowdPct: clampPct(34 + effLoad * 28),
+				transfers: 1,
+				fareEstimateInr: Math.round(620 + distKm * 1.05),
+				bestWindow: formatHourLabel((selectedHour + 2) % 24) + " – " + formatHourLabel((selectedHour + 3) % 24),
+				steps: [
+					`Board reserved AC coach from ${origin.cityName} rail terminal`,
+					`Direct inter-city rail corridor (${Math.round(distKm)} km)`,
+					`Transfer to local metro / bus at ${dest.cityName}`
+				]
+			},
+			{
+				id: "rt-balanced",
+				label: "Balanced",
+				modes: [
+					"Metro",
+					"Off-Peak Flight",
+					"Bus"
+				],
+				totalMin: hybridMin,
+				waitMin: Math.round(10 + effLoad * 12),
+				crowdPct: clampPct(46 + effLoad * 24),
+				transfers: 2,
+				fareEstimateInr: Math.round(2550 + distKm * 2.15),
+				bestWindow: windowStr,
+				steps: [
+					`Take less-crowded metro line to ${origin.cityName} Airport`,
+					`Board off-peak departure to ${dest.cityName}`,
+					`Direct city shuttle to ${dest.label}`
+				]
+			}
+		];
+	}
+	const metroBase = Math.round(14 + distKm * 2.2 + delayMinutes * .6);
+	const busBase = Math.round(18 + distKm * 3.1 + delayMinutes * 1.1);
+	const mixBase = Math.round(16 + distKm * 2.5 + delayMinutes * .7);
+	return [
+		{
+			id: "rt-fastest",
+			label: "Fastest",
+			modes: ["Metro Express", "Walk"],
+			totalMin: metroBase,
+			waitMin: Math.round(3 + effLoad * 6),
+			crowdPct: clampPct(56 + effLoad * 34),
+			transfers: distKm > 14 ? 1 : 0,
+			fareEstimateInr: Math.round(20 + distKm * 2.1),
+			bestWindow: windowStr,
+			steps: [
+				`Board direct metro toward ${dest.label}`,
+				`Stand near Coach 3 or Coach 6 for quicker interchange exit`,
+				`Arrive in ~${metroBase} min`
+			]
+		},
+		{
+			id: "rt-quietest",
+			label: "Least Crowded",
+			modes: ["AC Feeder Bus", "Rear Metro Coach"],
+			totalMin: busBase,
+			waitMin: Math.round(5 + effLoad * 7),
+			crowdPct: clampPct(28 + effLoad * 32),
+			transfers: 1,
+			fareEstimateInr: Math.round(15 + distKm * 1.6),
+			bestWindow: `${formatHourLabel(offPeakHour)} – ${formatHourLabel(offPeakHour + 1)}`,
+			steps: [
+				`Start on parallel AC feeder route to skip central interchange`,
+				`Switch to outer metro station in quieter coach bay`,
+				`Arrive with ~${Math.max(12, Math.round(22 + effLoad * 18))}% less standing load`
+			]
+		},
+		{
+			id: "rt-balanced",
+			label: "Balanced",
+			modes: ["Metro", "Local Rail / Bus"],
+			totalMin: mixBase,
+			waitMin: Math.round(4 + effLoad * 6),
+			crowdPct: clampPct(42 + effLoad * 30),
+			transfers: 1,
+			fareEstimateInr: Math.round(20 + distKm * 1.85),
+			bestWindow: windowStr,
+			steps: [
+				`Depart ${origin.label} via secondary entrance gate`,
+				`Use middle platform connector to bypass main escalator queue`,
+				`Reach ${dest.label} in ~${mixBase} min`
+			]
+		}
+	];
+}
+function findNearbyHubs(lat, lon, gtfsFeeds, crowdMultiplier, maxItems = 8) {
+	const candidates = [];
+	CITIES.forEach((c) => {
+		if (c.metro) {
+			const avg = Math.round(c.metro.vehicles.reduce((sum, v) => sum + scaleDensity(v[5], crowdMultiplier), 0) / Math.max(1, c.metro.vehicles.length));
+			candidates.push({
+				id: `near:${c.id}:metro`,
+				label: c.metro.name,
+				sublabel: `${c.name} · ${c.metro.system}`,
+				mode: "metro",
+				cityId: c.id,
+				coords: c.metro.coords,
+				distanceKm: haversineKm([lat, lon], c.metro.coords),
+				crowdPct: avg
+			});
+		}
+		if (c.rail) {
+			const avg = Math.round(c.rail.vehicles.reduce((sum, v) => sum + scaleDensity(v[5], crowdMultiplier), 0) / Math.max(1, c.rail.vehicles.length));
+			candidates.push({
+				id: `near:${c.id}:train`,
+				label: `${c.rail.name} (${c.rail.code})`,
+				sublabel: `${c.name} · Railway Station`,
+				mode: "train",
+				cityId: c.id,
+				coords: c.rail.coords,
+				distanceKm: haversineKm([lat, lon], c.rail.coords),
+				crowdPct: avg
+			});
+		}
+	});
+	ALL_AIRPORTS.filter((a) => a.scope !== "international").forEach((ap) => {
+		const cr = getAirportCrowd(ap, crowdMultiplier);
+		candidates.push({
+			id: `near:ap:${ap.iata}`,
+			label: `${ap.name} (${ap.iata})`,
+			sublabel: `${ap.city}, ${ap.state} · Airport`,
+			mode: "airport",
+			iata: ap.iata,
+			coords: [ap.lat, ap.lon],
+			distanceKm: haversineKm([lat, lon], [ap.lat, ap.lon]),
+			crowdPct: cr.pct
+		});
+	});
+	gtfsFeeds.filter((f) => f.scope !== "international" && f.center?.length === 2).forEach((f) => {
+		const cr = getGtfsFeedCrowd(f, crowdMultiplier);
+		candidates.push({
+			id: `near:bus:${f.id}`,
+			label: f.name,
+			sublabel: `${cr.city} · Bus Network`,
+			mode: "gtfs",
+			feedId: f.id,
+			coords: f.center,
+			distanceKm: haversineKm([lat, lon], f.center),
+			crowdPct: cr.pct
+		});
+	});
+	return candidates.sort((a, b) => a.distanceKm - b.distanceKm).slice(0, maxItems);
+}
+function getCoachOrGateGuidance(hubKey, hub, crowdMultiplier, eventBoostPct = 0) {
+	const factor = Math.min(1, crowdMultiplier * (1 + eventBoostPct / 100));
+	const seed = hub.short.split("").reduce((a, ch) => a + ch.charCodeAt(0), 0);
+	if (hubKey === "airport") {
+		const units = [
+			{
+				code: "DY-1",
+				label: "DigiYatra Lane 1",
+				kind: "Fast-Track",
+				base: .42,
+				wait: 3,
+				note: "Face-scan entry · cabin bag priority"
+			},
+			{
+				code: "DY-2",
+				label: "DigiYatra Lane 2",
+				kind: "Fast-Track",
+				base: .5,
+				wait: 4,
+				note: "Best for domestic carry-on only"
+			},
+			{
+				code: "SEC-A",
+				label: "Security A (Main)",
+				kind: "General",
+				base: .88,
+				wait: 15,
+				note: "Peak queue near center check-in"
+			},
+			{
+				code: "SEC-B",
+				label: "Security B (South)",
+				kind: "General",
+				base: .64,
+				wait: 9,
+				note: "Walk 2 min past counter 14"
+			},
+			{
+				code: "SEC-P",
+				label: "Priority / PRM Lane",
+				kind: "Assisted",
+				base: .36,
+				wait: 3,
+				note: "Seniors, families & wheelchair access"
+			},
+			{
+				code: "G-12",
+				label: "Gate Pier B (10–18)",
+				kind: "Boarding",
+				base: .58,
+				wait: 6,
+				note: "Extra seating near café lounge"
+			}
+		].map((l, idx) => {
+			const wobble = ((seed + idx * 13) % 9 - 4) * 2;
+			const pct = Math.max(12, Math.min(97, Math.round(l.base * (40 + factor * 65) + wobble)));
+			return {
+				code: l.code,
+				label: l.label,
+				kind: l.kind,
+				occupancyPct: pct,
+				waitMin: Math.max(2, Math.round(l.wait * (.6 + factor * .9))),
+				note: l.note,
+				recommended: false
+			};
+		});
+		const best = [...units].sort((a, b) => a.occupancyPct - b.occupancyPct)[0];
+		best.recommended = true;
+		return {
+			heading: "Security Lanes & Boarding Gates",
+			units,
+			tip: `Fastest option right now: ${best.label} (~${best.waitMin} min wait, ${best.occupancyPct}% busy).`
+		};
+	}
+	if (hubKey === "gtfs") {
+		const units = [
+			{
+				code: "B1",
+				label: "Bay 1 · Express",
+				kind: "AC Low-Floor",
+				base: .72,
+				wait: 4,
+				note: "Direct corridor bay"
+			},
+			{
+				code: "B2",
+				label: "Bay 2 · Ring Line",
+				kind: "Non-AC",
+				base: .85,
+				wait: 6,
+				note: "High office commuter demand"
+			},
+			{
+				code: "B3",
+				label: "Bay 3 · Feeder",
+				kind: "Electric AC",
+				base: .48,
+				wait: 3,
+				note: "Step-free ramp boarding"
+			},
+			{
+				code: "B4",
+				label: "Bay 4 · Night/Off-Peak",
+				kind: "AC",
+				base: .41,
+				wait: 7,
+				note: "Seats usually available"
+			},
+			{
+				code: "B5",
+				label: "Bay 5 · Airport Shuttle",
+				kind: "Luggage AC",
+				base: .56,
+				wait: 5,
+				note: "Dedicated baggage racks"
+			}
+		].map((b, idx) => {
+			const wobble = ((seed + idx * 11) % 7 - 3) * 2;
+			const pct = Math.max(10, Math.min(96, Math.round(b.base * (38 + factor * 68) + wobble)));
+			return {
+				code: b.code,
+				label: b.label,
+				kind: b.kind,
+				occupancyPct: pct,
+				waitMin: Math.max(2, Math.round(b.wait * (.65 + factor * .8))),
+				note: b.note,
+				recommended: false
+			};
+		});
+		const best = [...units].sort((a, b) => a.occupancyPct - b.occupancyPct)[0];
+		best.recommended = true;
+		return {
+			heading: "Bus Bays & Boarding Zones",
+			units,
+			tip: `Quietest bay: ${best.label} (${best.occupancyPct}% full, ~${best.waitMin} min wait).`
+		};
+	}
+	const units = (hubKey === "metro" ? [
+		{
+			code: "C1",
+			label: "Women Only",
+			kind: "Front · AC",
+			base: .62,
+			note: "Reserved ladies coach at front of train"
+		},
+		{
+			code: "C2",
+			label: "Coach 2",
+			kind: "AC · General",
+			base: .78,
+			note: "Close to front escalator"
+		},
+		{
+			code: "C3",
+			label: "Coach 3",
+			kind: "AC · Quiet",
+			base: .54,
+			note: "Usually lighter than center interchange"
+		},
+		{
+			code: "C4",
+			label: "Coach 4",
+			kind: "AC · Center",
+			base: .94,
+			note: "Directly opposite main footbridge"
+		},
+		{
+			code: "C5",
+			label: "Coach 5",
+			kind: "AC · Center",
+			base: .9,
+			note: "Heavy boarding near lifts"
+		},
+		{
+			code: "C6",
+			label: "Coach 6",
+			kind: "AC · General",
+			base: .58,
+			note: "Balanced seating & standing room"
+		},
+		{
+			code: "C7",
+			label: "Coach 7",
+			kind: "AC · Quiet",
+			base: .44,
+			note: "Lower crowding · best seat odds"
+		},
+		{
+			code: "C8",
+			label: "Coach 8",
+			kind: "Rear · AC",
+			base: .48,
+			note: "Quietest boarding past south pillar"
+		}
+	] : [
+		{
+			code: "SL1",
+			label: "Sleeper S1",
+			kind: "Non-AC",
+			base: .92,
+			note: "High unreserved spillover on peak days"
+		},
+		{
+			code: "SL2",
+			label: "Sleeper S2",
+			kind: "Non-AC",
+			base: .86,
+			note: "Near main overbridge stairs"
+		},
+		{
+			code: "B1",
+			label: "3A Coach B1",
+			kind: "AC 3-Tier",
+			base: .68,
+			note: "Reserved berths · moderate aisle load"
+		},
+		{
+			code: "B2",
+			label: "3A Coach B2",
+			kind: "AC 3-Tier",
+			base: .58,
+			note: "Smoother boarding near PF center"
+		},
+		{
+			code: "A1",
+			label: "2A Coach A1",
+			kind: "AC 2-Tier",
+			base: .44,
+			note: "Spacious berths & quiet cabin"
+		},
+		{
+			code: "H1",
+			label: "1A First AC",
+			kind: "AC First",
+			base: .34,
+			note: "Lowest density · coupe cabins"
+		},
+		{
+			code: "CC",
+			label: "AC Chair Car",
+			kind: "AC Seating",
+			base: .62,
+			note: "Best on short intercity legs"
+		},
+		{
+			code: "LD",
+			label: "Ladies / Senior",
+			kind: "Reserved",
+			base: .49,
+			note: "Lower-berth priority & step access"
+		}
+	]).map((c, idx) => {
+		const wobble = ((seed + idx * 17) % 9 - 4) * 2;
+		const pct = Math.max(10, Math.min(98, Math.round(c.base * (36 + factor * 70) + wobble)));
+		return {
+			code: c.code,
+			label: c.label,
+			kind: c.kind,
+			occupancyPct: pct,
+			note: c.note,
+			recommended: false
+		};
+	});
+	const best = [...units].sort((a, b) => a.occupancyPct - b.occupancyPct)[0];
+	best.recommended = true;
+	return {
+		heading: hubKey === "metro" ? "Platform Position & Metro Coach Load" : "Platform & Train Coach Guidance",
+		units,
+		tip: `Stand near ${best.code} (${best.label}) — lowest load at ${best.occupancyPct}%.`
+	};
+}
+function getAccessibilitySnapshot(hubKey, hub, crowdMultiplier, eventBoostPct = 0) {
+	const factor = Math.min(1, crowdMultiplier * (1 + eventBoostPct / 100));
+	const acLoadPct = Math.max(14, Math.min(94, Math.round(28 + factor * 56)));
+	const nonAcLoadPct = Math.max(22, Math.min(98, Math.round(42 + factor * 58)));
+	const liftOutage = (hub.short.length + hub.capacity % 7) % 5 === 0;
+	return {
+		items: [
+			{
+				id: "lift-status",
+				category: "step-free",
+				title: "Elevators & Escalators",
+				status: liftOutage ? "Partial" : "Operational",
+				detail: liftOutage ? "Main concourse lift under scheduled check; use secondary north-side elevator for platform access." : "All primary platform elevators, ramps, and bidirectional escalators operating normally."
+			},
+			{
+				id: "wheelchair-path",
+				category: "step-free",
+				title: "Wheelchair-Friendly Path",
+				status: "Operational",
+				detail: hubKey === "airport" ? "Level boarding bridges, wide PRM security lane, and curb-to-gate buggy assistance available." : "Step-free tactile route from primary entrance to low-floor boarding zone and reserved seating."
+			},
+			{
+				id: "ac-vs-nonac",
+				category: "comfort",
+				title: "AC vs. Non-AC Crowd Comparison",
+				status: nonAcLoadPct >= 82 ? "Crowded" : "Operational",
+				detail: `Estimated AC load ${acLoadPct}% vs. Non-AC ${nonAcLoadPct}%. ${hubKey === "metro" ? "All metro coaches are climate-controlled." : "AC coaches offer ~14–18% more standing room during peak waves."}`
+			},
+			{
+				id: "women-quiet",
+				category: "comfort",
+				title: hubKey === "airport" ? "Quiet Lounge & Family Zones" : "Women's & Quiet Coach Availability",
+				status: "Operational",
+				detail: hubKey === "airport" ? "Quiet seating area near end-pier gates; nursing rooms and family fast-track counters signed clearly." : "Dedicated women-only coach at front of consist; lower ambient noise typically in rear two coaches."
+			},
+			{
+				id: "tactile-audio",
+				category: "step-free",
+				title: "Audio & Tactile Guidance",
+				status: "Operational",
+				detail: "Braille signage, tactile floor strips, and multilingual arrival announcements active."
+			},
+			{
+				id: "peak-safety",
+				category: "safety",
+				title: "Peak-Hour Safety Notes",
+				status: factor >= .72 ? "Advisory" : "Operational",
+				detail: factor >= .72 ? "Platform edge crowding elevated — stay behind the yellow safety line, keep bags in front, and use security help points if needed." : "Comfortable platform clearance. Security desk and CCTV-monitored waiting bays are staffed."
+			}
+		],
+		acLoadPct,
+		nonAcLoadPct
+	};
+}
+// src/components/HeatmapTimelineBar.tsx
+var HeatmapTimelineBar = ({ selectedHour, currentHour, isPlaying, heatmapEnabled, effectiveCrowdPct, eventBoostPct, onSelectHour, onTogglePlay, onResetLive, onToggleHeatmap }) => {
+	const [speed, setSpeed] = import_react.useState(1);
+	const isLiveNow = selectedHour === currentHour && !isPlaying;
+	import_react.useEffect(() => {
+		if (!isPlaying) return;
+		const ms = speed === 2 ? 650 : 1200;
+		const timer = window.setInterval(() => {
+			onSelectHour((selectedHour + 1) % 24);
+		}, ms);
+		return () => window.clearInterval(timer);
+	}, [
+		isPlaying,
+		selectedHour,
+		speed,
+		onSelectHour
+	]);
+	const barTone = (val, active) => {
+		if (active) return "bg-pink-600 dark:bg-pink-500";
+		if (val >= .85) return "bg-rose-400/80 dark:bg-rose-500/70";
+		if (val >= .6) return "bg-amber-400/85 dark:bg-amber-500/70";
+		return "bg-emerald-400/80 dark:bg-emerald-500/65";
+	};
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("section", {
+		"aria-label": "24-hour crowd heatmap and time-lapse controls",
+		className: "rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-3.5 space-y-3",
+		children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+			className: "flex flex-wrap items-center justify-between gap-2",
+			children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "flex flex-wrap items-center gap-2.5 min-w-0",
+				children: [
+					/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+						type: "button",
+						onClick: onTogglePlay,
+						className: "px-3 py-1.5 rounded-xl bg-pink-600 hover:bg-pink-700 text-white text-xs font-semibold flex items-center gap-1.5 shrink-0",
+						children: [isPlaying ? /* @__PURE__ */ import_jsx_runtime.jsx(Pause, { className: "w-3.5 h-3.5" }) : /* @__PURE__ */ import_jsx_runtime.jsx(Play, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: isPlaying ? "Pause" : "Time-Lapse" })]
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+						type: "button",
+						onClick: () => setSpeed((prev) => prev === 1 ? 2 : 1),
+						className: "px-2 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-[11px] font-mono font-semibold text-slate-700 dark:text-slate-200",
+						title: "Toggle playback speed",
+						children: [speed, "x"]
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+						type: "button",
+						onClick: onResetLive,
+						disabled: isLiveNow,
+						className: `px-2.5 py-1.5 rounded-lg border text-xs font-semibold flex items-center gap-1 transition-colors ${isLiveNow ? "border-slate-200 dark:border-slate-800 text-slate-400 dark:text-slate-600 cursor-default" : "border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:border-pink-400"}`,
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx(RotateCcw, { className: "w-3 h-3" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Live Now" })]
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+						className: "text-xs text-slate-600 dark:text-slate-300 font-medium",
+						children: [
+							/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+								className: "font-mono tabular-nums font-bold text-slate-900 dark:text-slate-100",
+								children: formatHourLabel(selectedHour)
+							}),
+							isLiveNow ? " · Live" : " · Forecast",
+							" · ",
+							/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+								className: "font-mono tabular-nums font-bold text-pink-600 dark:text-pink-400",
+								children: [effectiveCrowdPct, "%"]
+							}),
+							eventBoostPct > 0 && /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+								className: "text-amber-600 dark:text-amber-400 font-mono tabular-nums",
+								children: [
+									" ",
+									"· +",
+									eventBoostPct,
+									"% event boost"
+								]
+							})
+						]
+					})
+				]
+			}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+				type: "button",
+				onClick: onToggleHeatmap,
+				className: `px-2.5 py-1.5 rounded-lg border text-xs font-semibold flex items-center gap-1.5 shrink-0 transition-colors ${heatmapEnabled ? "border-pink-300 dark:border-pink-500/40 bg-pink-50 dark:bg-pink-500/10 text-pink-700 dark:text-pink-300" : "border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300"}`,
+				children: [/* @__PURE__ */ import_jsx_runtime.jsx(Flame, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ import_jsx_runtime.jsxs("span", { children: ["Heatmap ", heatmapEnabled ? "On" : "Off"] })]
+			})]
+		}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+			className: "space-y-1.5",
+			children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+				className: "grid grid-cols-24 gap-1 items-end h-12",
+				style: { gridTemplateColumns: "repeat(24, minmax(0, 1fr))" },
+				children: HOURLY_DEMAND_PROFILE.map((val, hour) => {
+					const active = hour === selectedHour;
+					const boostedVal = Math.min(1, val * (1 + eventBoostPct / 100));
+					const heightPct = Math.max(18, Math.round(boostedVal * 100));
+					return /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+						type: "button",
+						onClick: () => onSelectHour(hour),
+						title: `${formatHourLabel(hour)} · ${Math.round(boostedVal * 100)}% expected demand`,
+						"aria-label": `Select ${formatHourLabel(hour)}`,
+						className: "group h-full flex items-end focus:outline-none",
+						children: /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+							className: `w-full rounded-t-sm transition-all ${barTone(boostedVal, active)} ${active ? "ring-2 ring-pink-500/40" : "opacity-80 group-hover:opacity-100"}`,
+							style: { height: `${heightPct}%` }
+						})
+					}, hour);
+				})
+			}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "flex justify-between text-[10px] font-mono tabular-nums text-slate-400",
+				children: [
+					/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "00:00" }),
+					/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "06:00" }),
+					/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "12:00" }),
+					/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "18:00" }),
+					/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "23:00" })
+				]
+			})]
+		})]
+	});
+};
+// src/components/SmartTripPlanner.tsx
+var PREF_KEY = {
+	Fastest: "fastest",
+	"Least Crowded": "quietest",
+	Balanced: "balanced"
+};
+var SmartTripPlanner = ({ cityId, crowdMultiplier, delayMinutes, eventBoostPct, selectedHour, savedRoutes, pendingRouteLoad, onPendingRouteHandled, onProfileUpdated }) => {
+	const nodes = import_react.useMemo(() => buildTripNodes(), []);
+	const defaultOrigin = import_react.useMemo(() => nodes.find((n) => n.cityId === cityId && n.mode === "metro")?.id || nodes[0]?.id || "", [nodes, cityId]);
+	const defaultDest = import_react.useMemo(() => {
+		return nodes.find((n) => n.cityId === cityId && n.id !== defaultOrigin)?.id || nodes.find((n) => n.id !== defaultOrigin)?.id || "";
+	}, [
+		nodes,
+		cityId,
+		defaultOrigin
+	]);
+	const [originId, setOriginId] = import_react.useState(defaultOrigin);
+	const [destId, setDestId] = import_react.useState(defaultDest);
+	const [selectedOptionId, setSelectedOptionId] = import_react.useState("rt-quietest");
+	const [justSavedId, setJustSavedId] = import_react.useState(null);
+	import_react.useEffect(() => {
+		if (pendingRouteLoad) {
+			setOriginId(pendingRouteLoad.originId);
+			setDestId(pendingRouteLoad.destId);
+			setSelectedOptionId(pendingRouteLoad.preference === "fastest" ? "rt-fastest" : pendingRouteLoad.preference === "quietest" ? "rt-quietest" : "rt-balanced");
+			onPendingRouteHandled?.();
+		}
+	}, [pendingRouteLoad, onPendingRouteHandled]);
+	const origin = nodes.find((n) => n.id === originId) || nodes[0];
+	const dest = nodes.find((n) => n.id === destId) || nodes[1] || nodes[0];
+	const options = import_react.useMemo(() => {
+		if (!origin || !dest || origin.id === dest.id) return [];
+		return buildRouteOptions(origin, dest, crowdMultiplier, delayMinutes, eventBoostPct, selectedHour);
+	}, [
+		origin,
+		dest,
+		crowdMultiplier,
+		delayMinutes,
+		eventBoostPct,
+		selectedHour
+	]);
+	const handleSwap = () => {
+		setOriginId(destId);
+		setDestId(originId);
+	};
+	const handleSave = (opt) => {
+		if (!origin || !dest) return;
+		addSavedRoute({
+			originId: origin.id,
+			originLabel: origin.label,
+			destId: dest.id,
+			destLabel: dest.label,
+			preference: PREF_KEY[opt.label]
+		});
+		setJustSavedId(opt.id);
+		onProfileUpdated();
+		window.setTimeout(() => setJustSavedId(null), 2e3);
+	};
+	const crowdColor = (pct) => pct >= 78 ? "text-rose-600 dark:text-rose-400" : pct >= 55 ? "text-amber-600 dark:text-amber-400" : "text-emerald-600 dark:text-emerald-400";
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+		className: "space-y-4",
+		children: [
+			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] gap-2.5 items-end",
+				children: [
+					/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
+						className: "block space-y-1 min-w-0",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+							className: "text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400",
+							children: "Origin Hub"
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("select", {
+							value: originId,
+							onChange: (e) => setOriginId(e.target.value),
+							className: "w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-xs text-slate-900 dark:text-slate-100",
+							children: nodes.map((n) => /* @__PURE__ */ import_jsx_runtime.jsx("option", {
+								value: n.id,
+								children: n.label
+							}, n.id))
+						})]
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+						type: "button",
+						onClick: handleSwap,
+						"aria-label": "Swap origin and destination",
+						className: "h-9 px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:border-pink-400 text-slate-700 dark:text-slate-200 flex items-center justify-center shrink-0",
+						children: /* @__PURE__ */ import_jsx_runtime.jsx(ArrowLeftRight, { className: "w-4 h-4" })
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
+						className: "block space-y-1 min-w-0",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+							className: "text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400",
+							children: "Destination Hub"
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("select", {
+							value: destId,
+							onChange: (e) => setDestId(e.target.value),
+							className: "w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-xs text-slate-900 dark:text-slate-100",
+							children: nodes.map((n) => /* @__PURE__ */ import_jsx_runtime.jsx("option", {
+								value: n.id,
+								children: n.label
+							}, n.id))
+						})]
+					})
+				]
+			}),
+			options.length === 0 ? /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+				className: "text-xs text-slate-500 dark:text-slate-400",
+				children: "Choose two different hubs to compare Fastest, Least Crowded, and Balanced routes."
+			}) : /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+				className: "grid grid-cols-1 lg:grid-cols-3 gap-3",
+				children: options.map((opt) => {
+					const active = selectedOptionId === opt.id;
+					const saved = justSavedId === opt.id;
+					return /* @__PURE__ */ import_jsx_runtime.jsxs("article", {
+						onClick: () => setSelectedOptionId(opt.id),
+						className: `rounded-xl border p-3.5 space-y-3 cursor-pointer transition-colors ${active ? "border-pink-500/60 bg-pink-50/40 dark:bg-pink-500/5" : "border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/60 hover:border-slate-300 dark:hover:border-slate-700"}`,
+						children: [
+							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "flex items-start justify-between gap-2",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("h4", {
+									className: "text-sm font-bold text-slate-900 dark:text-slate-100",
+									children: opt.label
+								}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+									className: "text-[11px] text-slate-500 dark:text-slate-400",
+									children: opt.modes.join(" · ")
+								})] }), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+									className: `font-mono tabular-nums text-sm font-bold ${crowdColor(opt.crowdPct)}`,
+									children: [opt.crowdPct, "% load"]
+								})]
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-mono tabular-nums text-slate-700 dark:text-slate-300 border-y border-slate-200/80 dark:border-slate-800 py-2",
+								children: [
+									/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+										className: "inline-flex items-center gap-1",
+										children: [
+											/* @__PURE__ */ import_jsx_runtime.jsx(Clock, { className: "w-3 h-3 text-slate-400" }),
+											opt.totalMin,
+											" min"
+										]
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsxs("span", { children: [
+										"Wait ~",
+										opt.waitMin,
+										"m"
+									] }),
+									/* @__PURE__ */ import_jsx_runtime.jsxs("span", { children: [
+										opt.transfers,
+										" ",
+										opt.transfers === 1 ? "transfer" : "transfers"
+									] }),
+									/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+										className: "inline-flex items-center gap-0.5",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx(IndianRupee, { className: "w-3 h-3 text-slate-400" }), opt.fareEstimateInr]
+									})
+								]
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsx("ol", {
+								className: "space-y-1 text-[11px] text-slate-600 dark:text-slate-300 list-decimal list-inside",
+								children: opt.steps.map((step, idx) => /* @__PURE__ */ import_jsx_runtime.jsx("li", { children: step }, idx))
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "flex items-center justify-between gap-2 pt-1",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+									className: "text-[11px] text-slate-500 dark:text-slate-400",
+									children: ["Best window: ", /* @__PURE__ */ import_jsx_runtime.jsx("strong", {
+										className: "font-mono text-slate-700 dark:text-slate-200",
+										children: opt.bestWindow
+									})]
+								}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+									type: "button",
+									onClick: (e) => {
+										e.stopPropagation();
+										handleSave(opt);
+									},
+									className: `px-2.5 py-1 rounded-lg text-[11px] font-semibold flex items-center gap-1 border shrink-0 ${saved ? "border-emerald-300 dark:border-emerald-500/40 bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-300" : "border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:border-pink-400"}`,
+									children: [saved ? /* @__PURE__ */ import_jsx_runtime.jsx(Check, { className: "w-3 h-3" }) : /* @__PURE__ */ import_jsx_runtime.jsx(Bookmark, { className: "w-3 h-3" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: saved ? "Saved" : "Save Route" })]
+								})]
+							})
+						]
+					}, opt.id);
+				})
+			}),
+			savedRoutes.length > 0 && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "pt-2 border-t border-slate-200 dark:border-slate-800 space-y-2",
+				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+					className: "text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400 flex items-center gap-1.5",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx(Route, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Quick Load Saved Routes" })]
+				}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+					className: "flex flex-wrap gap-2",
+					children: savedRoutes.slice(0, 6).map((rt) => /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-[11px]",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+							type: "button",
+							onClick: () => {
+								setOriginId(rt.originId);
+								setDestId(rt.destId);
+								setSelectedOptionId(rt.preference === "fastest" ? "rt-fastest" : rt.preference === "quietest" ? "rt-quietest" : "rt-balanced");
+							},
+							className: "font-semibold text-slate-700 dark:text-slate-200 hover:text-pink-600 dark:hover:text-pink-400",
+							children: [
+								rt.originLabel.split(" — ")[0],
+								" → ",
+								rt.destLabel.split(" — ")[0],
+								" (",
+								rt.preference,
+								")"
+							]
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+							type: "button",
+							onClick: () => {
+								removeSavedRoute(rt.id);
+								onProfileUpdated();
+							},
+							"aria-label": "Remove saved route",
+							className: "text-slate-400 hover:text-rose-600",
+							children: /* @__PURE__ */ import_jsx_runtime.jsx(Trash2, { className: "w-3 h-3" })
+						})]
+					}, rt.id))
+				})]
+			})
+		]
+	});
+};
+// src/components/NearMeDiscoveryPanel.tsx
+var NearMeDiscoveryPanel = ({ cityId, gtfsFeeds, crowdMultiplier, profile, onProfileUpdated, onJumpToHub }) => {
+	const defaultCity = CITIES.find((c) => c.id === cityId) || CITIES[0];
+	const [coords, setCoords] = import_react.useState(defaultCity.ll);
+	const [locationLabel, setLocationLabel] = import_react.useState(`Using ${defaultCity.name} city center`);
+	const [locating, setLocating] = import_react.useState(false);
+	const [gpsError, setGpsError] = import_react.useState(null);
+	const [notifPerm, setNotifPerm] = import_react.useState(typeof Notification !== "undefined" ? Notification.permission : "unsupported");
+	const lastAlertedRef = import_react.useRef("");
+	const nearbyHubs = import_react.useMemo(() => findNearbyHubs(coords[0], coords[1], gtfsFeeds, crowdMultiplier, 10), [
+		coords,
+		gtfsFeeds,
+		crowdMultiplier
+	]);
+	const geofenceHits = import_react.useMemo(() => nearbyHubs.filter((h) => h.distanceKm <= profile.geofenceRadiusKm && h.crowdPct >= profile.defaultThresholdPct), [
+		nearbyHubs,
+		profile.geofenceRadiusKm,
+		profile.defaultThresholdPct
+	]);
+	import_react.useEffect(() => {
+		if (!profile.geofenceAlertsEnabled || geofenceHits.length === 0) return;
+		const signature = geofenceHits.map((h) => `${h.id}:${Math.round(h.crowdPct / 5)}`).join("|");
+		if (signature === lastAlertedRef.current) return;
+		lastAlertedRef.current = signature;
+		if (typeof Notification !== "undefined" && Notification.permission === "granted") try {
+			new Notification("PassengerLens Geofence Alert", { body: `${geofenceHits[0].label} (${geofenceHits[0].distanceKm.toFixed(1)} km away) is at ${geofenceHits[0].crowdPct}% load.` });
+		} catch {}
+	}, [profile.geofenceAlertsEnabled, geofenceHits]);
+	const handleUseGps = () => {
+		if (!navigator.geolocation) {
+			setGpsError("Geolocation is unavailable on this browser. Choose a city fallback below.");
+			return;
+		}
+		setLocating(true);
+		setGpsError(null);
+		navigator.geolocation.getCurrentPosition((pos) => {
+			setCoords([pos.coords.latitude, pos.coords.longitude]);
+			setLocationLabel(`GPS fix (${pos.coords.latitude.toFixed(3)}, ${pos.coords.longitude.toFixed(3)})`);
+			setLocating(false);
+		}, (err) => {
+			setLocating(false);
+			setGpsError(err.code === err.PERMISSION_DENIED ? "Location permission denied. Pick a fallback city below to inspect nearby hubs." : "Could not obtain a GPS signal. Pick a fallback city below.");
+		}, {
+			enableHighAccuracy: false,
+			timeout: 8e3,
+			maximumAge: 6e4
+		});
+	};
+	const handleToggleAlerts = async () => {
+		const enabling = !profile.geofenceAlertsEnabled;
+		if (enabling && typeof Notification !== "undefined" && Notification.permission === "default") try {
+			const perm = await Notification.requestPermission();
+			setNotifPerm(perm);
+		} catch {}
+		onProfileUpdated(saveCommuterProfile({
+			...profile,
+			geofenceAlertsEnabled: enabling
+		}));
+	};
+	const updateGeofence = (nextRadius, nextThreshold) => {
+		onProfileUpdated(saveCommuterProfile({
+			...profile,
+			geofenceRadiusKm: nextRadius,
+			defaultThresholdPct: nextThreshold
+		}));
+	};
+	const crowdText = (pct) => pct >= 78 ? "text-rose-600 dark:text-rose-400" : pct >= 55 ? "text-amber-600 dark:text-amber-400" : "text-emerald-600 dark:text-emerald-400";
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+		className: "space-y-4",
+		children: [
+			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "flex flex-wrap items-center justify-between gap-3",
+				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "flex flex-wrap items-center gap-2",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+						type: "button",
+						onClick: handleUseGps,
+						disabled: locating,
+						className: "px-3 py-2 rounded-xl bg-pink-600 hover:bg-pink-700 disabled:opacity-60 text-white text-xs font-semibold flex items-center gap-1.5",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx(LocateFixed, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: locating ? "Locating…" : "Use My GPS" })]
+					}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+						className: "text-xs text-slate-600 dark:text-slate-300 flex items-center gap-1",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx(MapPin, { className: "w-3.5 h-3.5 text-slate-400" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: locationLabel })]
+					})]
+				}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+					type: "button",
+					onClick: handleToggleAlerts,
+					className: `px-3 py-1.5 rounded-xl border text-xs font-semibold flex items-center gap-1.5 ${profile.geofenceAlertsEnabled ? "border-emerald-300 dark:border-emerald-500/40 bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-300" : "border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200"}`,
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx(BellRing, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ import_jsx_runtime.jsxs("span", { children: [
+						"Geofence Alerts ",
+						profile.geofenceAlertsEnabled ? "On" : "Off",
+						notifPerm === "denied" ? " (In-App)" : ""
+					] })]
+				})]
+			}),
+			gpsError && /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+				className: "text-xs text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/30 rounded-xl px-3 py-2",
+				children: gpsError
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "flex flex-wrap items-center gap-1.5",
+				children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+					className: "text-[11px] font-semibold text-slate-500 dark:text-slate-400 mr-1",
+					children: "Fallback city:"
+				}), CITIES.map((city) => /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+					type: "button",
+					onClick: () => {
+						setCoords(city.ll);
+						setLocationLabel(`Using ${city.name} city center`);
+						setGpsError(null);
+					},
+					className: "px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:border-pink-400 text-[11px] font-medium text-slate-700 dark:text-slate-200",
+					children: city.name
+				}, city.id))]
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "grid grid-cols-1 sm:grid-cols-2 gap-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 p-3",
+				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
+					className: "space-y-1",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+						className: "text-[11px] font-semibold text-slate-600 dark:text-slate-300 flex justify-between",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Geofence Radius" }), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+							className: "font-mono tabular-nums",
+							children: [profile.geofenceRadiusKm, " km"]
+						})]
+					}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
+						type: "range",
+						min: 1,
+						max: 25,
+						step: .5,
+						value: profile.geofenceRadiusKm,
+						onChange: (e) => updateGeofence(Number(e.target.value), profile.defaultThresholdPct),
+						className: "w-full accent-pink-600"
+					})]
+				}), /* @__PURE__ */ import_jsx_runtime.jsxs("label", {
+					className: "space-y-1",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+						className: "text-[11px] font-semibold text-slate-600 dark:text-slate-300 flex justify-between",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Alert Threshold" }), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+							className: "font-mono tabular-nums",
+							children: [
+								"≥ ",
+								profile.defaultThresholdPct,
+								"%"
+							]
+						})]
+					}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
+						type: "range",
+						min: 40,
+						max: 95,
+						step: 5,
+						value: profile.defaultThresholdPct,
+						onChange: (e) => updateGeofence(profile.geofenceRadiusKm, Number(e.target.value)),
+						className: "w-full accent-pink-600"
+					})]
+				})]
+			}),
+			profile.geofenceAlertsEnabled && geofenceHits.length > 0 && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "rounded-xl border border-rose-200 dark:border-rose-500/30 bg-rose-50 dark:bg-rose-500/10 px-3 py-2 text-xs font-medium text-rose-700 dark:text-rose-300 flex items-start gap-2",
+				children: [/* @__PURE__ */ import_jsx_runtime.jsx(BellRing, { className: "w-4 h-4 shrink-0 mt-0.5" }), /* @__PURE__ */ import_jsx_runtime.jsxs("span", { children: [
+					geofenceHits.length,
+					" nearby ",
+					geofenceHits.length === 1 ? "hub exceeds" : "hubs exceed",
+					" ",
+					profile.defaultThresholdPct,
+					"% within ",
+					profile.geofenceRadiusKm,
+					" km:",
+					" ",
+					geofenceHits.map((h) => `${h.label} (${h.crowdPct}%)`).join(", "),
+					"."
+				] })]
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("ul", {
+				className: "divide-y divide-slate-200 dark:divide-slate-800 border-y border-slate-200 dark:border-slate-800",
+				children: nearbyHubs.map((hub) => {
+					const insideFence = hub.distanceKm <= profile.geofenceRadiusKm;
+					return /* @__PURE__ */ import_jsx_runtime.jsxs("li", {
+						className: "py-2.5 flex items-center justify-between gap-3",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "min-w-0",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+								className: "text-xs font-semibold text-slate-900 dark:text-slate-100 truncate",
+								children: hub.label
+							}), /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+								className: "text-[11px] text-slate-500 dark:text-slate-400 truncate",
+								children: [
+									hub.sublabel,
+									" ·",
+									" ",
+									/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+										className: "font-mono tabular-nums",
+										children: hub.distanceKm < 1 ? `${Math.round(hub.distanceKm * 1e3)} m` : `${hub.distanceKm.toFixed(1)} km`
+									}),
+									insideFence && /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+										className: "text-pink-600 dark:text-pink-400 font-semibold",
+										children: " · In geofence"
+									})
+								]
+							})]
+						}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "flex items-center gap-3 shrink-0",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+								className: `font-mono tabular-nums text-xs font-bold ${crowdText(hub.crowdPct)}`,
+								children: [hub.crowdPct, "%"]
+							}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+								type: "button",
+								onClick: () => onJumpToHub(hub),
+								className: "px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:border-pink-400 text-[11px] font-semibold text-slate-700 dark:text-slate-200 flex items-center gap-1",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx(Navigation, { className: "w-3 h-3" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Jump" })]
+							})]
+						})]
+					}, hub.id);
+				})
+			})
+		]
+	});
+};
+// src/components/CoachGateGuidancePanel.tsx
+var CoachGateGuidancePanel = ({ hubKey, hub, crowdMultiplier, eventBoostPct }) => {
+	const guidance = import_react.useMemo(() => getCoachOrGateGuidance(hubKey, hub, crowdMultiplier, eventBoostPct), [
+		hubKey,
+		hub,
+		crowdMultiplier,
+		eventBoostPct
+	]);
+	const barColor = (pct, recommended) => {
+		if (recommended) return "bg-emerald-500";
+		if (pct >= 78) return "bg-rose-500";
+		if (pct >= 55) return "bg-amber-500";
+		return "bg-emerald-400";
+	};
+	const pctColor = (pct) => pct >= 78 ? "text-rose-600 dark:text-rose-400" : pct >= 55 ? "text-amber-600 dark:text-amber-400" : "text-emerald-600 dark:text-emerald-400";
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+		className: "space-y-4",
+		children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+			className: "flex flex-wrap items-center justify-between gap-2",
+			children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("h4", {
+				className: "text-sm font-bold text-slate-900 dark:text-slate-100",
+				children: guidance.heading
+			}), /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+				className: "text-xs text-slate-500 dark:text-slate-400",
+				children: [hub.name, " · Live estimate per boarding zone"]
+			})] }), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "text-xs font-medium text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/30 rounded-xl px-3 py-1.5 flex items-center gap-1.5",
+				children: [/* @__PURE__ */ import_jsx_runtime.jsx(CircleCheck, { className: "w-3.5 h-3.5 shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: guidance.tip })]
+			})]
+		}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+			className: "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5",
+			children: guidance.units.map((unit) => /* @__PURE__ */ import_jsx_runtime.jsxs("article", {
+				className: `rounded-xl border p-3 space-y-2 transition-colors ${unit.recommended ? "border-emerald-400/70 dark:border-emerald-500/50 bg-emerald-50/40 dark:bg-emerald-500/5" : "border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/60"}`,
+				children: [
+					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "flex items-start justify-between gap-2",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "min-w-0",
+							children: [
+								/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+									className: "text-xs font-mono font-bold text-slate-900 dark:text-slate-100",
+									children: [unit.code, unit.recommended && /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+										className: "ml-1.5 font-sans text-[10px] font-semibold text-emerald-700 dark:text-emerald-300",
+										children: "Recommended"
+									})]
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+									className: "text-xs font-semibold text-slate-700 dark:text-slate-200 truncate",
+									children: unit.label
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+									className: "text-[11px] text-slate-500 dark:text-slate-400",
+									children: unit.kind
+								})
+							]
+						}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+							className: `font-mono tabular-nums text-xs font-bold shrink-0 ${pctColor(unit.occupancyPct)}`,
+							children: [unit.occupancyPct, "%"]
+						})]
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+						className: "h-1.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden",
+						children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+							className: `h-full rounded-full transition-all ${barColor(unit.occupancyPct, unit.recommended)}`,
+							style: { width: `${unit.occupancyPct}%` }
+						})
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "flex items-start justify-between gap-2 text-[11px] text-slate-600 dark:text-slate-300",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+							className: "inline-flex items-start gap-1",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Info, { className: "w-3 h-3 text-slate-400 shrink-0 mt-0.5" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: unit.note })]
+						}), typeof unit.waitMin === "number" && /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+							className: "inline-flex items-center gap-0.5 font-mono tabular-nums text-slate-500 dark:text-slate-400 shrink-0",
+							children: [
+								/* @__PURE__ */ import_jsx_runtime.jsx(Clock, { className: "w-3 h-3" }),
+								unit.waitMin,
+								"m"
+							]
+						})]
+					})
+				]
+			}, unit.code))
+		})]
+	});
+};
+// src/components/AccessibilityComfortPanel.tsx
+var FILTER_TABS = [
+	{
+		id: "all",
+		label: "All"
+	},
+	{
+		id: "step-free",
+		label: "Step-Free"
+	},
+	{
+		id: "comfort",
+		label: "Comfort"
+	},
+	{
+		id: "safety",
+		label: "Safety"
+	}
+];
+var AccessibilityComfortPanel = ({ hubKey, hub, crowdMultiplier, eventBoostPct }) => {
+	const [filter, setFilter] = import_react.useState("all");
+	const snapshot = import_react.useMemo(() => getAccessibilitySnapshot(hubKey, hub, crowdMultiplier, eventBoostPct), [
+		hubKey,
+		hub,
+		crowdMultiplier,
+		eventBoostPct
+	]);
+	const visibleItems = filter === "all" ? snapshot.items : snapshot.items.filter((item) => item.category === filter);
+	const statusTone = (status) => {
+		if (status === "Operational") return "text-emerald-600 dark:text-emerald-400";
+		if (status === "Crowded") return "text-rose-600 dark:text-rose-400";
+		return "text-amber-600 dark:text-amber-400";
+	};
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+		className: "space-y-4",
+		children: [
+			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "flex flex-wrap items-center justify-between gap-3",
+				children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+					className: "flex flex-wrap gap-1.5",
+					role: "tablist",
+					"aria-label": "Filter comfort items",
+					children: FILTER_TABS.map((tab) => {
+						const active = filter === tab.id;
+						return /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+							type: "button",
+							role: "tab",
+							"aria-selected": active,
+							onClick: () => setFilter(tab.id),
+							className: `px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${active ? "bg-pink-600 text-white border-pink-600" : "bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-pink-400"}`,
+							children: tab.label
+						}, tab.id);
+					})
+				}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+					className: "text-[11px] text-slate-500 dark:text-slate-400 flex items-center gap-1.5",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx(Accessibility, { className: "w-3.5 h-3.5 text-pink-600 dark:text-pink-400" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: hub.name })]
+				})]
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "grid grid-cols-1 sm:grid-cols-2 gap-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 p-3.5",
+				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "space-y-1.5",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "flex items-center justify-between text-xs",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+							className: "font-semibold text-slate-700 dark:text-slate-200 inline-flex items-center gap-1.5",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Wind, { className: "w-3.5 h-3.5 text-sky-600 dark:text-sky-400" }), "AC Coaches / Zones"]
+						}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+							className: "font-mono tabular-nums font-bold text-slate-900 dark:text-slate-100",
+							children: [snapshot.acLoadPct, "%"]
+						})]
+					}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+						className: "h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden",
+						children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+							className: `h-full rounded-full transition-all ${snapshot.acLoadPct >= 78 ? "bg-rose-500" : snapshot.acLoadPct >= 55 ? "bg-amber-500" : "bg-emerald-500"}`,
+							style: { width: `${snapshot.acLoadPct}%` }
+						})
+					})]
+				}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "space-y-1.5",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "flex items-center justify-between text-xs",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+							className: "font-semibold text-slate-700 dark:text-slate-200 inline-flex items-center gap-1.5",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(ShieldCheck, { className: "w-3.5 h-3.5 text-amber-600 dark:text-amber-400" }), "Non-AC / General"]
+						}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+							className: "font-mono tabular-nums font-bold text-slate-900 dark:text-slate-100",
+							children: [snapshot.nonAcLoadPct, "%"]
+						})]
+					}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+						className: "h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden",
+						children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+							className: `h-full rounded-full transition-all ${snapshot.nonAcLoadPct >= 78 ? "bg-rose-500" : snapshot.nonAcLoadPct >= 55 ? "bg-amber-500" : "bg-emerald-500"}`,
+							style: { width: `${snapshot.nonAcLoadPct}%` }
+						})
+					})]
+				})]
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("ul", {
+				className: "divide-y divide-slate-200 dark:divide-slate-800 border-y border-slate-200 dark:border-slate-800",
+				children: visibleItems.map((item) => /* @__PURE__ */ import_jsx_runtime.jsxs("li", {
+					className: "py-3 flex flex-col sm:flex-row sm:items-start justify-between gap-2",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "space-y-0.5 min-w-0",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+							className: "text-xs font-bold text-slate-900 dark:text-slate-100",
+							children: [item.title, /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+								className: "ml-2 text-[11px] font-normal text-slate-500 dark:text-slate-400",
+								children: ["· ", item.category === "step-free" ? "Step-Free" : item.category === "comfort" ? "Comfort" : "Safety"]
+							})]
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+							className: "text-xs text-slate-600 dark:text-slate-300 leading-relaxed",
+							children: item.detail
+						})]
+					}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+						className: `text-[11px] font-mono font-bold shrink-0 ${statusTone(item.status)}`,
+						children: item.status
+					})]
+				}, item.id))
+			})
+		]
+	});
+};
+// src/components/EventDisruptionCalendar.tsx
+var CATEGORY_LABELS = {
+	festival: "Festival",
+	sports: "Sports",
+	concert: "Concert",
+	monsoon: "Monsoon",
+	disruption: "Disruption"
+};
+var EventDisruptionCalendar = ({ events, cityId, cityName, hubKey, selectedDateIso, applyEventBoost, activeBoostPct, activeDelayMin, onSelectDate, onToggleApplyBoost }) => {
+	const todayIso = getTodayIso();
+	const dateOptions = import_react.useMemo(() => {
+		return ["all", ...Array.from(new Set(events.map((e) => e.dateIso))).sort()];
+	}, [events]);
+	const filteredEvents = import_react.useMemo(() => {
+		return [...selectedDateIso === "all" ? events : events.filter((e) => e.dateIso === selectedDateIso)].sort((a, b) => {
+			const aMatch = a.cities.includes("all") || a.cities.includes(cityId) ? 0 : 1;
+			const bMatch = b.cities.includes("all") || b.cities.includes(cityId) ? 0 : 1;
+			if (aMatch !== bMatch) return aMatch - bMatch;
+			return a.dateIso.localeCompare(b.dateIso);
+		});
+	}, [
+		events,
+		selectedDateIso,
+		cityId
+	]);
+	const formatDateLabel = (iso) => {
+		if (iso === "all") return "All Upcoming";
+		if (iso === todayIso) return "Today";
+		return (/* @__PURE__ */ new Date(`${iso}T12:00:00`)).toLocaleDateString([], {
+			month: "short",
+			day: "numeric"
+		});
+	};
+	const severityTone = (severity) => {
+		if (severity === "high") return "text-rose-600 dark:text-rose-400";
+		if (severity === "elevated") return "text-amber-600 dark:text-amber-400";
+		return "text-emerald-600 dark:text-emerald-400";
+	};
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+		className: "space-y-4",
+		children: [
+			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "flex flex-wrap items-center justify-between gap-3",
+				children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+					className: "flex flex-wrap gap-1.5",
+					children: dateOptions.map((iso) => {
+						return /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+							type: "button",
+							onClick: () => onSelectDate(iso),
+							className: `px-2.5 py-1.5 rounded-lg border text-xs font-semibold transition-colors ${selectedDateIso === iso ? "bg-pink-600 text-white border-pink-600" : "bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-pink-400"}`,
+							children: formatDateLabel(iso)
+						}, iso);
+					})
+				}), /* @__PURE__ */ import_jsx_runtime.jsxs("label", {
+					className: "inline-flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-slate-200 cursor-pointer",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx("input", {
+						type: "checkbox",
+						checked: applyEventBoost,
+						onChange: onToggleApplyBoost,
+						className: "rounded border-slate-300 dark:border-slate-600 accent-pink-600"
+					}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Apply event boost to forecasts" })]
+				})]
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-600 dark:text-slate-300 bg-slate-50/70 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 rounded-xl px-3.5 py-2.5",
+				children: [/* @__PURE__ */ import_jsx_runtime.jsx(CalendarDays, { className: "w-4 h-4 text-pink-600 dark:text-pink-400 shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsxs("span", { children: [
+					"Active forecast adjustment for ",
+					/* @__PURE__ */ import_jsx_runtime.jsx("strong", { children: cityName }),
+					" (",
+					hubKey.toUpperCase(),
+					"):",
+					" ",
+					/* @__PURE__ */ import_jsx_runtime.jsx("strong", {
+						className: "font-mono tabular-nums",
+						children: applyEventBoost ? `+${activeBoostPct}% crowd · +${activeDelayMin} min delay` : "Paused"
+					})
+				] })]
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("ul", {
+				className: "divide-y divide-slate-200 dark:divide-slate-800 border-y border-slate-200 dark:border-slate-800",
+				children: filteredEvents.map((ev) => {
+					const matchesCity = ev.cities.includes("all") || ev.cities.includes(cityId);
+					const matchesMode = ev.modes.includes(hubKey);
+					return /* @__PURE__ */ import_jsx_runtime.jsxs("li", {
+						className: "py-3 flex flex-col sm:flex-row sm:items-start justify-between gap-2",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "space-y-1 min-w-0",
+							children: [
+								/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+									className: "text-xs font-bold text-slate-900 dark:text-slate-100",
+									children: [ev.title, matchesCity && matchesMode && /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+										className: "ml-2 text-[11px] font-semibold text-pink-600 dark:text-pink-400",
+										children: "· Affects current view"
+									})]
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+									className: "text-[11px] text-slate-500 dark:text-slate-400 font-mono tabular-nums",
+									children: [
+										formatDateLabel(ev.dateIso),
+										" · ",
+										ev.windowLabel,
+										" · ",
+										CATEGORY_LABELS[ev.category],
+										" ·",
+										" ",
+										ev.modes.map((m) => m.toUpperCase()).join(", ")
+									]
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+									className: "text-xs text-slate-600 dark:text-slate-300 leading-relaxed",
+									children: ev.advisory
+								})
+							]
+						}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "sm:text-right shrink-0 space-y-0.5 font-mono tabular-nums text-[11px]",
+							children: [
+								/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+									className: `font-bold uppercase ${severityTone(ev.severity)}`,
+									children: ev.severity
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+									className: "text-slate-700 dark:text-slate-200",
+									children: [
+										"+",
+										ev.crowdBoostPct,
+										"% crowd"
+									]
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+									className: "text-slate-500 dark:text-slate-400",
+									children: [
+										"+",
+										ev.delayImpactMin,
+										" min"
+									]
+								})
+							]
+						})]
+					}, ev.id);
+				})
+			})
+		]
+	});
+};
 // src/App.tsx
 function cloneHubs() {
 	return JSON.parse(JSON.stringify(BASE_HUBS));
@@ -79896,6 +82582,17 @@ function App() {
 	const [lineDirectoryMode, setLineDirectoryMode] = import_react.useState("metro");
 	const [selectedLineId, setSelectedLineId] = import_react.useState(INDIA_METRO_LINES[0].id);
 	const [lineFocusTick, setLineFocusTick] = import_react.useState(0);
+	const [profileOpen, setProfileOpen] = import_react.useState(false);
+	const [profile, setProfile] = import_react.useState(() => loadCommuterProfile());
+	const [commuterTab, setCommuterTab] = import_react.useState("planner");
+	const currentHour = (/* @__PURE__ */ new Date()).getHours();
+	const [selectedHour, setSelectedHour] = import_react.useState(() => (/* @__PURE__ */ new Date()).getHours());
+	const [timeLapseActive, setTimeLapseActive] = import_react.useState(false);
+	const [heatmapOn, setHeatmapOn] = import_react.useState(true);
+	const [eventDateIso, setEventDateIso] = import_react.useState(() => getTodayIso());
+	const [applyEventBoost, setApplyEventBoost] = import_react.useState(true);
+	const [pendingRouteLoad, setPendingRouteLoad] = import_react.useState(null);
+	const calendarEvents = import_react.useMemo(() => getTransitCalendarEvents(), []);
 	const [liveTrain, setLiveTrain] = import_react.useState({
 		status: "idle",
 		rows: null,
@@ -79919,6 +82616,11 @@ function App() {
 		document.documentElement.classList.toggle("dark", dark);
 		document.documentElement.style.colorScheme = dark ? "dark" : "light";
 	}, [themeMode]);
+	import_react.useEffect(() => {
+		const syncProfile = () => setProfile(loadCommuterProfile());
+		window.addEventListener(PROFILE_CHANGE_EVENT, syncProfile);
+		return () => window.removeEventListener(PROFILE_CHANGE_EVENT, syncProfile);
+	}, []);
 	import_react.useEffect(() => {
 		let active = true;
 		fetch("/api/railradar/status").then((r) => r.json()).then((d) => {
@@ -80167,16 +82869,27 @@ function App() {
 	]);
 	const selectedLine = import_react.useMemo(() => ALL_TRANSIT_LINES.find((l) => l.id === selectedLineId) || null, [selectedLineId]);
 	const activeHub = hubs[currentHub];
-	const activeHeadcount = computeHubHeadcount(activeHub, crowdMultiplier);
+	const eventImpact = import_react.useMemo(() => getActiveEventImpact(calendarEvents, cityId, eventDateIso === "all" ? getTodayIso() : eventDateIso, currentHub), [
+		calendarEvents,
+		cityId,
+		eventDateIso,
+		currentHub
+	]);
+	const activeBoostPct = applyEventBoost ? eventImpact.totalBoostPct : 0;
+	const activeEventDelay = applyEventBoost ? eventImpact.extraDelayMin : 0;
+	const effectiveCrowdMultiplier = selectedHour === currentHour && !timeLapseActive ? Math.max(.12, Math.min(1, crowdMultiplier * (1 + activeBoostPct / 100))) : computeHourMultiplier(crowdMultiplier, selectedHour, currentHour, activeBoostPct);
+	const effectiveDelayMinutes = delayMinutes + activeEventDelay;
+	const activeHeadcount = computeHubHeadcount(activeHub, effectiveCrowdMultiplier);
 	const activeCrowdStyle = CROWD_STYLES[activeHeadcount.severity];
-	const crossModal = getCrossModalHeadcountSummary(hubs, crowdMultiplier, liveAirport.aircraft);
+	const crossModal = getCrossModalHeadcountSummary(hubs, effectiveCrowdMultiplier, liveAirport.aircraft);
 	const totalCityPeople = crossModal.metro.people + crossModal.train.people + crossModal.airport.people;
 	const totalCityCap = crossModal.metro.capacity + crossModal.train.capacity + crossModal.airport.capacity;
 	const bestZone = [...activeHub.zones.map((z) => ({
 		z,
-		m: computeZoneMetrics(z, crowdMultiplier)
+		m: computeZoneMetrics(z, effectiveCrowdMultiplier)
 	}))].sort((a, b) => a.m.pct - b.m.pct)[0];
-	const firstVehicle = activeHub.vehicles[0] ? computeVehiclePeople(activeHub.vehicles[0], crowdMultiplier, delayMinutes) : null;
+	const firstVehicle = activeHub.vehicles[0] ? computeVehiclePeople(activeHub.vehicles[0], effectiveCrowdMultiplier, effectiveDelayMinutes) : null;
+	const activeCityName = CITIES.find((c) => c.id === cityId)?.name || "Delhi";
 	const cycleTheme = () => {
 		const order = [
 			"system",
@@ -80370,10 +83083,11 @@ function App() {
 						getLivePct: (fav) => {
 							if (fav.iata) {
 								const ap = ALL_AIRPORTS.find((a) => a.iata === fav.iata);
-								if (ap) return getAirportCrowd(ap, crowdMultiplier).pct;
+								if (ap) return getAirportCrowd(ap, effectiveCrowdMultiplier).pct;
 							}
 							return activeHeadcount.pct;
-						}
+						},
+						onOpenProfile: () => setProfileOpen(true)
 					}),
 					sensorPanelOpen && /* @__PURE__ */ import_jsx_runtime.jsxs("section", {
 						className: "rounded-2xl border border-pink-300 dark:border-pink-500/40 bg-white dark:bg-slate-900 p-4 sm:p-5",
@@ -80573,7 +83287,7 @@ function App() {
 						}),
 						currentHub === "airport" && /* @__PURE__ */ import_jsx_runtime.jsx(AirportWorkbench, {
 							selectedIata: selectedAirportIata,
-							crowdMultiplier,
+							crowdMultiplier: effectiveCrowdMultiplier,
 							liveAircraftCount: liveAirport.aircraft ? liveAirport.aircraft.length : null,
 							onSelectAirport: handleSelectAirport,
 							onRequestWorldView: () => {
@@ -80582,13 +83296,13 @@ function App() {
 							}
 						}),
 						currentHub === "train" && /* @__PURE__ */ import_jsx_runtime.jsx(TrainLiveWorkbench, {
-							crowdMultiplier,
+							crowdMultiplier: effectiveCrowdMultiplier,
 							railradarConfigured
 						}),
 						(currentHub === "metro" || currentHub === "train") && /* @__PURE__ */ import_jsx_runtime.jsx(TransitLinesWorkbench, {
 							mode: lineDirectoryMode,
 							selectedLineId,
-							crowdMultiplier,
+							crowdMultiplier: effectiveCrowdMultiplier,
 							tickPhase,
 							onSelectLine: handleSelectLine,
 							onChangeMode: (nextMode) => {
@@ -80603,8 +83317,8 @@ function App() {
 						currentHub === "gtfs" && /* @__PURE__ */ import_jsx_runtime.jsx(GtfsWorkbench, {
 							feeds: allGtfsFeeds,
 							activeFeedId: activeGtfsFeed.id,
-							crowdMultiplier,
-							delayMinutes,
+							crowdMultiplier: effectiveCrowdMultiplier,
+							delayMinutes: effectiveDelayMinutes,
 							tickPhase,
 							onSelectFeed: (id) => {
 								setActiveGtfsId(id);
@@ -80628,7 +83342,9 @@ function App() {
 										cityId,
 										hub: activeHub,
 										allHubs: hubs,
-										crowdMultiplier,
+										crowdMultiplier: effectiveCrowdMultiplier,
+										heatmapEnabled: heatmapOn,
+										heatmapHourLabel: selectedHour !== currentHour || timeLapseActive ? formatHourLabel(selectedHour) : void 0,
 										tickPhase,
 										isDark,
 										aircraft: liveAirport.aircraft,
@@ -80650,11 +83366,130 @@ function App() {
 											if (v) setIndiaMode(false);
 										}
 									}),
+									/* @__PURE__ */ import_jsx_runtime.jsx(HeatmapTimelineBar, {
+										selectedHour,
+										currentHour,
+										isPlaying: timeLapseActive,
+										heatmapEnabled: heatmapOn,
+										effectiveCrowdPct: activeHeadcount.pct,
+										eventBoostPct: activeBoostPct,
+										onSelectHour: (h) => setSelectedHour(h),
+										onTogglePlay: () => setTimeLapseActive((v) => !v),
+										onResetLive: () => {
+											setTimeLapseActive(false);
+											setSelectedHour((/* @__PURE__ */ new Date()).getHours());
+										},
+										onToggleHeatmap: () => setHeatmapOn((v) => !v)
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsxs("section", {
+										"aria-label": "Commuter toolkit",
+										className: "rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-5 space-y-4",
+										children: [
+											/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+												className: "flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-3",
+												children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+													className: "flex flex-wrap gap-1.5",
+													role: "tablist",
+													"aria-label": "Commuter toolkit tabs",
+													children: [
+														[
+															"planner",
+															"Trip Planner",
+															Route
+														],
+														[
+															"nearby",
+															"Near Me",
+															LocateFixed
+														],
+														[
+															"guidance",
+															"Coaches & Gates",
+															Users
+														],
+														[
+															"comfort",
+															"Accessibility",
+															Accessibility
+														],
+														[
+															"events",
+															eventImpact.matching.length > 0 ? `Events (${eventImpact.matching.length})` : "Events",
+															CalendarDays
+														]
+													].map(([id, label, Icon]) => {
+														const active = commuterTab === id;
+														return /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+															type: "button",
+															role: "tab",
+															"aria-selected": active,
+															onClick: () => setCommuterTab(id),
+															className: `px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 border transition-colors whitespace-nowrap shrink-0 ${active ? "bg-pink-600 text-white border-pink-600" : "bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-pink-400"}`,
+															children: [/* @__PURE__ */ import_jsx_runtime.jsx(Icon, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: label })]
+														}, id);
+													})
+												})
+											}),
+											commuterTab === "planner" && /* @__PURE__ */ import_jsx_runtime.jsx(SmartTripPlanner, {
+												cityId,
+												crowdMultiplier: effectiveCrowdMultiplier,
+												delayMinutes: effectiveDelayMinutes,
+												eventBoostPct: 0,
+												selectedHour,
+												savedRoutes: profile.savedRoutes,
+												pendingRouteLoad,
+												onPendingRouteHandled: () => setPendingRouteLoad(null),
+												onProfileUpdated: () => setProfile(loadCommuterProfile())
+											}),
+											commuterTab === "nearby" && /* @__PURE__ */ import_jsx_runtime.jsx(NearMeDiscoveryPanel, {
+												cityId,
+												gtfsFeeds: allGtfsFeeds,
+												crowdMultiplier: effectiveCrowdMultiplier,
+												profile,
+												onProfileUpdated: setProfile,
+												onJumpToHub: (hub) => {
+													setScreen("india");
+													if (hub.mode === "airport" && hub.iata) handleSelectAirport(hub.iata);
+													else if (hub.mode === "gtfs" && hub.feedId) {
+														setActiveGtfsId(hub.feedId);
+														handleSwitchHub("gtfs");
+													} else {
+														if (hub.cityId) handleCityChange(hub.cityId);
+														handleSwitchHub(hub.mode);
+													}
+												}
+											}),
+											commuterTab === "guidance" && /* @__PURE__ */ import_jsx_runtime.jsx(CoachGateGuidancePanel, {
+												hubKey: currentHub,
+												hub: activeHub,
+												crowdMultiplier: effectiveCrowdMultiplier,
+												eventBoostPct: 0
+											}),
+											commuterTab === "comfort" && /* @__PURE__ */ import_jsx_runtime.jsx(AccessibilityComfortPanel, {
+												hubKey: currentHub,
+												hub: activeHub,
+												crowdMultiplier: effectiveCrowdMultiplier,
+												eventBoostPct: 0
+											}),
+											commuterTab === "events" && /* @__PURE__ */ import_jsx_runtime.jsx(EventDisruptionCalendar, {
+												events: calendarEvents,
+												cityId,
+												cityName: activeCityName,
+												hubKey: currentHub,
+												selectedDateIso: eventDateIso,
+												applyEventBoost,
+												activeBoostPct: eventImpact.totalBoostPct,
+												activeDelayMin: eventImpact.extraDelayMin,
+												onSelectDate: setEventDateIso,
+												onToggleApplyBoost: () => setApplyEventBoost((v) => !v)
+											})
+										]
+									}),
 									/* @__PURE__ */ import_jsx_runtime.jsx(ZoneCrowdingPanel, {
 										currentHub,
 										hub: activeHub,
 										allHubs: hubs,
-										crowdMultiplier,
+										crowdMultiplier: effectiveCrowdMultiplier,
 										aircraft: liveAirport.aircraft,
 										activeGtfsFeed,
 										onSwitchHub: handleSwitchHub
@@ -80662,8 +83497,8 @@ function App() {
 									/* @__PURE__ */ import_jsx_runtime.jsx(ScheduleTable, {
 										currentHub,
 										hub: activeHub,
-										crowdMultiplier,
-										delayMinutes,
+										crowdMultiplier: effectiveCrowdMultiplier,
+										delayMinutes: effectiveDelayMinutes,
 										liveTrain,
 										liveAirport,
 										activeGtfsFeed,
@@ -80868,12 +83703,23 @@ function App() {
 					}
 				}
 			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(CommuterProfileModal, {
+				open: profileOpen,
+				profile,
+				onClose: () => setProfileOpen(false),
+				onSaveProfile: (next) => setProfile(next),
+				onLoadRoute: (route) => {
+					setScreen("india");
+					setCommuterTab("planner");
+					setPendingRouteLoad(route);
+				}
+			}),
 			/* @__PURE__ */ import_jsx_runtime.jsx(OfflineIndicator, {}),
 			/* @__PURE__ */ import_jsx_runtime.jsx(LensChat, {
 				currentHub,
 				allHubs: hubs,
-				crowdMultiplier,
-				delayMinutes,
+				crowdMultiplier: effectiveCrowdMultiplier,
+				delayMinutes: effectiveDelayMinutes,
 				aircraft: liveAirport.aircraft,
 				gtfsFeeds: allGtfsFeeds,
 				activeGtfsFeed
