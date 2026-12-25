@@ -5,6 +5,11 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { createApiCorsMiddleware } from './server/originSecurity.ts';
+import {
+  CACHE_CONTROL_HEADERS,
+  DEV_NO_STORE_PATHS,
+  STATIC_NO_CACHE_SUFFIXES,
+} from './src/utils/cacheConfig.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -185,8 +190,8 @@ async function startServer() {
     });
 
     app.use((req: Request, res: Response, next) => {
-      if (req.path === '/dev-sw.js' || req.path === '/manifest.webmanifest') {
-        res.setHeader('Cache-Control', 'no-store');
+      if (DEV_NO_STORE_PATHS.has(req.path)) {
+        res.setHeader('Cache-Control', CACHE_CONTROL_HEADERS.noStore);
       }
       next();
     });
@@ -282,15 +287,10 @@ export class ErrorOverlay extends HTMLElement {
       express.static(distDir, {
         setHeaders(res, filePath) {
           const normalized = filePath.replace(/\\/g, '/');
-          if (
-            normalized.endsWith('/sw.js') ||
-            normalized.endsWith('/registerSW.js') ||
-            normalized.endsWith('/manifest.webmanifest') ||
-            normalized.endsWith('/index.html')
-          ) {
-            res.setHeader('Cache-Control', 'no-cache');
+          if (STATIC_NO_CACHE_SUFFIXES.some((suffix) => normalized.endsWith(suffix))) {
+            res.setHeader('Cache-Control', CACHE_CONTROL_HEADERS.noCache);
           } else if (normalized.includes('/assets/') && !normalized.includes('/assets/aistudio/')) {
-            res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+            res.setHeader('Cache-Control', CACHE_CONTROL_HEADERS.immutableAsset);
           }
         }
       })
@@ -298,7 +298,7 @@ export class ErrorOverlay extends HTMLElement {
     app.get('*', (_req: Request, res: Response) => {
       const indexFile = path.resolve(distDir, 'index.html');
       if (fs.existsSync(indexFile)) {
-        res.setHeader('Cache-Control', 'no-cache');
+        res.setHeader('Cache-Control', CACHE_CONTROL_HEADERS.noCache);
         res.sendFile(indexFile);
       } else {
         res.status(404).send('Build output not found. Run npm run build.');

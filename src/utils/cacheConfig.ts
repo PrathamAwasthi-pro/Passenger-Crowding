@@ -218,3 +218,52 @@ export function isObsoleteCacheName(cacheName: string): boolean {
   }
   return false;
 }
+
+export const PRECACHE_GLOB_PATTERNS: readonly string[] = [
+  '**/*.{js,mjs,css,html,ico,png,svg,webp,woff,woff2}',
+];
+
+export const PRECACHE_GLOB_IGNORES: readonly string[] = [
+  '**/assets/aistudio/*.html',
+];
+
+export const IGNORE_URL_PARAMETERS_MATCHING: readonly RegExp[] = [
+  /^utm_/,
+  /^fbclid$/,
+];
+
+export const MAX_PRECACHE_FILE_BYTES = 6 * 1024 * 1024;
+
+export const DEV_NO_STORE_PATHS: ReadonlySet<string> = new Set([
+  '/dev-sw.js',
+  '/manifest.webmanifest',
+]);
+
+export const STATIC_NO_CACHE_SUFFIXES: readonly string[] = [
+  '/sw.js',
+  '/registerSW.js',
+  '/manifest.webmanifest',
+  '/index.html',
+];
+
+export const CACHE_CONTROL_HEADERS = {
+  noCache: 'no-cache',
+  noStore: 'no-store',
+  immutableAsset: 'public, max-age=31536000, immutable',
+} as const;
+
+export function buildWorkboxConfig() {
+  return {
+    cacheId: CACHE_ID,
+    cleanupOutdatedCaches: true,
+    clientsClaim: true,
+    skipWaiting: true,
+    ignoreURLParametersMatching: [...IGNORE_URL_PARAMETERS_MATCHING],
+    globPatterns: [...PRECACHE_GLOB_PATTERNS],
+    globIgnores: [...PRECACHE_GLOB_IGNORES],
+    maximumFileSizeToCacheInBytes: MAX_PRECACHE_FILE_BYTES,
+    navigateFallbackDenylist: [...NAVIGATE_FALLBACK_DENYLIST],
+    runtimeCaching: [...RUNTIME_CACHING_RULES],
+  };
+}
+

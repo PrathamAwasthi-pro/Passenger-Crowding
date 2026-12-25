@@ -5,11 +5,7 @@ import path from 'path';
 import {defineConfig} from 'vite';
 import {VitePWA} from 'vite-plugin-pwa';
 
-import {
-  CACHE_ID,
-  NAVIGATE_FALLBACK_DENYLIST,
-  RUNTIME_CACHING_RULES,
-} from './src/utils/cacheConfig.ts';
+import {buildWorkboxConfig} from './src/utils/cacheConfig.ts';
 
 export default defineConfig(() => {
   return {
@@ -54,18 +50,7 @@ export default defineConfig(() => {
             },
           ],
         },
-        workbox: {
-          cacheId: CACHE_ID,
-          cleanupOutdatedCaches: true,
-          clientsClaim: true,
-          skipWaiting: true,
-          ignoreURLParametersMatching: [/^utm_/, /^fbclid$/],
-          globPatterns: ['**/*.{js,mjs,css,html,ico,png,svg,webp,woff,woff2}'],
-          globIgnores: ['**/assets/aistudio/*.html'],
-          maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,
-          navigateFallbackDenylist: [...NAVIGATE_FALLBACK_DENYLIST],
-          runtimeCaching: [...RUNTIME_CACHING_RULES],
-        },
+        workbox: buildWorkboxConfig(),
         devOptions: {
           enabled: true,
           type: 'module',
