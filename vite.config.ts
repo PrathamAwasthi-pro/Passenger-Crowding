@@ -49,7 +49,7 @@ export default defineConfig(() => {
           ],
         },
         workbox: {
-          cacheId: 'passengerlens-v2',
+          cacheId: 'passengerlens-v3',
           cleanupOutdatedCaches: true,
           clientsClaim: true,
           skipWaiting: true,
@@ -63,7 +63,7 @@ export default defineConfig(() => {
               urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
               handler: 'CacheFirst',
               options: {
-                cacheName: 'google-fonts-cache',
+                cacheName: 'google-fonts-cache-v2',
                 expiration: { maxEntries: 10, maxAgeSeconds: 60 * 60 * 24 * 365, purgeOnQuotaError: true },
                 cacheableResponse: { statuses: [0, 200] },
               },
@@ -72,7 +72,7 @@ export default defineConfig(() => {
               urlPattern: /^https:\/\/fonts\.gstatic\.com\/.*/i,
               handler: 'CacheFirst',
               options: {
-                cacheName: 'gstatic-fonts-cache',
+                cacheName: 'gstatic-fonts-cache-v2',
                 expiration: { maxEntries: 10, maxAgeSeconds: 60 * 60 * 24 * 365, purgeOnQuotaError: true },
                 cacheableResponse: { statuses: [0, 200] },
               },
@@ -81,7 +81,7 @@ export default defineConfig(() => {
               urlPattern: /^https:\/\/tile\.openstreetmap\.org\/.*/i,
               handler: 'StaleWhileRevalidate',
               options: {
-                cacheName: 'osm-raster-tiles',
+                cacheName: 'osm-raster-tiles-v2',
                 expiration: { maxEntries: 250, maxAgeSeconds: 60 * 60 * 24 * 7, purgeOnQuotaError: true },
                 cacheableResponse: { statuses: [0, 200] },
               },
@@ -90,7 +90,7 @@ export default defineConfig(() => {
               urlPattern: /^https:\/\/server\.arcgisonline\.com\/.*/i,
               handler: 'CacheFirst',
               options: {
-                cacheName: 'esri-raster-tiles',
+                cacheName: 'esri-raster-tiles-v2',
                 expiration: { maxEntries: 300, maxAgeSeconds: 60 * 60 * 24 * 14, purgeOnQuotaError: true },
                 cacheableResponse: { statuses: [0, 200] },
               },
@@ -99,7 +99,7 @@ export default defineConfig(() => {
               urlPattern: /^https:\/\/tiles\.openfreemap\.org\/.*/i,
               handler: 'StaleWhileRevalidate',
               options: {
-                cacheName: 'openfreemap-cache',
+                cacheName: 'openfreemap-cache-v2',
                 expiration: { maxEntries: 150, maxAgeSeconds: 60 * 60 * 24 * 7, purgeOnQuotaError: true },
                 cacheableResponse: { statuses: [0, 200] },
               },
@@ -108,7 +108,7 @@ export default defineConfig(() => {
               urlPattern: /^https:\/\/api\.open-meteo\.com\/.*/i,
               handler: 'NetworkFirst',
               options: {
-                cacheName: 'weather-api-cache',
+                cacheName: 'weather-api-cache-v2',
                 networkTimeoutSeconds: 4,
                 expiration: { maxEntries: 30, maxAgeSeconds: 60 * 30, purgeOnQuotaError: true },
                 cacheableResponse: { statuses: [0, 200] },
@@ -119,7 +119,7 @@ export default defineConfig(() => {
                 request.method === 'GET' && url.pathname === '/api/reports',
               handler: 'NetworkFirst',
               options: {
-                cacheName: 'api-reports-cache',
+                cacheName: 'api-reports-cache-v2',
                 networkTimeoutSeconds: 4,
                 expiration: { maxEntries: 40, maxAgeSeconds: 60 * 10, purgeOnQuotaError: true },
                 cacheableResponse: { statuses: [0, 200] },

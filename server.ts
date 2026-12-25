@@ -65,7 +65,28 @@ async function startServer() {
   app.disable('x-powered-by');
   app.use(express.json());
 
-  const buildAllowedOrigins = (): Set<string> => {
+  const ALLOWED_PROTOCOLS = new Set(['https:', 'http:', 'capacitor:', 'ionic:']);
+  const SAFE_HOST_PATTERN = /^[a-z0-9.-]+(?::\d{1,5})?$/i;
+
+  const parseSafeOrigin = (raw: string): string | null => {
+    const candidate = raw.trim();
+    if (!candidate) return null;
+    try {
+      const parsed = new URL(candidate);
+      if (!ALLOWED_PROTOCOLS.has(parsed.protocol)) return null;
+      if (parsed.protocol === 'capacitor:' || parsed.protocol === 'ionic:') {
+        const host = parsed.host.toLowerCase();
+        if (!host || !SAFE_HOST_PATTERN.test(host)) return null;
+        return `${parsed.protocol}//${host}`;
+      }
+      if (parsed.origin === 'null') return null;
+      return parsed.origin;
+    } catch {
+      return null;
+    }
+  };
+
+  const getDynamicAllowedOrigins = (): Set<string> => {
     const origins = new Set<string>([
       'https://localhost',
       'http://localhost',
@@ -74,53 +95,82 @@ async function startServer() {
       `http://localhost:${PORT}`,
       `http://127.0.0.1:${PORT}`
     ]);
-    const extra = process.env.CORS_ALLOWED_ORIGINS || '';
-    for (const raw of extra.split(',')) {
-      const candidate = raw.trim();
-      if (!candidate) continue;
-      try {
-        const parsed = new URL(candidate);
-        if (parsed.protocol === 'https:' || parsed.protocol === 'http:' || parsed.protocol === 'capacitor:' || parsed.protocol === 'ionic:') {
-          origins.add(parsed.origin);
-        }
-      } catch {
-        // ignore invalid origin entries
-      }
+    const envCandidates = [
+      process.env.APP_URL || '',
+      ...(process.env.CORS_ALLOWED_ORIGINS || '').split(',')
+    ];
+    for (const raw of envCandidates) {
+      const normalized = parseSafeOrigin(raw);
+      if (normalized) origins.add(normalized);
     }
     return origins;
   };
-  const allowedOrigins = buildAllowedOrigins();
 
-  const isAllowedOrigin = (req: Request, origin: string): boolean => {
-    if (allowedOrigins.has(origin)) return true;
-    try {
-      const originHost = new URL(origin).host.toLowerCase();
-      const forwardedHost = String(req.headers['x-forwarded-host'] || '').split(',')[0].trim().toLowerCase();
-      const host = String(req.headers.host || '').trim().toLowerCase();
-      return Boolean(originHost && (originHost === forwardedHost || originHost === host));
-    } catch {
-      return false;
+  const isAllowedOrigin = (req: Request, rawOrigin: string): string | null => {
+    const normalizedOrigin = parseSafeOrigin(rawOrigin);
+    if (!normalizedOrigin) return null;
+
+    if (getDynamicAllowedOrigins().has(normalizedOrigin)) {
+      return normalizedOrigin;
     }
+
+    try {
+      const originUrl = new URL(normalizedOrigin);
+      const originHost = originUrl.host.toLowerCase();
+      const forwardedProto = String(req.headers['x-forwarded-proto'] || '')
+        .split(',')[0]
+        .trim()
+        .toLowerCase();
+      const reqProto =
+        forwardedProto === 'https' || forwardedProto === 'http'
+          ? `${forwardedProto}:`
+          : `${req.protocol}:`;
+
+      const forwardedHost = String(req.headers['x-forwarded-host'] || '')
+        .split(',')[0]
+        .trim()
+        .toLowerCase();
+      const directHost = String(req.headers.host || '').trim().toLowerCase();
+
+      const hostMatches =
+        (forwardedHost && SAFE_HOST_PATTERN.test(forwardedHost) && originHost === forwardedHost) ||
+        (directHost && SAFE_HOST_PATTERN.test(directHost) && originHost === directHost);
+
+      if (hostMatches && originUrl.protocol === reqProto) {
+        return normalizedOrigin;
+      }
+    } catch {
+      return null;
+    }
+    return null;
   };
 
   app.use('/api', (req: Request, res: Response, next) => {
-    const origin = req.headers.origin;
-    if (origin && isAllowedOrigin(req, origin)) {
-      res.setHeader('Access-Control-Allow-Origin', origin);
+    const rawOrigin = typeof req.headers.origin === 'string' ? req.headers.origin : undefined;
+    const matchedOrigin = rawOrigin ? isAllowedOrigin(req, rawOrigin) : null;
+
+    if (rawOrigin) {
       res.setHeader('Vary', 'Origin');
+    }
+    if (matchedOrigin) {
+      res.setHeader('Access-Control-Allow-Origin', matchedOrigin);
       res.setHeader('Access-Control-Allow-Methods', 'GET,POST,OPTIONS');
       res.setHeader('Access-Control-Allow-Headers', 'Content-Type,Authorization,Accept,X-Requested-With');
       res.setHeader('Access-Control-Expose-Headers', 'Content-Type');
       res.setHeader('Access-Control-Max-Age', '86400');
-    } else if (origin) {
-      res.setHeader('Vary', 'Origin');
     }
+
     if (req.method === 'OPTIONS') {
-      if (origin && !isAllowedOrigin(req, origin)) {
-        res.status(403).end();
+      if (rawOrigin && !matchedOrigin) {
+        res.status(403).json({ error: 'Origin not allowed by CORS policy.' });
         return;
       }
       res.status(204).end();
+      return;
+    }
+
+    if (rawOrigin && !matchedOrigin && req.method !== 'GET' && req.method !== 'HEAD') {
+      res.status(403).json({ error: 'Origin not allowed by CORS policy.' });
       return;
     }
     next();

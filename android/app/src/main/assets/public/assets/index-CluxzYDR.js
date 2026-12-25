@@ -80883,31 +80883,79 @@ function App() {
 }
 // src/main.tsx
 initNativeAndroid();
+var ACTIVE_CACHE_PREFIX = "passengerlens-v3";
+var ACTIVE_RUNTIME_CACHES = /* @__PURE__ */ new Set([
+	"google-fonts-cache-v2",
+	"gstatic-fonts-cache-v2",
+	"osm-raster-tiles-v2",
+	"esri-raster-tiles-v2",
+	"openfreemap-cache-v2",
+	"weather-api-cache-v2",
+	"api-reports-cache-v2"
+]);
+var OBSOLETE_CACHE_NAMES = /* @__PURE__ */ new Set([
+	"map-tiles-cache",
+	"google-fonts-cache",
+	"gstatic-fonts-cache",
+	"osm-raster-tiles",
+	"esri-raster-tiles",
+	"openfreemap-cache",
+	"weather-api-cache",
+	"api-reports-cache"
+]);
+var TILE_CACHES = [
+	"osm-raster-tiles-v2",
+	"esri-raster-tiles-v2",
+	"openfreemap-cache-v2"
+];
+async function pruneCachesAndQuota() {
+	if (!("caches" in window)) return;
+	try {
+		const keys = await caches.keys();
+		await Promise.all(keys.filter((name) => {
+			if (OBSOLETE_CACHE_NAMES.has(name)) return true;
+			if (name.startsWith("passengerlens-") && !name.startsWith(ACTIVE_CACHE_PREFIX)) return true;
+			if (name.startsWith("workbox-precache-") && !name.includes(ACTIVE_CACHE_PREFIX)) return true;
+			return false;
+		}).map((name) => caches.delete(name)));
+		if (navigator.storage?.estimate) {
+			const { usage = 0, quota = 0 } = await navigator.storage.estimate();
+			if (quota > 0 && usage / quota >= .85) await Promise.all(TILE_CACHES.filter((name) => ACTIVE_RUNTIME_CACHES.has(name) && keys.includes(name)).map((name) => caches.delete(name)));
+		}
+	} catch {}
+}
 if (typeof window !== "undefined" && "serviceWorker" in navigator && !isNativeApp()) {
 	const hadController = Boolean(navigator.serviceWorker.controller);
 	let refreshing = false;
+	let lastUpdateCheck = 0;
 	navigator.serviceWorker.addEventListener("controllerchange", () => {
 		if (hadController && !refreshing) {
 			refreshing = true;
 			window.location.reload();
 		}
 	});
-	const updateSW = registerSW({
+	pruneCachesAndQuota();
+	let updateSW;
+	updateSW = registerSW({
 		immediate: true,
 		onNeedRefresh() {
-			updateSW(true).catch(() => {});
+			updateSW?.(true).catch(() => {});
 		},
 		onRegisterError() {},
 		onRegisteredSW(_swUrl, registration) {
 			if (!registration) return;
-			const checkUpdate = () => {
-				if (navigator.onLine) registration.update().catch(() => {});
+			const checkUpdate = (force = false) => {
+				if (!navigator.onLine) return;
+				const now = Date.now();
+				if (!force && now - lastUpdateCheck < 6e4) return;
+				lastUpdateCheck = now;
+				registration.update().catch(() => {});
 			};
-			checkUpdate();
-			window.setInterval(checkUpdate, 18e5);
-			window.addEventListener("online", checkUpdate);
+			checkUpdate(true);
+			window.setInterval(() => checkUpdate(true), 18e5);
+			window.addEventListener("online", () => checkUpdate(false));
 			document.addEventListener("visibilitychange", () => {
-				if (document.visibilityState === "visible") checkUpdate();
+				if (document.visibilityState === "visible") checkUpdate(false);
 			});
 		}
 	});
