@@ -65,6 +65,35 @@ async function startServer() {
   app.disable('x-powered-by');
   app.use(express.json());
 
+  app.use('/api', (req: Request, res: Response, next) => {
+    const origin = req.headers.origin;
+    const allowedOrigins = new Set([
+      'https://localhost',
+      'http://localhost',
+      'capacitor://localhost',
+      `http://localhost:${PORT}`,
+      `http://127.0.0.1:${PORT}`
+    ]);
+    if (origin && allowedOrigins.has(origin)) {
+      res.setHeader('Access-Control-Allow-Origin', origin);
+      res.setHeader('Vary', 'Origin');
+      res.setHeader('Access-Control-Allow-Methods', 'GET,POST,OPTIONS');
+      res.setHeader('Access-Control-Allow-Headers', 'Content-Type,Authorization');
+    }
+    if (req.method === 'OPTIONS') {
+      res.status(204).end();
+      return;
+    }
+    next();
+  });
+
+  app.get('/api/health', (_req: Request, res: Response) => {
+    res.json({
+      ok: true,
+      mode: process.env.NODE_ENV === 'production' ? 'production' : 'development'
+    });
+  });
+
   app.get('/api/railradar/status', (_req: Request, res: Response) => {
     res.json({
       configured: Boolean(process.env.RAILRADAR_API_KEY?.trim())
@@ -171,8 +200,15 @@ async function startServer() {
     process.env.DISABLE_HMR = 'true';
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
-      server: { middlewareMode: true, hmr: false, ws: false },
+      server: { middlewareMode: true, hmr: false, ws: false, allowedHosts: true },
       appType: 'spa'
+    });
+
+    app.use((req: Request, res: Response, next) => {
+      if (req.path === '/dev-sw.js' || req.path === '/manifest.webmanifest') {
+        res.setHeader('Cache-Control', 'no-store');
+      }
+      next();
     });
 
     // When HMR is disabled behind an HTTP-only proxy, Vite 8's default /@vite/client
@@ -262,10 +298,27 @@ export class ErrorOverlay extends HTMLElement {
     app.use(vite.middlewares);
   } else {
     const distDir = path.resolve(__dirname, 'dist');
-    app.use(express.static(distDir));
+    app.use(
+      express.static(distDir, {
+        setHeaders(res, filePath) {
+          const normalized = filePath.replace(/\\/g, '/');
+          if (
+            normalized.endsWith('/sw.js') ||
+            normalized.endsWith('/registerSW.js') ||
+            normalized.endsWith('/manifest.webmanifest') ||
+            normalized.endsWith('/index.html')
+          ) {
+            res.setHeader('Cache-Control', 'no-cache');
+          } else if (normalized.includes('/assets/') && !normalized.includes('/assets/aistudio/')) {
+            res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+          }
+        }
+      })
+    );
     app.get('*', (_req: Request, res: Response) => {
       const indexFile = path.resolve(distDir, 'index.html');
       if (fs.existsSync(indexFile)) {
+        res.setHeader('Cache-Control', 'no-cache');
         res.sendFile(indexFile);
       } else {
         res.status(404).send('Build output not found. Run npm run build.');
