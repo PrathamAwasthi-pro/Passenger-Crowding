@@ -80881,60 +80881,272 @@ function App() {
 		]
 	});
 }
-// src/main.tsx
-initNativeAndroid();
-var ACTIVE_CACHE_PREFIX = "passengerlens-v3";
-var ACTIVE_RUNTIME_CACHES = /* @__PURE__ */ new Set([
-	"google-fonts-cache-v2",
-	"gstatic-fonts-cache-v2",
-	"osm-raster-tiles-v2",
-	"esri-raster-tiles-v2",
-	"openfreemap-cache-v2",
-	"weather-api-cache-v2",
-	"api-reports-cache-v2"
-]);
-var OBSOLETE_CACHE_NAMES = /* @__PURE__ */ new Set([
-	"map-tiles-cache",
+var CACHE_ID = `passengerlens-v3`;
+var DAY_SECONDS = 86400;
+var RUNTIME_CACHES = {
+	googleFonts: `google-fonts-cache-v3`,
+	gstaticFonts: `gstatic-fonts-cache-v3`,
+	osmTiles: `osm-raster-tiles-v3`,
+	esriTiles: `esri-raster-tiles-v3`,
+	openFreeMap: `openfreemap-cache-v3`,
+	weatherApi: `weather-api-cache-v3`,
+	apiReports: `api-reports-cache-v3`
+};
+var CACHE_POLICIES = {
+	googleFonts: {
+		cacheName: RUNTIME_CACHES.googleFonts,
+		expiration: {
+			maxEntries: 10,
+			maxAgeSeconds: DAY_SECONDS * 365,
+			purgeOnQuotaError: true
+		},
+		cacheableResponse: { statuses: [0, 200] }
+	},
+	gstaticFonts: {
+		cacheName: RUNTIME_CACHES.gstaticFonts,
+		expiration: {
+			maxEntries: 10,
+			maxAgeSeconds: DAY_SECONDS * 365,
+			purgeOnQuotaError: true
+		},
+		cacheableResponse: { statuses: [0, 200] }
+	},
+	osmTiles: {
+		cacheName: RUNTIME_CACHES.osmTiles,
+		expiration: {
+			maxEntries: 250,
+			maxAgeSeconds: DAY_SECONDS * 7,
+			purgeOnQuotaError: true
+		},
+		cacheableResponse: { statuses: [0, 200] }
+	},
+	esriTiles: {
+		cacheName: RUNTIME_CACHES.esriTiles,
+		expiration: {
+			maxEntries: 300,
+			maxAgeSeconds: DAY_SECONDS * 14,
+			purgeOnQuotaError: true
+		},
+		cacheableResponse: { statuses: [0, 200] }
+	},
+	openFreeMap: {
+		cacheName: RUNTIME_CACHES.openFreeMap,
+		expiration: {
+			maxEntries: 150,
+			maxAgeSeconds: DAY_SECONDS * 7,
+			purgeOnQuotaError: true
+		},
+		cacheableResponse: { statuses: [0, 200] }
+	},
+	weatherApi: {
+		cacheName: RUNTIME_CACHES.weatherApi,
+		networkTimeoutSeconds: 4,
+		expiration: {
+			maxEntries: 30,
+			maxAgeSeconds: 1800,
+			purgeOnQuotaError: true
+		},
+		cacheableResponse: { statuses: [0, 200] }
+	},
+	apiReports: {
+		cacheName: RUNTIME_CACHES.apiReports,
+		networkTimeoutSeconds: 4,
+		expiration: {
+			maxEntries: 40,
+			maxAgeSeconds: 600,
+			purgeOnQuotaError: true
+		},
+		cacheableResponse: { statuses: [0, 200] }
+	}
+};
+CACHE_POLICIES.googleFonts, CACHE_POLICIES.gstaticFonts, CACHE_POLICIES.osmTiles, CACHE_POLICIES.esriTiles, CACHE_POLICIES.openFreeMap, CACHE_POLICIES.weatherApi, CACHE_POLICIES.apiReports;
+var ACTIVE_RUNTIME_CACHE_NAMES = new Set(Object.values(RUNTIME_CACHES));
+var TILE_CACHE_NAMES = [
+	CACHE_POLICIES.osmTiles.cacheName,
+	CACHE_POLICIES.esriTiles.cacheName,
+	CACHE_POLICIES.openFreeMap.cacheName
+];
+var API_CACHE_NAMES = [CACHE_POLICIES.weatherApi.cacheName, CACHE_POLICIES.apiReports.cacheName];
+var FONT_CACHE_NAMES = [CACHE_POLICIES.googleFonts.cacheName, CACHE_POLICIES.gstaticFonts.cacheName];
+var MANAGED_CACHE_BASES = [
 	"google-fonts-cache",
 	"gstatic-fonts-cache",
 	"osm-raster-tiles",
 	"esri-raster-tiles",
 	"openfreemap-cache",
 	"weather-api-cache",
-	"api-reports-cache"
-]);
-var TILE_CACHES = [
-	"osm-raster-tiles-v2",
-	"esri-raster-tiles-v2",
-	"openfreemap-cache-v2"
+	"api-reports-cache",
+	"map-tiles-cache"
 ];
-async function pruneCachesAndQuota() {
-	if (!("caches" in window)) return;
+var STORAGE_QUOTA_THRESHOLDS = {
+	warn: .75,
+	critical: .88,
+	emergency: .95
+};
+var WARN_ENTRY_CAPS = {
+	tiles: 80,
+	api: 15
+};
+var CACHE_MAINTENANCE_TIMINGS = {
+	intervalMs: 6e5,
+	throttleMs: 6e4,
+	quotaErrorCooldownMs: 15e3
+};
+var SW_UPDATE_TIMINGS = {
+	intervalMs: 18e5,
+	throttleMs: 6e4
+};
+function matchesManagedBase(cacheName) {
+	return MANAGED_CACHE_BASES.some((base) => cacheName === base || cacheName.startsWith(`${base}-`));
+}
+function matchesExactCacheId(cacheName) {
+	return cacheName === "passengerlens-v3" || cacheName.startsWith(`passengerlens-v3-`);
+}
+function includesExactCacheId(cacheName) {
+	const escaped = CACHE_ID.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+	return new RegExp(`(?:^|-)${escaped}(?:-|$)`).test(cacheName);
+}
+/**
+* Returns true if the given Cache Storage key belongs to a previous cache
+* version of this app (unversioned, v1, v2, or mismatched prefix).
+*/
+function isObsoleteCacheName(cacheName) {
+	if (ACTIVE_RUNTIME_CACHE_NAMES.has(cacheName)) return false;
+	if (matchesManagedBase(cacheName)) return true;
+	if (cacheName.startsWith("passengerlens-") && !matchesExactCacheId(cacheName)) return true;
+	if (cacheName.startsWith("workbox-precache-") && !includesExactCacheId(cacheName)) return true;
+	if (cacheName.startsWith("workbox-runtime-") && !includesExactCacheId(cacheName)) return true;
+	return false;
+}
+// src/utils/cacheManager.ts
+var activeMaintenance = null;
+var lastMaintenanceAt = 0;
+var lastQuotaPurgeAt = 0;
+/**
+* Deletes all caches from older versions (unversioned, v1, v2, or mismatched
+* workbox precache/runtime prefixes).
+*/
+async function pruneObsoleteCaches() {
+	if (typeof window === "undefined" || !("caches" in window)) return 0;
 	try {
-		const keys = await caches.keys();
-		await Promise.all(keys.filter((name) => {
-			if (OBSOLETE_CACHE_NAMES.has(name)) return true;
-			if (name.startsWith("passengerlens-") && !name.startsWith(ACTIVE_CACHE_PREFIX)) return true;
-			if (name.startsWith("workbox-precache-") && !name.includes(ACTIVE_CACHE_PREFIX)) return true;
-			return false;
-		}).map((name) => caches.delete(name)));
-		if (navigator.storage?.estimate) {
-			const { usage = 0, quota = 0 } = await navigator.storage.estimate();
-			if (quota > 0 && usage / quota >= .85) await Promise.all(TILE_CACHES.filter((name) => ACTIVE_RUNTIME_CACHES.has(name) && keys.includes(name)).map((name) => caches.delete(name)));
+		const obsolete = (await caches.keys()).filter(isObsoleteCacheName);
+		return (await Promise.all(obsolete.map((name) => caches.delete(name)))).filter(Boolean).length;
+	} catch {
+		return 0;
+	}
+}
+/**
+* Trims a named cache down to at most `maxEntries`, deleting the oldest keys first.
+*/
+async function trimCacheEntries(cacheName, maxEntries) {
+	if (typeof window === "undefined" || !("caches" in window)) return 0;
+	try {
+		if (!await caches.has(cacheName)) return 0;
+		const cache = await caches.open(cacheName);
+		const keys = await cache.keys();
+		const excess = keys.length - maxEntries;
+		if (excess <= 0) return 0;
+		const toDelete = keys.slice(0, excess);
+		return (await Promise.all(toDelete.map((req) => cache.delete(req)))).filter(Boolean).length;
+	} catch {
+		return 0;
+	}
+}
+async function deleteCachesIfPresent(names) {
+	if (!("caches" in window)) return;
+	const existing = new Set(await caches.keys());
+	await Promise.all(names.filter((name) => existing.has(name)).map((name) => caches.delete(name)));
+}
+/**
+* Applies tiered storage quota management based on `navigator.storage.estimate()`:
+* - Emergency (>= 95%): clear all non-precache runtime caches (tiles, APIs, fonts).
+* - Critical  (>= 88%): delete heavy map tile caches and clear volatile API caches.
+* - Warning   (>= 75%): trim map tile and API caches down to recent entries.
+*/
+async function enforceStorageQuota() {
+	if (typeof window === "undefined" || !("caches" in window)) return;
+	if (!navigator.storage?.estimate) return;
+	try {
+		const { usage = 0, quota = 0 } = await navigator.storage.estimate();
+		if (quota <= 0) return;
+		const ratio = usage / quota;
+		if (ratio >= STORAGE_QUOTA_THRESHOLDS.emergency) {
+			await deleteCachesIfPresent([
+				...TILE_CACHE_NAMES,
+				...API_CACHE_NAMES,
+				...FONT_CACHE_NAMES
+			]);
+			return;
 		}
+		if (ratio >= STORAGE_QUOTA_THRESHOLDS.critical) {
+			await deleteCachesIfPresent([...TILE_CACHE_NAMES, ...API_CACHE_NAMES]);
+			return;
+		}
+		if (ratio >= STORAGE_QUOTA_THRESHOLDS.warn) await Promise.all([...TILE_CACHE_NAMES.map((name) => trimCacheEntries(name, WARN_ENTRY_CAPS.tiles)), ...API_CACHE_NAMES.map((name) => trimCacheEntries(name, WARN_ENTRY_CAPS.api))]);
 	} catch {}
 }
+/**
+* Runs obsolete-version pruning followed by tiered quota enforcement.
+* Deduplicates overlapping runs and throttles non-forced checks.
+*/
+function runCacheMaintenance(force = false) {
+	if (activeMaintenance) return activeMaintenance;
+	const now = Date.now();
+	if (!force && now - lastMaintenanceAt < CACHE_MAINTENANCE_TIMINGS.throttleMs) return Promise.resolve();
+	lastMaintenanceAt = now;
+	activeMaintenance = (async () => {
+		try {
+			await pruneObsoleteCaches();
+			await enforceStorageQuota();
+		} finally {
+			activeMaintenance = null;
+		}
+	})();
+	return activeMaintenance;
+}
+/**
+* Starts automatic background cache pruning and quota enforcement.
+* Runs immediately on startup, on periodic interval, when returning to foreground,
+* and (with cooldown) if a QuotaExceededError rejection occurs.
+*/
+function startCacheMaintenance() {
+	if (typeof window === "undefined" || !("caches" in window)) return () => {};
+	runCacheMaintenance(true);
+	const intervalId = window.setInterval(() => {
+		runCacheMaintenance(true);
+	}, CACHE_MAINTENANCE_TIMINGS.intervalMs);
+	const handleVisibility = () => {
+		if (document.visibilityState === "visible") runCacheMaintenance(false);
+	};
+	const handleUnhandledRejection = (event) => {
+		if (event.reason?.name !== "QuotaExceededError") return;
+		const now = Date.now();
+		if (now - lastQuotaPurgeAt < CACHE_MAINTENANCE_TIMINGS.quotaErrorCooldownMs) return;
+		lastQuotaPurgeAt = now;
+		deleteCachesIfPresent([...TILE_CACHE_NAMES, ...API_CACHE_NAMES]).catch(() => {});
+	};
+	document.addEventListener("visibilitychange", handleVisibility);
+	window.addEventListener("unhandledrejection", handleUnhandledRejection);
+	return () => {
+		window.clearInterval(intervalId);
+		document.removeEventListener("visibilitychange", handleVisibility);
+		window.removeEventListener("unhandledrejection", handleUnhandledRejection);
+	};
+}
+// src/main.tsx
+initNativeAndroid();
 if (typeof window !== "undefined" && "serviceWorker" in navigator && !isNativeApp()) {
 	const hadController = Boolean(navigator.serviceWorker.controller);
 	let refreshing = false;
 	let lastUpdateCheck = 0;
 	navigator.serviceWorker.addEventListener("controllerchange", () => {
+		runCacheMaintenance(true);
 		if (hadController && !refreshing) {
 			refreshing = true;
 			window.location.reload();
 		}
 	});
-	pruneCachesAndQuota();
+	startCacheMaintenance();
 	let updateSW;
 	updateSW = registerSW({
 		immediate: true,
@@ -80944,15 +81156,16 @@ if (typeof window !== "undefined" && "serviceWorker" in navigator && !isNativeAp
 		onRegisterError() {},
 		onRegisteredSW(_swUrl, registration) {
 			if (!registration) return;
+			runCacheMaintenance(true);
 			const checkUpdate = (force = false) => {
 				if (!navigator.onLine) return;
 				const now = Date.now();
-				if (!force && now - lastUpdateCheck < 6e4) return;
+				if (!force && now - lastUpdateCheck < SW_UPDATE_TIMINGS.throttleMs) return;
 				lastUpdateCheck = now;
 				registration.update().catch(() => {});
 			};
 			checkUpdate(true);
-			window.setInterval(() => checkUpdate(true), 18e5);
+			window.setInterval(() => checkUpdate(true), SW_UPDATE_TIMINGS.intervalMs);
 			window.addEventListener("online", () => checkUpdate(false));
 			document.addEventListener("visibilitychange", () => {
 				if (document.visibilityState === "visible") checkUpdate(false);
