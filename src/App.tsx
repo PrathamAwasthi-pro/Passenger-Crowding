@@ -12,6 +12,7 @@ import {
   Layers,
   Leaf,
   LocateFixed,
+  Mic,
   Monitor,
   Moon,
   Pause,
@@ -68,6 +69,8 @@ import { BestTimeForecast } from './components/BestTimeForecast';
 import { FavoritesAlertsBar, type SavedFavorite } from './components/FavoritesAlertsBar';
 import { CrowdCheckInWidget } from './components/CrowdCheckInWidget';
 import { GlobalToolsDrawer } from './components/GlobalToolsDrawer';
+import { VoiceJumpModal } from './components/VoiceJumpModal';
+import { type VoiceMatchTarget } from './utils/voiceSearch';
 import { CommuterProfileModal } from './components/CommuterProfileModal';
 import { HeatmapTimelineBar } from './components/HeatmapTimelineBar';
 import { SmartTripPlanner } from './components/SmartTripPlanner';
@@ -209,6 +212,15 @@ function buildCityHubs(cityId: string): Record<HubKey, HubConfig> {
 export default function App() {
   const { t, speak } = useI18n();
   const [toolsOpen, setToolsOpen] = useState(false);
+  const [voiceOpen, setVoiceOpen] = useState(false);
+  const [voiceNotice, setVoiceNotice] = useState<string | null>(null);
+  const [speakOnJump, setSpeakOnJump] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem('tp_voice_speak') !== '0';
+    } catch {
+      return true;
+    }
+  });
   const [themeMode, setThemeMode] = useState<ThemeMode>(() => {
     try {
       const saved = localStorage.getItem('tp_theme');
@@ -618,6 +630,53 @@ export default function App() {
     [fetchRail, hubs.train, liveTrain.rows, railradarConfigured]
   );
 
+  const handleVoiceJump = useCallback(
+    (target: VoiceMatchTarget, fromSpeech: boolean) => {
+      if (target.scope === 'international') {
+        setScreen('international');
+      } else {
+        setScreen('india');
+        if (target.kind === 'airport' && target.iata) {
+          handleSelectAirport(target.iata);
+        } else if (target.line) {
+          if (target.cityId && target.cityId !== cityId) {
+            setCityId(target.cityId);
+          }
+          handleSelectLine(target.line, true);
+        } else if (target.kind === 'gtfs' && target.feed) {
+          setActiveGtfsId(target.feed.id);
+          handleSwitchHub('gtfs');
+        } else if (target.cityId) {
+          handleCityChange(target.cityId);
+          handleSwitchHub(target.kind);
+        }
+      }
+      setVoiceNotice(`Jumped to ${target.label} · ${target.pct}% full`);
+      if (fromSpeech && speakOnJump) {
+        speak(`${target.label}: ${target.pct}% crowded.`);
+      }
+    },
+    [cityId, handleCityChange, handleSelectAirport, handleSelectLine, handleSwitchHub, speak, speakOnJump]
+  );
+
+  useEffect(() => {
+    if (!voiceNotice) return;
+    const timer = window.setTimeout(() => setVoiceNotice(null), 5000);
+    return () => window.clearTimeout(timer);
+  }, [voiceNotice]);
+
+  const toggleSpeakOnJump = useCallback(() => {
+    setSpeakOnJump(prev => {
+      const next = !prev;
+      try {
+        localStorage.setItem('tp_voice_speak', next ? '1' : '0');
+      } catch {
+        // ignore storage errors
+      }
+      return next;
+    });
+  }, []);
+
   const selectedLine = useMemo(
     () => ALL_TRANSIT_LINES.find(l => l.id === selectedLineId) || null,
     [selectedLineId]
@@ -761,6 +820,17 @@ export default function App() {
 
           <button
             type="button"
+            onClick={() => setVoiceOpen(true)}
+            aria-label="Voice jump"
+            title="Speak a station or airport name"
+            className="p-2 xl:px-3 xl:py-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 flex items-center gap-1.5 whitespace-nowrap shrink-0 hover:border-pink-400"
+          >
+            <Mic className="w-4 h-4 text-pink-600 dark:text-pink-400" />
+            <span className="hidden xl:inline">Voice</span>
+          </button>
+
+          <button
+            type="button"
             onClick={() => setToolsOpen(true)}
             aria-label={t('tools')}
             title={t('tools')}
@@ -892,6 +962,23 @@ export default function App() {
           onOpenProfile={() => setProfileOpen(true)}
           onShare={() => setShareOpen(true)}
         />
+
+        {voiceNotice && (
+          <div className="rounded-2xl border border-emerald-200 dark:border-emerald-500/30 bg-emerald-50 dark:bg-emerald-500/10 px-4 py-2.5 flex items-center justify-between gap-3 text-xs font-medium text-emerald-800 dark:text-emerald-200">
+            <span className="flex items-center gap-2">
+              <Mic className="w-4 h-4 shrink-0" />
+              <span>{voiceNotice}</span>
+            </span>
+            <button
+              type="button"
+              onClick={() => setVoiceNotice(null)}
+              aria-label="Dismiss voice notice"
+              className="p-1 rounded-lg hover:bg-black/5 dark:hover:bg-white/10"
+            >
+              <X className="w-3.5 h-3.5" />
+            </button>
+          </div>
+        )}
 
         {reminderNotice && (
           <div className="rounded-2xl border border-pink-200 dark:border-pink-500/30 bg-pink-50 dark:bg-pink-500/10 px-4 py-2.5 flex items-center justify-between gap-3 text-xs font-medium text-pink-800 dark:text-pink-200">
@@ -1544,6 +1631,17 @@ export default function App() {
             handleSwitchHub('gtfs');
           }
         }}
+      />
+
+      <VoiceJumpModal
+        open={voiceOpen}
+        gtfsFeeds={allGtfsFeeds}
+        crowdMultiplier={effectiveCrowdMultiplier}
+        tickPhase={tickPhase}
+        speakOnJump={speakOnJump}
+        onToggleSpeakOnJump={toggleSpeakOnJump}
+        onClose={() => setVoiceOpen(false)}
+        onJumpToMatch={handleVoiceJump}
       />
 
       <CommuterProfileModal

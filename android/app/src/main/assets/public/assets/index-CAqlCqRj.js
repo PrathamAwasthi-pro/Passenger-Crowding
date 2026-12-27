@@ -12670,6 +12670,62 @@ var MessageSquare = createLucideIcon("message-square", [["path", {
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var MicOff = createLucideIcon("mic-off", [
+	["path", {
+		d: "M12 19v3",
+		key: "npa21l"
+	}],
+	["path", {
+		d: "M15 9.34V5a3 3 0 0 0-5.68-1.33",
+		key: "1gzdoj"
+	}],
+	["path", {
+		d: "M16.95 16.95A7 7 0 0 1 5 12v-2",
+		key: "cqa7eg"
+	}],
+	["path", {
+		d: "M18.89 13.23A7 7 0 0 0 19 12v-2",
+		key: "16hl24"
+	}],
+	["path", {
+		d: "m2 2 20 20",
+		key: "1ooewy"
+	}],
+	["path", {
+		d: "M9 9v3a3 3 0 0 0 5.12 2.12",
+		key: "r2i35w"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Mic = createLucideIcon("mic", [
+	["path", {
+		d: "M12 19v3",
+		key: "npa21l"
+	}],
+	["path", {
+		d: "M19 10v2a7 7 0 0 1-14 0v-2",
+		key: "1vc78b"
+	}],
+	["rect", {
+		x: "9",
+		y: "2",
+		width: "6",
+		height: "13",
+		rx: "3",
+		key: "s6n7sd"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var Monitor = createLucideIcon("monitor", [
 	["rect", {
 		width: "20",
@@ -80369,6 +80425,119 @@ var FavoritesAlertsBar = ({ currentKey, currentLabel, currentMode, currentPct, c
 		]
 	});
 };
+// src/hooks/useSpeechRecognition.ts
+function getSpeechRecognitionCtor() {
+	if (typeof window === "undefined") return null;
+	const w = window;
+	return w.SpeechRecognition || w.webkitSpeechRecognition || null;
+}
+function mapRecognitionError(code) {
+	switch (code) {
+		case "not-allowed":
+		case "service-not-allowed": return "Microphone permission denied. Allow mic access or type a station/airport name below.";
+		case "no-speech": return "No speech detected. Tap the mic and speak a station or airport name clearly.";
+		case "audio-capture": return "No microphone was found on this device. You can type a name instead.";
+		case "network": return "Speech service needs an internet connection right now. Try typing instead.";
+		case "aborted": return "";
+		default: return "Could not recognize speech. Please try again or type a station/airport name.";
+	}
+}
+function useSpeechRecognition(defaultLang = "en-IN") {
+	const ctor = getSpeechRecognitionCtor();
+	const supported = Boolean(ctor);
+	const recognitionRef = import_react.useRef(null);
+	const [listening, setListening] = import_react.useState(false);
+	const [interimTranscript, setInterimTranscript] = import_react.useState("");
+	const [finalTranscript, setFinalTranscript] = import_react.useState("");
+	const [error, setError] = import_react.useState(null);
+	const stop = import_react.useCallback(() => {
+		const rec = recognitionRef.current;
+		if (!rec) return;
+		try {
+			rec.stop();
+		} catch {}
+	}, []);
+	const reset = import_react.useCallback(() => {
+		setInterimTranscript("");
+		setFinalTranscript("");
+		setError(null);
+	}, []);
+	const start = import_react.useCallback((langBcp47) => {
+		const Ctor = getSpeechRecognitionCtor();
+		if (!Ctor) {
+			setError("Voice recognition is not supported in this browser. Try Chrome or Edge, or type below.");
+			return;
+		}
+		if (recognitionRef.current) {
+			try {
+				recognitionRef.current.abort();
+			} catch {}
+			recognitionRef.current = null;
+		}
+		setInterimTranscript("");
+		setFinalTranscript("");
+		setError(null);
+		try {
+			const rec = new Ctor();
+			rec.lang = langBcp47 || defaultLang || "en-IN";
+			rec.continuous = false;
+			rec.interimResults = true;
+			rec.maxAlternatives = 3;
+			rec.onstart = () => {
+				setListening(true);
+			};
+			rec.onresult = (event) => {
+				let interim = "";
+				let finalText = "";
+				for (let i = event.resultIndex; i < event.results.length; i += 1) {
+					const result = event.results[i];
+					const text = result[0]?.transcript || "";
+					if (result.isFinal) finalText += text;
+					else interim += text;
+				}
+				if (interim) setInterimTranscript(interim.trim());
+				if (finalText) {
+					setFinalTranscript(finalText.trim());
+					setInterimTranscript("");
+				}
+			};
+			rec.onerror = (event) => {
+				const msg = mapRecognitionError(event.error);
+				if (msg) setError(msg);
+				setListening(false);
+			};
+			rec.onend = () => {
+				setListening(false);
+				recognitionRef.current = null;
+			};
+			recognitionRef.current = rec;
+			rec.start();
+		} catch {
+			setListening(false);
+			setError("Unable to start microphone. Please allow mic permissions or type below.");
+		}
+	}, [defaultLang]);
+	import_react.useEffect(() => {
+		return () => {
+			if (recognitionRef.current) {
+				try {
+					recognitionRef.current.abort();
+				} catch {}
+				recognitionRef.current = null;
+			}
+		};
+	}, []);
+	return {
+		supported,
+		listening,
+		interimTranscript,
+		finalTranscript,
+		error,
+		start,
+		stop,
+		reset
+	};
+}
 // src/components/GlobalToolsDrawer.tsx
 function haversineKm$1(lat1, lon1, lat2, lon2) {
 	const toRad = (d) => d * Math.PI / 180;
@@ -80379,7 +80548,7 @@ function haversineKm$1(lat1, lon1, lat2, lon2) {
 	return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
 }
 var GlobalToolsDrawer = ({ open, initialTab = "search", crowdMultiplier, tickPhase, gtfsFeeds, activeReportTitle, activeReportPeople, activeReportCapacity, activeReportPct, onClose, onJumpToItem }) => {
-	const { t } = useI18n();
+	const { t, langMeta } = useI18n();
 	const [tab, setTab] = import_react.useState(initialTab);
 	const [query, setQuery] = import_react.useState("");
 	const [compareA, setCompareA] = import_react.useState("");
@@ -80387,6 +80556,19 @@ var GlobalToolsDrawer = ({ open, initialTab = "search", crowdMultiplier, tickPha
 	const [routeFrom, setRouteFrom] = import_react.useState(CITIES[0]?.id || "delhi");
 	const [routeTo, setRouteTo] = import_react.useState(CITIES[1]?.id || "mumbai");
 	const [copied, setCopied] = import_react.useState(false);
+	const voice = useSpeechRecognition(langMeta.bcp47);
+	import_react.useEffect(() => {
+		const spoken = (voice.finalTranscript || voice.interimTranscript).trim();
+		if (spoken) setQuery(spoken);
+	}, [voice.finalTranscript, voice.interimTranscript]);
+	import_react.useEffect(() => {
+		if ((!open || tab !== "search") && voice.listening) voice.stop();
+	}, [
+		open,
+		tab,
+		voice.listening,
+		voice.stop
+	]);
 	const catalog = import_react.useMemo(() => {
 		const items = [];
 		ALL_AIRPORTS.forEach((ap) => {
@@ -80585,13 +80767,41 @@ var GlobalToolsDrawer = ({ open, initialTab = "search", crowdMultiplier, tickPha
 						tab === "search" && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 							className: "space-y-3",
 							children: [
-								/* @__PURE__ */ import_jsx_runtime.jsx("input", {
-									type: "search",
-									autoFocus: true,
-									value: query,
-									onChange: (e) => setQuery(e.target.value),
-									placeholder: "Search any Indian or international airport, metro, train, or bus…",
-									className: "w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white"
+								/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "relative flex items-center",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx("input", {
+										type: "search",
+										autoFocus: true,
+										value: query,
+										onChange: (e) => setQuery(e.target.value),
+										placeholder: "Search or speak any airport, metro, train, or bus…",
+										className: `w-full pl-3.5 ${voice.supported ? "pr-12" : "pr-3.5"} py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border ${voice.listening ? "border-pink-500 ring-2 ring-pink-500/20" : "border-slate-200 dark:border-slate-700"} text-sm text-slate-900 dark:text-white`
+									}), voice.supported && /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+										type: "button",
+										onClick: () => {
+											if (voice.listening) voice.stop();
+											else {
+												voice.reset();
+												voice.start(langMeta.bcp47);
+											}
+										},
+										"aria-label": voice.listening ? "Stop voice search" : "Speak to search",
+										title: voice.listening ? "Stop listening" : `Speak in ${langMeta.name}`,
+										className: `absolute right-1.5 p-2 rounded-lg transition-colors ${voice.listening ? "bg-pink-600 text-white animate-pulse" : "text-slate-500 dark:text-slate-400 hover:text-pink-600 dark:hover:text-pink-400 hover:bg-slate-200/70 dark:hover:bg-slate-800"}`,
+										children: voice.listening ? /* @__PURE__ */ import_jsx_runtime.jsx(MicOff, { className: "w-4 h-4" }) : /* @__PURE__ */ import_jsx_runtime.jsx(Mic, { className: "w-4 h-4" })
+									})]
+								}),
+								voice.listening && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "text-[11px] font-medium text-pink-600 dark:text-pink-400",
+									children: [
+										"Listening (",
+										langMeta.bcp47,
+										")… say a station or airport name."
+									]
+								}),
+								voice.error && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+									className: "text-[11px] text-rose-600 dark:text-rose-400",
+									children: voice.error
 								}),
 								/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 									className: "text-[11px] text-slate-500 dark:text-slate-400",
@@ -80866,6 +81076,703 @@ var GlobalToolsDrawer = ({ open, initialTab = "search", crowdMultiplier, tickPha
 					]
 				})
 			]
+		})
+	});
+};
+// src/utils/voiceSearch.ts
+var SPOKEN_CITY_ALIASES = {
+	delhi: [
+		"new delhi",
+		"dilli",
+		"del",
+		"igi",
+		"indira gandhi",
+		"rajiv chowk",
+		"connaught place",
+		"ndls"
+	],
+	mumbai: [
+		"bombay",
+		"bom",
+		"chhatrapati shivaji",
+		"csmia",
+		"csmt",
+		"cst",
+		"dadar",
+		"bandra",
+		"andheri",
+		"mumbai central"
+	],
+	bengaluru: [
+		"bangalore",
+		"blr",
+		"kempegowda",
+		"majestic",
+		"ksr",
+		"whitefield",
+		"indiranagar"
+	],
+	chennai: [
+		"madras",
+		"maa",
+		"anna international",
+		"mgr central",
+		"chennai central",
+		"tambaram",
+		"guindy"
+	],
+	kolkata: [
+		"calcutta",
+		"ccu",
+		"netaji subhash",
+		"dum dum",
+		"howrah",
+		"esplanade",
+		"sealdah",
+		"hwh"
+	],
+	hyderabad: [
+		"hyd",
+		"rajiv gandhi",
+		"shamshabad",
+		"secunderabad",
+		"ameerpet",
+		"hitech city",
+		"raidurg"
+	],
+	ahmedabad: [
+		"amd",
+		"sardar vallabhbhai",
+		"kalupur",
+		"sabarmati"
+	],
+	pune: [
+		"pnq",
+		"lohegaon",
+		"shivajinagar",
+		"pune junction"
+	],
+	jaipur: [
+		"jai",
+		"sanganer",
+		"sindhi camp"
+	],
+	kochi: [
+		"cochin",
+		"cok",
+		"nedumbassery",
+		"ernakulam",
+		"aluva"
+	],
+	lucknow: [
+		"lko",
+		"chaudhary charan singh",
+		"charbagh"
+	],
+	goa: [
+		"goi",
+		"mopa",
+		"dabolim",
+		"panaji"
+	]
+};
+var AIRPORT_ALIASES = {
+	DEL: [
+		"igi",
+		"indira gandhi",
+		"delhi airport",
+		"palam",
+		"new delhi airport"
+	],
+	BOM: [
+		"csmia",
+		"chhatrapati shivaji",
+		"mumbai airport",
+		"bombay airport",
+		"sahar"
+	],
+	BLR: [
+		"kempegowda",
+		"bangalore airport",
+		"bengaluru airport",
+		"devanahalli"
+	],
+	HYD: [
+		"rajiv gandhi",
+		"shamshabad",
+		"hyderabad airport"
+	],
+	MAA: [
+		"chennai airport",
+		"madras airport",
+		"meenambakkam"
+	],
+	CCU: [
+		"netaji",
+		"dum dum",
+		"kolkata airport",
+		"calcutta airport"
+	],
+	COK: [
+		"cochin airport",
+		"kochi airport",
+		"nedumbassery"
+	],
+	AMD: [
+		"ahmedabad airport",
+		"sardar patel",
+		"sardar vallabhbhai"
+	],
+	PNQ: ["pune airport", "lohegaon"],
+	GOI: ["dabolim", "goa airport"],
+	GOX: ["mopa", "manohar international"],
+	JAI: ["jaipur airport", "sanganer"],
+	LKO: [
+		"lucknow airport",
+		"amausi",
+		"chaudhary charan singh"
+	],
+	DXB: ["dubai airport", "dubai"],
+	LHR: [
+		"heathrow",
+		"london heathrow",
+		"london"
+	],
+	SIN: [
+		"changi",
+		"singapore airport",
+		"singapore"
+	],
+	HND: ["haneda", "tokyo haneda"],
+	NRT: ["narita", "tokyo narita"],
+	JFK: [
+		"kennedy",
+		"jfk",
+		"new york airport"
+	]
+};
+var FILLER_PATTERN = /\b(please|show|me|open|go|to|jump|take|check|find|search|what|is|the|live|crowd|crowded|status|at|of|in|for|how|busy|now|right|people|count|lens)\b/g;
+function normalizeText(value) {
+	return value.toLowerCase().replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim();
+}
+function stripFillers(normalized) {
+	return normalized.replace(FILLER_PATTERN, " ").replace(/\s+/g, " ").trim() || normalized;
+}
+function levenshtein(a, b) {
+	if (a === b) return 0;
+	if (!a.length) return b.length;
+	if (!b.length) return a.length;
+	const prev = new Array(b.length + 1);
+	const curr = new Array(b.length + 1);
+	for (let j = 0; j <= b.length; j += 1) prev[j] = j;
+	for (let i = 1; i <= a.length; i += 1) {
+		curr[0] = i;
+		for (let j = 1; j <= b.length; j += 1) {
+			const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+			curr[j] = Math.min(prev[j] + 1, curr[j - 1] + 1, prev[j - 1] + cost);
+		}
+		for (let j = 0; j <= b.length; j += 1) prev[j] = curr[j];
+	}
+	return prev[b.length];
+}
+function tokenSimilarity(a, b) {
+	if (!a || !b) return 0;
+	if (a === b) return 1;
+	if (b.startsWith(a) || a.startsWith(b)) return .72 + Math.min(a.length, b.length) / Math.max(a.length, b.length) * .25;
+	if (Math.min(a.length, b.length) >= 4) {
+		const sim = 1 - levenshtein(a, b) / Math.max(a.length, b.length);
+		if (sim >= .68) return sim * .92;
+	}
+	return 0;
+}
+function scoreQueryAgainstTerms(query, terms) {
+	let bestScore = 0;
+	let bestTerm = "";
+	const qTokens = query.split(" ").filter(Boolean);
+	for (const raw of terms) {
+		const term = normalizeText(raw);
+		if (!term) continue;
+		if (query === term) return {
+			score: 1,
+			term: raw
+		};
+		let score = 0;
+		if (term.includes(query) && query.length >= 3) {
+			const ratio = query.length / term.length;
+			score = Math.max(score, .78 + Math.min(.18, ratio * .22));
+		} else if (query.includes(term) && term.length >= 3) {
+			const ratio = term.length / query.length;
+			score = Math.max(score, .72 + Math.min(.2, ratio * .2));
+		} else {
+			const tTokens = term.split(" ").filter(Boolean);
+			if (qTokens.length > 0 && tTokens.length > 0) {
+				let hitSum = 0;
+				for (const qt of qTokens) {
+					let maxSim = 0;
+					for (const tt of tTokens) maxSim = Math.max(maxSim, tokenSimilarity(qt, tt));
+					hitSum += maxSim;
+				}
+				const avg = hitSum / qTokens.length;
+				if (avg >= .62) score = Math.max(score, avg * .88);
+			}
+		}
+		if (score > bestScore) {
+			bestScore = score;
+			bestTerm = raw;
+		}
+	}
+	return {
+		score: bestScore,
+		term: bestTerm
+	};
+}
+function buildSearchIndex(gtfsFeeds, crowdMultiplier, tickPhase) {
+	const entries = [];
+	ALL_AIRPORTS.forEach((ap) => {
+		const cr = getAirportCrowd(ap, crowdMultiplier);
+		const aliases = AIRPORT_ALIASES[ap.iata.toUpperCase()] || [];
+		entries.push({
+			target: {
+				id: `ap:${ap.iata}`,
+				label: `${ap.name} (${ap.iata})`,
+				subtitle: `${ap.city}, ${ap.country || ap.state} · Airport`,
+				kind: "airport",
+				scope: ap.scope === "international" ? "international" : "india",
+				pct: cr.pct,
+				iata: ap.iata
+			},
+			primaryTerms: [
+				ap.iata,
+				ap.name,
+				`${ap.city} airport`,
+				...aliases
+			],
+			secondaryTerms: [
+				ap.city,
+				ap.state,
+				ap.country || ""
+			].filter(Boolean),
+			stationTerms: []
+		});
+	});
+	CITIES.forEach((c) => {
+		const aliases = SPOKEN_CITY_ALIASES[c.id] || [];
+		if (c.metro) {
+			const avg = Math.round(c.metro.vehicles.reduce((s, v) => s + scaleDensity(v[5], crowdMultiplier), 0) / Math.max(1, c.metro.vehicles.length));
+			entries.push({
+				target: {
+					id: `city:${c.id}:metro`,
+					label: c.metro.name,
+					subtitle: `${c.name} · ${c.metro.system}`,
+					kind: "metro",
+					scope: "india",
+					pct: avg,
+					cityId: c.id
+				},
+				primaryTerms: [
+					c.metro.name,
+					c.metro.short,
+					`${c.name} metro`
+				],
+				secondaryTerms: [
+					c.name,
+					c.metro.system,
+					c.metro.area,
+					...aliases
+				],
+				stationTerms: [c.metro.name]
+			});
+		}
+		if (c.rail) {
+			const avg = Math.round(c.rail.vehicles.reduce((s, v) => s + scaleDensity(v[5], crowdMultiplier), 0) / Math.max(1, c.rail.vehicles.length));
+			entries.push({
+				target: {
+					id: `city:${c.id}:train`,
+					label: `${c.rail.name} (${c.rail.code})`,
+					subtitle: `${c.name} · Railway Station`,
+					kind: "train",
+					scope: "india",
+					pct: avg,
+					cityId: c.id
+				},
+				primaryTerms: [
+					c.rail.name,
+					c.rail.code,
+					`${c.name} railway station`,
+					`${c.name} train station`,
+					`${c.name} station`
+				],
+				secondaryTerms: [
+					c.name,
+					c.rail.area,
+					...aliases
+				],
+				stationTerms: [c.rail.name, c.rail.code]
+			});
+		}
+	});
+	ALL_METRO_LINES.forEach((line) => {
+		const cr = getTransitLineCrowd(line, crowdMultiplier, tickPhase);
+		entries.push({
+			target: {
+				id: `ml:${line.id}`,
+				label: line.name,
+				subtitle: `${line.cityOrZone} · ${line.system}`,
+				kind: "metro",
+				scope: line.scope === "international" ? "international" : "india",
+				pct: cr.pct,
+				line
+			},
+			primaryTerms: [line.name, line.shortName],
+			secondaryTerms: [line.cityOrZone, line.system],
+			stationTerms: line.keyStations || []
+		});
+	});
+	ALL_RAILWAY_LINES.forEach((line) => {
+		const cr = getTransitLineCrowd(line, crowdMultiplier, tickPhase);
+		entries.push({
+			target: {
+				id: `rl:${line.id}`,
+				label: line.name,
+				subtitle: `${line.system} · ${line.states}`,
+				kind: "train",
+				scope: line.scope === "international" ? "international" : "india",
+				pct: cr.pct,
+				line
+			},
+			primaryTerms: [line.name, line.shortName],
+			secondaryTerms: [line.system, line.states],
+			stationTerms: line.keyStations || []
+		});
+	});
+	gtfsFeeds.forEach((f) => {
+		const cr = getGtfsFeedCrowd(f, crowdMultiplier, tickPhase);
+		entries.push({
+			target: {
+				id: `bus:${f.id}`,
+				label: f.name,
+				subtitle: `${cr.city} · Bus Network`,
+				kind: "gtfs",
+				scope: f.scope === "international" ? "international" : "india",
+				pct: cr.pct,
+				feed: f
+			},
+			primaryTerms: [f.name, `${cr.city} bus`],
+			secondaryTerms: [
+				cr.city,
+				f.agency,
+				cr.state
+			],
+			stationTerms: []
+		});
+	});
+	return entries;
+}
+function matchSpokenTranscript(transcript, gtfsFeeds, crowdMultiplier, tickPhase, maxResults = 6) {
+	const norm = normalizeText(transcript);
+	if (!norm) return [];
+	const clean = stripFillers(norm);
+	const queryWantsAirport = /\b(airport|flight|terminal|fly|flying)\b/.test(norm);
+	const queryWantsTrain = /\b(train|rail|railway|junction|express)\b/.test(norm);
+	const queryWantsMetro = /\b(metro|subway|line)\b/.test(norm);
+	const queryWantsBus = /\b(bus|gtfs|shuttle)\b/.test(norm);
+	const index = buildSearchIndex(gtfsFeeds, crowdMultiplier, tickPhase);
+	const matches = [];
+	for (const entry of index) {
+		const p1 = scoreQueryAgainstTerms(clean, entry.primaryTerms);
+		const pRaw = clean !== norm ? scoreQueryAgainstTerms(norm, entry.primaryTerms) : {
+			score: 0,
+			term: ""
+		};
+		const st = scoreQueryAgainstTerms(clean, entry.stationTerms);
+		const sec = scoreQueryAgainstTerms(clean, entry.secondaryTerms);
+		const bestPrimary = p1.score >= pRaw.score ? p1 : pRaw;
+		let score = Math.max(bestPrimary.score, st.score * .96, sec.score * .85);
+		let reason = bestPrimary.score >= st.score && bestPrimary.score >= sec.score ? bestPrimary.term : st.score >= sec.score ? `Station: ${st.term}` : sec.term;
+		if (score < .56) continue;
+		if (queryWantsAirport && entry.target.kind === "airport") score = Math.min(1, score + .08);
+		if (queryWantsTrain && entry.target.kind === "train") score = Math.min(1, score + .08);
+		if (queryWantsMetro && entry.target.kind === "metro") score = Math.min(1, score + .08);
+		if (queryWantsBus && entry.target.kind === "gtfs") score = Math.min(1, score + .08);
+		if (entry.target.scope === "india") score = Math.min(1, score + .015);
+		matches.push({
+			...entry.target,
+			score: Number(score.toFixed(3)),
+			matchReason: reason || entry.target.label
+		});
+	}
+	const seen = /* @__PURE__ */ new Set();
+	return matches.sort((a, b) => b.score - a.score).filter((m) => {
+		const key = `${m.kind}:${m.label.toLowerCase()}`;
+		if (seen.has(key)) return false;
+		seen.add(key);
+		return true;
+	}).slice(0, maxResults);
+}
+function shouldAutoJump(matches) {
+	if (matches.length === 0) return false;
+	const top = matches[0];
+	if (top.score >= .92) return true;
+	if (matches.length === 1 && top.score >= .68) return true;
+	const second = matches[1];
+	return top.score >= .78 && top.score - second.score >= .1;
+}
+// src/components/VoiceJumpModal.tsx
+var EXAMPLE_PHRASES = [
+	"Delhi Airport",
+	"Rajiv Chowk",
+	"Mumbai Central",
+	"Kempegowda Airport",
+	"Howrah Station",
+	"Dadar"
+];
+var VoiceJumpModal = ({ open, gtfsFeeds, crowdMultiplier, tickPhase, speakOnJump, onToggleSpeakOnJump, onClose, onJumpToMatch }) => {
+	const { langMeta } = useI18n();
+	const { supported, listening, interimTranscript, finalTranscript, error, start, stop, reset } = useSpeechRecognition(langMeta.bcp47);
+	const [manualQuery, setManualQuery] = import_react.useState("");
+	const [noMatchTranscript, setNoMatchTranscript] = import_react.useState(null);
+	const autoJumpedForRef = import_react.useRef("");
+	const prevOpenRef = import_react.useRef(false);
+	import_react.useEffect(() => {
+		if (open && !prevOpenRef.current) {
+			setManualQuery("");
+			setNoMatchTranscript(null);
+			autoJumpedForRef.current = "";
+			reset();
+			if (supported) start(langMeta.bcp47);
+		} else if (!open && prevOpenRef.current) stop();
+		prevOpenRef.current = open;
+	}, [
+		open,
+		supported,
+		langMeta.bcp47,
+		start,
+		stop,
+		reset
+	]);
+	const activeQuery = (manualQuery || finalTranscript || interimTranscript).trim();
+	const matches = import_react.useMemo(() => activeQuery ? matchSpokenTranscript(activeQuery, gtfsFeeds, crowdMultiplier, tickPhase, 6) : [], [
+		activeQuery,
+		gtfsFeeds,
+		crowdMultiplier,
+		tickPhase
+	]);
+	import_react.useEffect(() => {
+		if (!open || !finalTranscript || manualQuery.trim()) return;
+		if (autoJumpedForRef.current === finalTranscript) return;
+		autoJumpedForRef.current = finalTranscript;
+		const results = matchSpokenTranscript(finalTranscript, gtfsFeeds, crowdMultiplier, tickPhase, 6);
+		if (results.length === 0) {
+			setNoMatchTranscript(finalTranscript);
+			return;
+		}
+		setNoMatchTranscript(null);
+		if (shouldAutoJump(results)) {
+			stop();
+			onJumpToMatch(results[0], true);
+			onClose();
+		}
+	}, [
+		open,
+		finalTranscript,
+		manualQuery,
+		gtfsFeeds,
+		crowdMultiplier,
+		tickPhase,
+		stop,
+		onJumpToMatch,
+		onClose
+	]);
+	if (!open) return null;
+	const handleMicToggle = () => {
+		setManualQuery("");
+		setNoMatchTranscript(null);
+		autoJumpedForRef.current = "";
+		if (listening) stop();
+		else start(langMeta.bcp47);
+	};
+	const handleExampleClick = (phrase) => {
+		stop();
+		setManualQuery(phrase);
+		setNoMatchTranscript(null);
+		const results = matchSpokenTranscript(phrase, gtfsFeeds, crowdMultiplier, tickPhase, 6);
+		if (results.length > 0 && shouldAutoJump(results)) {
+			onJumpToMatch(results[0], false);
+			onClose();
+		}
+	};
+	const crowdColor = (pct) => pct >= 78 ? "text-rose-600 dark:text-rose-400" : pct >= 55 ? "text-amber-600 dark:text-amber-400" : "text-emerald-600 dark:text-emerald-400";
+	return /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+		className: "fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4",
+		role: "dialog",
+		"aria-modal": "true",
+		"aria-label": "Voice jump to station or airport",
+		onClick: () => {
+			stop();
+			onClose();
+		},
+		children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+			className: "w-full max-w-lg rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-2xl overflow-hidden",
+			onClick: (e) => e.stopPropagation(),
+			children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "flex items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 px-5 py-3.5",
+				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
+					className: "text-base font-bold text-slate-900 dark:text-slate-100",
+					children: "Voice Jump"
+				}), /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+					className: "text-[11px] text-slate-500 dark:text-slate-400",
+					children: [
+						"Speak a station, airport, or metro line · Listening in ",
+						langMeta.name,
+						" (",
+						langMeta.bcp47,
+						")"
+					]
+				})] }), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+					type: "button",
+					onClick: () => {
+						stop();
+						onClose();
+					},
+					"aria-label": "Close voice jump",
+					className: "p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800",
+					children: /* @__PURE__ */ import_jsx_runtime.jsx(X$1, { className: "w-4 h-4" })
+				})]
+			}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "p-5 space-y-4",
+				children: [
+					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "flex flex-col items-center text-center gap-3 py-2",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+							type: "button",
+							onClick: handleMicToggle,
+							disabled: !supported,
+							"aria-label": listening ? "Stop listening" : "Start listening",
+							className: `w-16 h-16 rounded-full flex items-center justify-center transition-all focus:outline-none ${listening ? "bg-pink-600 text-white ring-8 ring-pink-500/20 animate-pulse" : supported ? "bg-pink-600 hover:bg-pink-700 text-white shadow-md" : "bg-slate-200 dark:bg-slate-800 text-slate-400 cursor-not-allowed"}`,
+							children: supported ? /* @__PURE__ */ import_jsx_runtime.jsx(Mic, { className: "w-7 h-7" }) : /* @__PURE__ */ import_jsx_runtime.jsx(MicOff, { className: "w-7 h-7" })
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+							className: "min-h-[2.75rem] flex flex-col justify-center",
+							children: listening ? /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+								className: "text-xs font-semibold text-pink-600 dark:text-pink-400",
+								children: "Listening… speak a station or airport name"
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+								className: "text-sm font-medium text-slate-700 dark:text-slate-200 italic mt-0.5",
+								children: interimTranscript || "e.g., “Delhi Airport” or “Rajiv Chowk”"
+							})] }) : finalTranscript && !manualQuery ? /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+								className: "text-[11px] uppercase tracking-wide text-slate-500 dark:text-slate-400 font-semibold",
+								children: "Heard"
+							}), /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+								className: "text-sm font-bold text-slate-900 dark:text-white mt-0.5",
+								children: [
+									"“",
+									finalTranscript,
+									"”"
+								]
+							})] }) : /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+								className: "text-xs text-slate-500 dark:text-slate-400",
+								children: supported ? "Tap the mic and say a station, airport, or city name." : "Speech recognition is unavailable in this browser. Type a name below."
+							})
+						})]
+					}),
+					error && /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+						className: "rounded-xl border border-amber-200 dark:border-amber-500/30 bg-amber-50 dark:bg-amber-500/10 px-3 py-2 text-xs text-amber-800 dark:text-amber-200",
+						children: error
+					}),
+					noMatchTranscript && /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+						className: "rounded-xl border border-rose-200 dark:border-rose-500/30 bg-rose-50 dark:bg-rose-500/10 px-3 py-2 text-xs text-rose-700 dark:text-rose-300",
+						children: [
+							"No hub matched “",
+							noMatchTranscript,
+							"”. Try saying a city name, IATA code (DEL, BOM, BLR), or station name."
+						]
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "relative",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx(Search, { className: "w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" }), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
+							type: "search",
+							value: manualQuery,
+							onChange: (e) => {
+								setManualQuery(e.target.value);
+								setNoMatchTranscript(null);
+							},
+							placeholder: "Or type a station, airport, or IATA code…",
+							className: "w-full pl-9 pr-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-xs text-slate-900 dark:text-slate-100"
+						})]
+					}),
+					matches.length > 0 ? /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "space-y-2",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+							className: "text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400",
+							children: "Top matches — tap to jump"
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("ul", {
+							className: "divide-y divide-slate-200 dark:divide-slate-800 border-y border-slate-200 dark:border-slate-800 max-h-56 overflow-y-auto",
+							children: matches.map((m) => /* @__PURE__ */ import_jsx_runtime.jsx("li", { children: /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+								type: "button",
+								onClick: () => {
+									stop();
+									onJumpToMatch(m, Boolean(finalTranscript && !manualQuery));
+									onClose();
+								},
+								className: "w-full py-2.5 px-1 flex items-center justify-between gap-3 text-left hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "min-w-0",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+										className: "text-xs font-bold text-slate-900 dark:text-slate-100 truncate",
+										children: m.label
+									}), /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+										className: "text-[11px] text-slate-500 dark:text-slate-400 truncate",
+										children: [
+											m.subtitle,
+											" · ",
+											m.scope === "international" ? "International" : "India"
+										]
+									})]
+								}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "flex items-center gap-2.5 shrink-0",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+										className: `font-mono tabular-nums text-xs font-bold ${crowdColor(m.pct)}`,
+										children: [m.pct, "%"]
+									}), /* @__PURE__ */ import_jsx_runtime.jsx(Navigation, { className: "w-3.5 h-3.5 text-pink-600 dark:text-pink-400" })]
+								})]
+							}) }, m.id))
+						})]
+					}) : /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "space-y-2",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+							className: "text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400",
+							children: "Try saying"
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+							className: "flex flex-wrap gap-1.5",
+							children: EXAMPLE_PHRASES.map((phrase) => /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+								type: "button",
+								onClick: () => handleExampleClick(phrase),
+								className: "px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:border-pink-400 text-[11px] font-medium text-slate-700 dark:text-slate-200",
+								children: [
+									"“",
+									phrase,
+									"”"
+								]
+							}, phrase))
+						})]
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+						className: "pt-2 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2 text-xs",
+						children: /* @__PURE__ */ import_jsx_runtime.jsxs("label", {
+							className: "inline-flex items-center gap-2 text-slate-600 dark:text-slate-300 cursor-pointer",
+							children: [
+								/* @__PURE__ */ import_jsx_runtime.jsx("input", {
+									type: "checkbox",
+									checked: speakOnJump,
+									onChange: onToggleSpeakOnJump,
+									className: "rounded border-slate-300 dark:border-slate-600 accent-pink-600"
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx(Volume2, { className: "w-3.5 h-3.5 text-pink-600 dark:text-pink-400" }),
+								/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Read crowd status aloud after jump" })
+							]
+						})
+					})
+				]
+			})]
 		})
 	});
 };
@@ -87282,6 +88189,15 @@ function buildCityHubs(cityId) {
 function App() {
 	const { t, speak } = useI18n();
 	const [toolsOpen, setToolsOpen] = import_react.useState(false);
+	const [voiceOpen, setVoiceOpen] = import_react.useState(false);
+	const [voiceNotice, setVoiceNotice] = import_react.useState(null);
+	const [speakOnJump, setSpeakOnJump] = import_react.useState(() => {
+		try {
+			return localStorage.getItem("tp_voice_speak") !== "0";
+		} catch {
+			return true;
+		}
+	});
 	const [themeMode, setThemeMode] = import_react.useState(() => {
 		try {
 			const saved = localStorage.getItem("tp_theme");
@@ -87657,6 +88573,47 @@ function App() {
 		liveTrain.rows,
 		railradarConfigured
 	]);
+	const handleVoiceJump = import_react.useCallback((target, fromSpeech) => {
+		if (target.scope === "international") setScreen("international");
+		else {
+			setScreen("india");
+			if (target.kind === "airport" && target.iata) handleSelectAirport(target.iata);
+			else if (target.line) {
+				if (target.cityId && target.cityId !== cityId) setCityId(target.cityId);
+				handleSelectLine(target.line, true);
+			} else if (target.kind === "gtfs" && target.feed) {
+				setActiveGtfsId(target.feed.id);
+				handleSwitchHub("gtfs");
+			} else if (target.cityId) {
+				handleCityChange(target.cityId);
+				handleSwitchHub(target.kind);
+			}
+		}
+		setVoiceNotice(`Jumped to ${target.label} · ${target.pct}% full`);
+		if (fromSpeech && speakOnJump) speak(`${target.label}: ${target.pct}% crowded.`);
+	}, [
+		cityId,
+		handleCityChange,
+		handleSelectAirport,
+		handleSelectLine,
+		handleSwitchHub,
+		speak,
+		speakOnJump
+	]);
+	import_react.useEffect(() => {
+		if (!voiceNotice) return;
+		const timer = window.setTimeout(() => setVoiceNotice(null), 5e3);
+		return () => window.clearTimeout(timer);
+	}, [voiceNotice]);
+	const toggleSpeakOnJump = import_react.useCallback(() => {
+		setSpeakOnJump((prev) => {
+			const next = !prev;
+			try {
+				localStorage.setItem("tp_voice_speak", next ? "1" : "0");
+			} catch {}
+			return next;
+		});
+	}, []);
 	const selectedLine = import_react.useMemo(() => ALL_TRANSIT_LINES.find((l) => l.id === selectedLineId) || null, [selectedLineId]);
 	const activeHub = hubs[currentHub];
 	const eventImpact = import_react.useMemo(() => getActiveEventImpact(calendarEvents, cityId, eventDateIso === "all" ? getTodayIso() : eventDateIso, currentHub), [
@@ -87781,6 +88738,17 @@ function App() {
 							})] }),
 							/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 								type: "button",
+								onClick: () => setVoiceOpen(true),
+								"aria-label": "Voice jump",
+								title: "Speak a station or airport name",
+								className: "p-2 xl:px-3 xl:py-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 flex items-center gap-1.5 whitespace-nowrap shrink-0 hover:border-pink-400",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx(Mic, { className: "w-4 h-4 text-pink-600 dark:text-pink-400" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+									className: "hidden xl:inline",
+									children: "Voice"
+								})]
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+								type: "button",
 								onClick: () => setToolsOpen(true),
 								"aria-label": t("tools"),
 								title: t("tools"),
@@ -87879,6 +88847,19 @@ function App() {
 						},
 						onOpenProfile: () => setProfileOpen(true),
 						onShare: () => setShareOpen(true)
+					}),
+					voiceNotice && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "rounded-2xl border border-emerald-200 dark:border-emerald-500/30 bg-emerald-50 dark:bg-emerald-500/10 px-4 py-2.5 flex items-center justify-between gap-3 text-xs font-medium text-emerald-800 dark:text-emerald-200",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+							className: "flex items-center gap-2",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Mic, { className: "w-4 h-4 shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: voiceNotice })]
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+							type: "button",
+							onClick: () => setVoiceNotice(null),
+							"aria-label": "Dismiss voice notice",
+							className: "p-1 rounded-lg hover:bg-black/5 dark:hover:bg-white/10",
+							children: /* @__PURE__ */ import_jsx_runtime.jsx(X$1, { className: "w-3.5 h-3.5" })
+						})]
 					}),
 					reminderNotice && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 						className: "rounded-2xl border border-pink-200 dark:border-pink-500/30 bg-pink-50 dark:bg-pink-500/10 px-4 py-2.5 flex items-center justify-between gap-3 text-xs font-medium text-pink-800 dark:text-pink-200",
@@ -88576,6 +89557,16 @@ function App() {
 						handleSwitchHub("gtfs");
 					}
 				}
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(VoiceJumpModal, {
+				open: voiceOpen,
+				gtfsFeeds: allGtfsFeeds,
+				crowdMultiplier: effectiveCrowdMultiplier,
+				tickPhase,
+				speakOnJump,
+				onToggleSpeakOnJump: toggleSpeakOnJump,
+				onClose: () => setVoiceOpen(false),
+				onJumpToMatch: handleVoiceJump
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsx(CommuterProfileModal, {
 				open: profileOpen,

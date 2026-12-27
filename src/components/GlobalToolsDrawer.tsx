@@ -4,6 +4,8 @@ import {
   Check,
   Copy,
   Download,
+  Mic,
+  MicOff,
   Navigation,
   Search,
   Share2,
@@ -18,6 +20,7 @@ import {
   getTransitLineCrowd
 } from '../utils/crowdMath';
 import { useI18n } from '../i18n/I18nContext';
+import { useSpeechRecognition } from '../hooks/useSpeechRecognition';
 
 export type ToolsTab = 'search' | 'compare' | 'route' | 'export';
 
@@ -81,7 +84,7 @@ export const GlobalToolsDrawer: React.FC<GlobalToolsDrawerProps> = ({
   onClose,
   onJumpToItem
 }) => {
-  const { t } = useI18n();
+  const { t, langMeta } = useI18n();
   const [tab, setTab] = useState<ToolsTab>(initialTab);
   const [query, setQuery] = useState('');
   const [compareA, setCompareA] = useState('');
@@ -89,6 +92,21 @@ export const GlobalToolsDrawer: React.FC<GlobalToolsDrawerProps> = ({
   const [routeFrom, setRouteFrom] = useState(CITIES[0]?.id || 'delhi');
   const [routeTo, setRouteTo] = useState(CITIES[1]?.id || 'mumbai');
   const [copied, setCopied] = useState(false);
+
+  const voice = useSpeechRecognition(langMeta.bcp47);
+
+  React.useEffect(() => {
+    const spoken = (voice.finalTranscript || voice.interimTranscript).trim();
+    if (spoken) {
+      setQuery(spoken);
+    }
+  }, [voice.finalTranscript, voice.interimTranscript]);
+
+  React.useEffect(() => {
+    if ((!open || tab !== 'search') && voice.listening) {
+      voice.stop();
+    }
+  }, [open, tab, voice.listening, voice.stop]);
 
   const catalog = useMemo<UnifiedItem[]>(() => {
     const items: UnifiedItem[] = [];
@@ -288,14 +306,52 @@ export const GlobalToolsDrawer: React.FC<GlobalToolsDrawerProps> = ({
         <div className="flex-1 overflow-y-auto p-5 space-y-4">
           {tab === 'search' && (
             <div className="space-y-3">
-              <input
-                type="search"
-                autoFocus
-                value={query}
-                onChange={e => setQuery(e.target.value)}
-                placeholder="Search any Indian or international airport, metro, train, or bus…"
-                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white"
-              />
+              <div className="relative flex items-center">
+                <input
+                  type="search"
+                  autoFocus
+                  value={query}
+                  onChange={e => setQuery(e.target.value)}
+                  placeholder="Search or speak any airport, metro, train, or bus…"
+                  className={`w-full pl-3.5 ${
+                    voice.supported ? 'pr-12' : 'pr-3.5'
+                  } py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border ${
+                    voice.listening
+                      ? 'border-pink-500 ring-2 ring-pink-500/20'
+                      : 'border-slate-200 dark:border-slate-700'
+                  } text-sm text-slate-900 dark:text-white`}
+                />
+                {voice.supported && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (voice.listening) {
+                        voice.stop();
+                      } else {
+                        voice.reset();
+                        voice.start(langMeta.bcp47);
+                      }
+                    }}
+                    aria-label={voice.listening ? 'Stop voice search' : 'Speak to search'}
+                    title={voice.listening ? 'Stop listening' : `Speak in ${langMeta.name}`}
+                    className={`absolute right-1.5 p-2 rounded-lg transition-colors ${
+                      voice.listening
+                        ? 'bg-pink-600 text-white animate-pulse'
+                        : 'text-slate-500 dark:text-slate-400 hover:text-pink-600 dark:hover:text-pink-400 hover:bg-slate-200/70 dark:hover:bg-slate-800'
+                    }`}
+                  >
+                    {voice.listening ? <MicOff className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
+                  </button>
+                )}
+              </div>
+              {voice.listening && (
+                <div className="text-[11px] font-medium text-pink-600 dark:text-pink-400">
+                  Listening ({langMeta.bcp47})… say a station or airport name.
+                </div>
+              )}
+              {voice.error && (
+                <div className="text-[11px] text-rose-600 dark:text-rose-400">{voice.error}</div>
+              )}
               <div className="text-[11px] text-slate-500 dark:text-slate-400">
                 Showing {filtered.length} of {catalog.length} hubs &amp; lines
               </div>
