@@ -1,5 +1,5 @@
-import React from 'react';
-import { Bot, PlaneTakeoff, TrainFront, TrainTrack, Users } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { Bot, Camera, PlaneTakeoff, TrainFront, TrainTrack, Users } from 'lucide-react';
 import type { GtfsFeed, HubConfig, HubKey, LiveAircraft } from '../data/transitData';
 import {
   CROWD_STYLES,
@@ -8,6 +8,7 @@ import {
   getCrossModalHeadcountSummary,
   getGtfsFeedCrowd
 } from '../utils/crowdMath';
+import { PlatformCctvPreview } from './PlatformCctvPreview';
 
 interface ZoneCrowdingPanelProps {
   currentHub: HubKey;
@@ -28,12 +29,20 @@ export const ZoneCrowdingPanel: React.FC<ZoneCrowdingPanelProps> = ({
   activeGtfsFeed,
   onSwitchHub
 }) => {
+  const [selectedCameraIdx, setSelectedCameraIdx] = useState(0);
+
+  useEffect(() => {
+    setSelectedCameraIdx(0);
+  }, [currentHub, hub.short]);
+
   const crossModal = getCrossModalHeadcountSummary(allHubs, crowdMultiplier, aircraft);
 
   const computedZones = hub.zones.map(z => ({
     zone: z,
     metrics: computeZoneMetrics(z, crowdMultiplier)
   }));
+
+  const safeCameraIdx = Math.min(Math.max(0, selectedCameraIdx), Math.max(0, computedZones.length - 1));
 
   const best = [...computedZones].sort((a, b) => a.metrics.pct - b.metrics.pct)[0];
   const avgPct = Math.round(
@@ -236,13 +245,26 @@ export const ZoneCrowdingPanel: React.FC<ZoneCrowdingPanelProps> = ({
               <span className="font-mono tabular-nums">{formatCount(totalZonePeople)} people detected</span>
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
-              {computedZones.map(({ zone, metrics }) => {
+              {computedZones.map(({ zone, metrics }, idx) => {
                 const st = CROWD_STYLES[metrics.severity];
+                const isCamActive = idx === safeCameraIdx;
                 return (
-                  <div key={zone.name} className={`p-2.5 rounded-xl border ${st.tile}`}>
+                  <button
+                    key={zone.name}
+                    type="button"
+                    onClick={() => setSelectedCameraIdx(idx)}
+                    aria-pressed={isCamActive}
+                    title={`View simulated CCTV for ${zone.name}`}
+                    className={`text-left p-2.5 rounded-xl border transition-colors ${st.tile} ${
+                      isCamActive ? 'ring-2 ring-pink-500 ring-offset-1 ring-offset-white dark:ring-offset-slate-950' : 'hover:border-pink-400'
+                    }`}
+                  >
                     <div className="flex items-center justify-between gap-1">
                       <span className="text-[11px] font-bold truncate">{zone.name}</span>
-                      <span className={`w-2 h-2 rounded-full ${st.dot} shrink-0`} />
+                      <span className="flex items-center gap-1 shrink-0">
+                        {isCamActive && <Camera className="w-3 h-3 text-pink-600 dark:text-pink-400" />}
+                        <span className={`w-2 h-2 rounded-full ${st.dot}`} />
+                      </span>
                     </div>
                     <div className="text-base font-extrabold font-mono tabular-nums mt-1">
                       {formatCount(metrics.zonePeople)}
@@ -251,7 +273,7 @@ export const ZoneCrowdingPanel: React.FC<ZoneCrowdingPanelProps> = ({
                     <div className="text-[10px] font-mono tabular-nums opacity-80">
                       of {formatCount(metrics.zoneCapacity)} max · {metrics.pct}%
                     </div>
-                  </div>
+                  </button>
                 );
               })}
             </div>
@@ -296,6 +318,15 @@ export const ZoneCrowdingPanel: React.FC<ZoneCrowdingPanelProps> = ({
             </div>
           </div>
         </div>
+
+        {/* Simulated Live AI Platform CCTV Preview */}
+        <PlatformCctvPreview
+          currentHub={currentHub}
+          hubShort={hub.short}
+          zones={computedZones}
+          selectedIndex={safeCameraIdx}
+          onSelectZone={setSelectedCameraIdx}
+        />
 
         {/* Navigation Recommendation */}
         <div className="p-3.5 rounded-xl border border-pink-200 dark:border-pink-500/30 bg-pink-50/60 dark:bg-slate-950/60 flex items-start gap-3">
